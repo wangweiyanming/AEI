@@ -1,0 +1,22 @@
+# AEI Framework —— 规模化模式（scale）Helm Chart 骨架
+#
+# 对应设计文档 6.2.3 / 6.9.2：`helm install aei ./deploy/helm`。
+#
+# 说明：B0 只补齐 Redis 的服务定义与参数；完整的 deployment /
+# service / ingress 模板随 **B8（C30 安装与部署管理器）** 一并交付。
+# 此处先把参数面定下来，避免届时再改值结构。
+
+apiVersion: v2
+name: aei
+description: AEI Framework —— 专家人工智能框架
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+
+dependencies:
+  # Redis：标准与规模化形态的默认缓存与队列（C24）。
+  # redis.enabled=false 时用 externalRedis 指向既有实例或云托管服务。
+  - name: redis
+    version: 20.x.x
+    repository: https://charts.bitnami.com/bitnami
+    condition: redis.enabled

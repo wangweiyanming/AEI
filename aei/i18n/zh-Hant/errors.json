@@ -1,0 +1,20 @@
+{
+  "domain": "errors",
+  "entries": {
+    "error.bad_request": "請求不合法",
+    "error.unauthenticated": "請先登入",
+    "error.forbidden": "你沒有執行此操作的權限",
+    "error.not_found": "請求的資源不存在",
+    "error.conflict": "此資源已被他人修改",
+    "error.unprocessable": "請求未通過驗證",
+    "error.too_many_requests": "請求過於頻繁，請稍後再試",
+    "error.unavailable": "相依的服務目前無法使用",
+
+    "error.i18n.bundle_not_found": "缺少語言包",
+    "error.i18n.fallback_used": "缺少對應譯文，已改用預設語言顯示",
+
+    "error.validation.required": "{field} 不可為空",
+    "error.validation.too_long": "{field} 最長 {max} 個字元",
+    "error.trace": "追蹤識別碼：{trace_id}"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "domain": "ui",
+  "entries": {
+    "common.ok": "确定",
+    "common.cancel": "取消",
+    "agent.count": {
+      "one": "{count} 个 Agent",
+      "other": "{count} 个 Agent"
+    },
+    "greeting": "你好，{name}",
+    "agent.title": "Agent"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "version": "1",
+  "terms": {
+    "agent": {
+      "note": "框架中的智能体。三语言一律不译，保持 Agent 原样——译法一旦开始漂移就收不回来。",
+      "forms": {
+        "zh-Hans": "Agent",
+        "zh-Hant": "Agent",
+        "en": "Agent"
+      }
+    },
+    "expertise": {
+      "note": "专家技能（模块名），指人类专家的经验与判断力这一层能力。",
+      "forms": {
+        "zh-Hans": "专家技能",
+        "zh-Hant": "專家技能",
+        "en": "Expertise"
+      }
+    },
+    "expertise_package": {
+      "note": "专业技能包（expertise.yaml），经验的固化载体。注意与 expertise 区分：一个是能力，一个是文件。",
+      "forms": {
+        "zh-Hans": "专业技能包",
+        "zh-Hant": "專業技能包",
+        "en": "Expertise Package"
+      }
+    },
+    "decision_chain": {
+      "note": "决策链（C19），全程可追溯的决策记录。",
+      "forms": {
+        "zh-Hans": "决策链",
+        "zh-Hant": "決策鏈",
+        "en": "Decision Chain"
+      }
+    },
+    "raw_experience": {
+      "note": "专家经验原始资料（C08），未经萃取的原文与语音原件。",
+      "forms": {
+        "zh-Hans": "专家经验原始资料",
+        "zh-Hant": "專家經驗原始資料",
+        "en": "Raw Experience"
+      }
+    },
+    "dry_run": {
+      "note": "干跑：只推演不产生外部副作用的执行方式。",
+      "forms": {
+        "zh-Hans": "干跑",
+        "zh-Hant": "乾跑",
+        "en": "Dry Run"
+      }
+    },
+    "rate_limit": {
+      "note": "限幅：对调用速率设上限，属安全强制项。",
+      "forms": {
+        "zh-Hans": "限幅",
+        "zh-Hant": "限幅",
+        "en": "Rate Limit"
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+# AEI Framework —— 标准模式（standard）编排文件
+#
+# 对应设计文档 6.2.3 / 6.9.2：`aei up`（等价 `docker compose up -d`）。
+# 单机形态（single）不需要本文件——那时是单二进制 + SQLite + 进程内缓存，零外部依赖。
+#
+# 关于 Redis：
+#   - Redis 以**独立外部服务**接入，框架通过 RESP 协议网络访问它，
+#     不链接其服务端代码、不分发其二进制，因此其许可不构成框架的授权负担；
+#   - 部署方需自行知晓该服务自身的许可（依所选版本与发行方而定）；
+#   - 换成 Valkey 或云厂商托管服务时，只改 `AEI_REDIS_ADDR`，不改代码。
+#
+# 镜像：aei-core / aei-worker 由仓库根构建（make build 后 docker build），
+# 未发布到公共仓库前请先本地构建（deploy/images/Dockerfile 双目标）：
+#   docker build -f deploy/images/Dockerfile --target core -t aei-core:dev .
+#   docker build -f deploy/images/Dockerfile --target worker -t aei-worker:dev .
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aei
+      POSTGRES_PASSWORD: ${AEI_PG_PASSWORD:-aei}
+      POSTGRES_DB: aei
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aei -d aei"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    # 标准与规模化形态的默认缓存与队列（C24）。
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  aei-core:
+    image: ${AEI_CORE_IMAGE:-aei-core:dev}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AEI_MODE: standard
+      AEI_PG_DSN: postgres://aei:${AEI_PG_PASSWORD:-aei}@postgres:5432/aei?sslmode=disable
+      AEI_REDIS_ADDR: redis:6379
+      AEI_DATA_DIR: /var/lib/aei
+    ports:
+      - "${AEI_PORT:-8080}:8080"
+    volumes:
+      - aeidata:/var/lib/aei
+    restart: unless-stopped
+
+  aei-worker:
+    image: ${AEI_WORKER_IMAGE:-aei-worker:dev}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AEI_MODE: standard
+      AEI_PG_DSN: postgres://aei:${AEI_PG_PASSWORD:-aei}@postgres:5432/aei?sslmode=disable
+      AEI_REDIS_ADDR: redis:6379
+      AEI_DATA_DIR: /var/lib/aei
+    volumes:
+      - aeidata:/var/lib/aei
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  aeidata:

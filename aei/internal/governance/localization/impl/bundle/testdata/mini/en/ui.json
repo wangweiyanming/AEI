@@ -1,0 +1,10 @@
+{
+  "domain": "ui",
+  "entries": {
+    "common.ok": "OK",
+    "common.cancel": "Cancel",
+    "agent.count": {"one": "{count} Agent", "other": "{count} Agents"},
+    "greeting": "Hello, {name}",
+    "agent.title": "Agent"
+  }
+}

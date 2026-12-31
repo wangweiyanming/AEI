@@ -1,0 +1,15 @@
+# 构建上下文瘦身：镜像只需要 go.mod/go.sum、源码、迁移脚本与入口脚本。
+# build/ 里是本地验收产物（E2E 二进制、rv 日志）——进镜像等于把开发机的
+# 一次性产物当依赖，且让每一层缓存随本地文件失效。
+.git
+.buildpath
+.workbuddy
+build/
+docs/
+console/node_modules/
+console/dist/
+deploy/bundle/
+deploy/helm/
+*.log
+*.md
+!go.sum

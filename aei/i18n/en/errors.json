@@ -1,0 +1,20 @@
+{
+  "domain": "errors",
+  "entries": {
+    "error.bad_request": "The request is invalid",
+    "error.unauthenticated": "Sign in to continue",
+    "error.forbidden": "You do not have permission to perform this action",
+    "error.not_found": "The requested resource does not exist",
+    "error.conflict": "The resource was modified by someone else",
+    "error.unprocessable": "The request did not pass validation",
+    "error.too_many_requests": "Too many requests, please slow down",
+    "error.unavailable": "A dependent service is unavailable",
+
+    "error.i18n.bundle_not_found": "The language pack is missing",
+    "error.i18n.fallback_used": "Shown in the default language because a translation is missing",
+
+    "error.validation.required": "{field} is required",
+    "error.validation.too_long": "{field} must be at most {max} characters",
+    "error.trace": "Trace ID: {trace_id}"
+  }
+}

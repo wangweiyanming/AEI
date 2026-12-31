@@ -1,0 +1,17 @@
+{
+  "domain": "notify",
+  "entries": {
+    "notify.agent.created": "Agent {name} has been created",
+    "notify.agent.state_changed": "Agent {name} is now {state}",
+    "notify.expertise.confirmed": {
+      "one": "{count} experience entry confirmed",
+      "other": "{count} experience entries confirmed"
+    },
+    "notify.export.ready": "Export ready: {file}",
+    "notify.import.done": {
+      "one": "{count} item imported",
+      "other": "{count} items imported"
+    },
+    "notify.system.maintenance": "Scheduled maintenance at {at}"
+  }
+}

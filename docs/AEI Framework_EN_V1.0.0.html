@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEI Framework V1.0.0 · English</title>
+<style>
+  :root { --navy:#061F32; --cyan:#08A6F6; --ink:#1f2937; --mut:#6b7280; --line:#e5e7eb; --bg:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; }
+  .wrap { display:flex; max-width:1280px; margin:0 auto; }
+  nav { width:290px; flex-shrink:0; position:sticky; top:0; height:100vh; overflow-y:auto; padding:24px 16px; background:#fff; border-right:1px solid var(--line); }
+  nav .nt { font-size:13px; font-weight:700; color:var(--navy); letter-spacing:.08em; margin-bottom:10px; }
+  nav a { display:block; text-decoration:none; color:#374151; font-size:13px; padding:3px 8px; border-radius:6px; }
+  nav a.l2 { font-weight:600; margin-top:6px; }
+  nav a.l3 { padding-left:22px; color:var(--mut); font-size:12px; }
+  nav a:hover { background:#eef6fc; color:var(--navy); }
+  nav .lang { margin-top:16px; padding:8px 8px 0; border-top:1px solid var(--line); font-size:12px; color:var(--mut); }
+  nav .lang a { display:inline; padding:0; color:var(--cyan); font-size:12px; }
+  main { flex:1; min-width:0; padding:40px 56px 80px; background:#fff; }
+  h1 { color:var(--navy); font-size:30px; border-bottom:3px solid var(--cyan); padding-bottom:12px; }
+  h2 { color:var(--navy); font-size:23px; margin-top:44px; border-left:5px solid var(--cyan); padding-left:12px; }
+  h3 { color:#0b3552; font-size:18px; margin-top:30px; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:13.5px; }
+  th { background:var(--navy); color:#fff; padding:8px 10px; text-align:left; font-weight:600; }
+  td { border:1px solid var(--line); padding:7px 10px; vertical-align:top; }
+  tr:nth-child(even) td { background:#f4f8fb; }
+  code { background:#eef2f6; padding:1px 6px; border-radius:4px; font-family:Consolas,"Courier New",monospace; font-size:12.5px; color:#b03a5b; }
+  pre { background:#0d2438; color:#d7e7f5; padding:16px 18px; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.6; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid var(--cyan); background:#f0f8fe; margin:14px 0; padding:10px 16px; color:#334155; border-radius:0 8px 8px 0; }
+  ul { padding-left:24px; }
+  li { margin:4px 0; }
+  a { color:var(--cyan); }
+  hr { border:none; border-top:1px solid var(--line); margin:32px 0; }
+  @media print { nav { display:none; } main { padding:0 8px; } pre { white-space:pre-wrap; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="nt">AEI Framework V1.0.0 · Contents</div>
+  <a class="l2" href="#sec-1">1. Concept and Value of AEI</a>
+  <a class="l3" href="#sec-1-1">1.1 Concept of AEI</a>
+  <a class="l3" href="#sec-1-2">1.2 Value of AEI</a>
+  <a class="l3" href="#sec-1-3">1.3 AEI vs. AGI and Traditional Expert Systems</a>
+  <a class="l3" href="#sec-1-4">1.4 AEI Framework</a>
+  <a class="l2" href="#sec-2">2. Modules and Components of the AEI Framework</a>
+  <a class="l3" href="#sec-2-1">2.1 Two Modules and Their Components</a>
+  <a class="l3" href="#sec-2-2">2.2 Other Components</a>
+  <a class="l2" href="#sec-3">3. Three Core Flows</a>
+  <a class="l3" href="#sec-3-1">3.1 Creation Contract</a>
+  <a class="l3" href="#sec-3-2">3.2 Execution Contract</a>
+  <a class="l2" href="#sec-4">4. System Structure and Assembly</a>
+  <a class="l3" href="#sec-4-1">4.1 Module Assembly</a>
+  <a class="l3" href="#sec-4-2">4.2 Responsibilities of System Components (Retained Part)</a>
+  <a class="l3" href="#sec-4-3">4.3 Ports and Minimal Replacements</a>
+  <a class="l3" href="#sec-4-4">4.4 Cleanup Accompanying the Port-Boundary Review</a>
+  <a class="l2" href="#sec-5">5. Data and Storage Baseline</a>
+  <a class="l2" href="#sec-6">6. Deployment and Operation</a>
+  <a class="l3" href="#sec-6-1">6.1 CLI</a>
+  <a class="l3" href="#sec-6-2">6.2 Model Configuration Example</a>
+  <a class="l3" href="#sec-6-3">6.3 Static Assets</a>
+  <a class="l2" href="#sec-7">7. Front-end Page Set</a>
+  <a class="l2" href="#sec-8">8. Acceptance and Gates</a>
+  <div class="lang">Language: <a href="AEI%20Framework_CN_V1.0.0.html">中文版</a> | English</div>
+</nav>
+<main>
+<h1>AEI Framework V1.0.0</h1>
+<h2 id="sec-1">1. Concept and Value of AEI</h2>
+<h3 id="sec-1-1">1.1 Concept of AEI</h3>
+<p>The capabilities of large language models (LLMs) continue to improve rapidly, and the realization of AGI may no longer be far away; yet LLMs alone can hardly accomplish work that is highly specialized, highly domain-specific, and dependent on deep expert experience. Artificial Expert Intelligence (AEI) establishes a methodology and framework that combines the capabilities of LLMs with expert experience, making it possible to preserve, distill, and utilize expert experience and to rapidly build trustworthy, executable, and evolvable expert-level agents.</p>
+<h3 id="sec-1-2">1.2 Value of AEI</h3>
+<p>For individuals, AEI makes it possible to digitize, AI-enable, and preserve one's own experience and knowledge. Everyone can rely on AEI to retain their experience and demonstrate their value, and in the future may even realize the monetization of expert experience. For enterprises, AEI makes it possible to build AEI Agents that both preserve the experience of internal experts and support business operations—an effective path toward AI transformation in the age of AI.</p>
+<p>As the era of superintelligence arrives, many jobs and professions of the future may be replaced by AI. Do people themselves still hold value? How can human value be expressed in the era of superintelligence? The fact is that, over thousands of years of history, the knowledge, data, experience, opinions, articles, and books that humans have continuously summarized and formed by actively discovering new fields, exploring new topics, and fully going through the journey from concept to research to execution have all become the free distillation source for today's large AI models and the foundation of AI intelligence. In the future, the new knowledge, data, experience, opinions, and articles that humans form while exploring more new fields will, in one way or another, become part of AI models and AI intelligence. This process should reflect the value of humanity in a fairer way. AEI will enable every person to effectively preserve their own knowledge, data, experience, and opinions. When this continuously generated new knowledge and experience carries value, that is the moment when humans and AI can coexist in harmony. This is also the ultimate value of AEI.</p>
+<h3 id="sec-1-3">1.3 AEI vs. AGI and Traditional Expert Systems</h3>
+<table>
+<thead><tr><th>Dimension</th><th>Traditional Expert System</th><th>AGI</th><th>AEI</th></tr></thead>
+<tbody>
+<tr><td><strong>Source of knowledge</strong></td><td>Rules written manually</td><td>Self-learning from massive data</td><td>Encapsulated expert experience + LLM generalization</td></tr>
+<tr><td><strong>Reasoning capability</strong></td><td>Based on fixed rule chains</td><td>General reasoning, but unstable</td><td>LLM reasoning + rule constraints</td></tr>
+<tr><td><strong>Adaptability</strong></td><td>Poor; rule changes require manual work</td><td>Strong, but prone to hallucination</td><td>Moderate; experts can iterate expertise quickly</td></tr>
+<tr><td><strong>Explainability</strong></td><td>Strong; rules are traceable</td><td>Weak; black box</td><td>Strong; the complete decision chain is recorded</td></tr>
+<tr><td><strong>Perception</strong></td><td>None</td><td>None (text input only; on-site status is relayed by humans)</td><td>Yes (the input module connects to sensors and continuously writes physical state into the system; the first stage of "acquire → reason → execute → receipt" changes from <strong>one-time data acquisition</strong> to <strong>continuous observation</strong>)</td></tr>
+<tr><td><strong>Execution capability</strong></td><td>None</td><td>None</td><td>Yes (execution module: constraints and checks + output and execution; once connected to intelligent terminals, it can directly drive software terminals and hardware terminals, possessing true terminal execution capability)</td></tr>
+<tr><td><strong>Domain depth</strong></td><td>High (depends on rule quality)</td><td>Medium (general knowledge)</td><td>High (integrates expert experience)</td></tr>
+<tr><td><strong>Maintenance cost</strong></td><td>High</td><td>Low (but hard to tune)</td><td>Medium (modular, maintained on demand)</td></tr>
+</tbody></table>
+<h3 id="sec-1-4">1.4 AEI Framework</h3>
+<p>We will provide a complete AEI Framework. The AEI Framework contains all of AEI's modules and components. Once the AEI Framework is deployed, users can create their own expert-level AEI agents.</p>
+<hr>
+<h2 id="sec-2">2. Modules and Components of the AEI Framework</h2>
+<h3 id="sec-2-1">2.1 Two Modules and Their Components</h3>
+<table>
+<thead><tr><th>Module No.</th><th>Module</th><th>Components</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Module 1</strong></td><td><strong>LLM</strong></td><td>C01–C06</td><td>C01 Model Gateway, C02 Model Router, C03 Context Manager, C04 Prompt, C05 Output Parser, C06 Content Safety</td></tr>
+<tr><td><strong>Module 2</strong></td><td><strong>Expertise</strong></td><td>C07–C13</td><td>C07 Expertise Manager, C08 Raw Experience Store, C09 Essence Distiller, C10 Experience Evaluator, C11 Skill Package Repository, C12 Expertise Trigger, C13 Expertise Editor</td></tr>
+</tbody></table>
+<h3 id="sec-2-2">2.2 Other Components</h3>
+<p>C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33.</p>
+<p>The assembly is fixed at <strong>33 components</strong>:</p>
+<ul><li>Module 1 LLM: C01–C06 (6)</li><li>Module 2 Expertise: C07–C13 (7)</li><li>Other components: C14–C33 (20)</li></ul>
+<hr>
+<h2 id="sec-3">3. Three Core Flows</h2>
+<table>
+<thead><tr><th>#</th><th>Flow</th><th>Main Entry</th><th>Key Components</th><th>Acceptance</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Extract Expertise</strong></td><td>Entry (text / speech-to-text) → Archive → AI distillation → AI conflict resolution → Auto-solidification</td><td>C08 → C09 → C10 → C11 (C01 participates in extraction)</td><td>Humans only enter material; AI automatically derives rules, rewrites or rejects conflicting entries, then writes them into the skill package through the C09 confirmation gate and refreshes the expertise scope; when auto-solidification fails, the draft is kept with an "Ask AI to retry" fallback</td></tr>
+<tr><td>2</td><td><strong>Create Agent</strong></td><td>Conversational creation → Assembly preview → Confirm creation</td><td>C14 + C33 + C31 + C17</td><td>The conversation converges on three slots (scenario / materials / output); the preview lists the LLM + Expertise components; after submission the instance is persisted and skill packages are bound</td></tr>
+<tr><td>3</td><td><strong>Workbench Q&amp;A</strong></td><td>Select Agent → Ask → Get task handle → Poll terminal state</td><td>C15 → two-node C17 flow (C07 retrieval → C01 generation)</td><td><code>flow_spec=[expertise, llm]</code>, <code>flow_source=spec</code>, terminal state <code>succeeded</code></td></tr>
+</tbody></table>
+<p>Workbench Q&amp;A contract: a request contains only <code>agent_id</code> and <code>question</code> (<code>attachments</code> / <code>stream</code> / <code>idempotency_key</code> have been removed); the service retains only <code>Ask</code> and <code>GetTask</code>; material upload, decision-chain queries, task abort, and task listing have been removed. The front-end Q&amp;A page contains only the question input and task polling.</p>
+<h3 id="sec-3-1">3.1 Creation Contract</h3>
+<ul><li>Creation has only <strong>three slots</strong>: <code>scenario</code>, <code>materials</code>, <code>output</code>.</li><li>Removed <code>channel</code>, complexity (<code>complexity</code>), optional slots, and skip semantics (<code>optional</code> / <code>skip_optional</code> / <code>skip_all_optional</code>).</li><li>Removed <code>idempotency_key</code> and duplicate suppression from the create/submit interfaces; <code>CommitCreateRequest</code> retains only <code>confirmed</code>, optional <code>bindings</code> (<code>Model</code> / <code>Packages</code> only), and optional <code>name</code>.</li><li>Assembly <code>Bindings</code> retains only <code>Model</code> (model identifier) and <code>Packages</code> (<code>C07</code> skill-package mapping); template, tool, and ruleset bindings have been removed.</li><li>Besides the session identifier and trace fields, <code>AnswerCreateRequest</code> accepts only <code>utterance</code>; <code>CommitCreateRequest</code> no longer accepts <code>config_version</code> or an idempotency key.</li></ul>
+<h3 id="sec-3-2">3.2 Execution Contract</h3>
+<ul><li><code>FlowSpec</code> removes <code>Channels</code>, <code>ConfigVersion</code>, <code>Policy</code>; <code>Carrier</code> removes <code>Channel</code>; <code>rtm.Input</code> removes <code>Subject</code>.</li><li>C17 executes only the two-node <code>expertise → llm</code> flow; the <code>validate</code> branch and the clamp/ruleengine/signoff dependencies have been removed.</li><li>The answer text has no separate HTTP retrieval endpoint: the execution engine takes the answer text from the last successful node in the reference environment and returns it as-is with the task handle and polling status via <code>RunHandle.Answer</code> / <code>RunTrace.Answer</code> → workbench <code>TaskHandle.Answer</code> / <code>BackendResult.Answer</code> / <code>BackendTrace.Answer</code> (empty when nothing was produced or the task failed; error messages are not substituted). The C01 generation node does not write to the C15 decision chain—this is an existing product boundary of the full edition, and acceptance is judged by the task structure and terminal state.</li></ul>
+<hr>
+<h2 id="sec-4">4. System Structure and Assembly</h2>
+<h3 id="sec-4-1">4.1 Module Assembly</h3>
+<ul><li><code>creator/contract.BaseModules()</code> returns only <code>[LLM, Expertise]</code> (Module 1, Module 2); <code>DefaultModuleOrder()</code> returns <code>[Expertise, LLM]</code>.</li><li>Legacy complexity, on-demand module, and optional module entry points (<code>ComplexityOf</code> / <code>OnDemandModules</code> / <code>OptionalModules</code>, etc.) have been removed together with the trimmed creation contract; <code>ModulesOf()</code> / <code>ComponentsFor()</code> always return the 2 modules and the 33-component list.</li><li><code>baseComponents()</code> explicitly enumerates the 33 retained components (C01–C33) and appends no removed components.</li><li>Skill-package binding: at creation time <code>Bindings.Packages["C07"]</code> points to a solidified skill package; when unbound, Q&amp;A still runs through the C07 retrieval fallback path.</li></ul>
+<h3 id="sec-4-2">4.2 Responsibilities of System Components (Retained Part)</h3>
+<table>
+<thead><tr><th>Component</th><th>Responsibility</th><th>Trimming Notes</th></tr></thead>
+<tbody>
+<tr><td>C14</td><td>Agent creation proxy</td><td>Removed the DryRun port, trial-run gate, and complex-type branch; retains only the simple three-slot lifecycle</td></tr>
+<tr><td>C15</td><td>Workbench &amp; portal</td><td>Retains only Q&amp;A and task queries (<code>Ask</code> / <code>GetTask</code>); material upload (which relies on the removed document module), decision-chain queries, task abort, task listing, and idempotent replay have been removed; the task ledger retains only <code>workbench_tasks</code></td></tr>
+<tr><td>C16</td><td>Open API gateway</td><td>Retains external REST calls to created Agents and callbacks; the streaming channel is not wired (returns capability unavailable); the idempotency port, idempotency-key index, and <code>request_fp</code> audit field have been removed (the same key no longer replays)</td></tr>
+<tr><td>C17</td><td>Agent Runtime execution engine</td><td>Executes only the two-node <code>expertise → llm</code> flow; removed tool/skill/validate/dispatch nodes and related dependencies</td></tr>
+<tr><td>C18</td><td>Memory component</td><td>Retained (used by the C03 context manager); single-machine mode uses in-memory storage plus ledger persistence; the vector index is a dev-mode in-memory implementation (term-hit scoring, not a real vector store)</td></tr>
+<tr><td>C19–C22</td><td>C19 decision-chain recorder / C20 credential vault / C21 audit service / C22 instance &amp; tenant isolator</td><td>Retained</td></tr>
+<tr><td>C23–C27</td><td>C23 structured storage adapter / C24 cache &amp; session store / C25 object storage adapter / C26 identity &amp; access service / C27 tenant &amp; organization management</td><td>Retained</td></tr>
+<tr><td>C28–C31</td><td>C28 data masking service / C29 i18n &amp; localization service / C30 installer &amp; deployment manager / C31 Agent manager</td><td>Retained; C31 removes the configuration-version dependency</td></tr>
+<tr><td>C32</td><td>Admin console</td><td>Retains only health, Agent management, service configuration (LLM/speech service pools with automatic failover), and storage projection</td></tr>
+<tr><td>C33</td><td>User portal</td><td>Retains only the "My Agents" workspace (select/create Agent, experience entry and distillation projection, expertise-scope tags, and read-only history); legacy <code>/portal/experience</code> and <code>/portal/distill</code> redirect to <code>/portal/agents</code>; document, artifact, and import/export projections have been removed</td></tr>
+</tbody></table>
+<h3 id="sec-4-3">4.3 Ports and Minimal Replacements</h3>
+<ul><li>C08 raw experience: its own record keeps the minimal lineage fields <code>source</code> / <code>timestamp</code> / <code>raw_ref</code>; <code>rawexp/contract</code> has removed the <code>Lineage</code> port and <code>LineageInput</code>, <code>archive</code> no longer depends on a lineage port, and the assembly layer no longer injects a lineage recorder.</li><li>C12 trigger: retains only two kinds of trigger conditions, <code>keyword</code> / <code>api_event</code>; <code>Trigger.SensorPattern</code>, <code>SensorExpr</code>, <code>Context.Sensor/Features</code>, and the <code>sensor_pattern</code> compilation, evaluation, samples, and tests have all been removed.</li><li>C03 context manager: the assembly layer injects only the C18 memory source and the tokenizer; <code>contextmgr/contract</code> has removed <code>DocumentSource</code> / <code>InputSource</code> / <code>DocumentHit</code> / <code>InputHit</code>, <code>SourceType</code> recognizes only <code>memory</code>, and injection uses keyword-hit scoring with budget trimming; health checks no longer include document/input items, and document retrieval and source ports are no longer wired.</li><li>Speech experience: the transcriber is external to the framework (default <code>http://127.0.0.1:8300/transcribe</code>; it can be overridden via <code>AEI_TRANSCRIBE_URL</code> or the admin console's "Service Configuration" speech pool, taking effect immediately). The service pool supports multiple speech endpoints (full transcription URLs, including custom paths such as Dify <code>/v1/audio-to-text</code>; optional Bearer key or key environment variable), priority-based selection, per-request failover, and a 30-second failure cooldown; probes verify with a real silent WAV POST. The framework retains <code>/api/portal/media</code> media upload and the <code>pending_transcript</code> state machine.</li><li>Model configuration: only <code>chat</code> and <code>embedding</code> models are supported through the C01 gateway; dedicated models (asr / ocr / video / detect / signal / forecast / control) and their executors have been removed together with the ML module. The admin console's "Service Configuration" is the only administrator configuration entry: the LLM pool and speech pool are both stored in <code>&lt;data_dir&gt;/config/services.json</code>, supporting multiple endpoints, priority-based selection, per-request failover, and connectivity probes, effective upon save. The legacy vendor-connection / model-registration / task-routing pages and the corresponding <code>/api/admin/models*</code> endpoints have been removed; <code>config/models.json</code> is retained only as a fallback for C01 construction.</li><li>Agent-centric: <code>userportal/contract</code> adds an <code>AgentScope</code> projection and an automatic resolution port; experience ownership is pinned to <code>userportal_agent_scopes</code> by <code>(tenant, user, agent)</code>, so ownership is not lost when an Agent is renamed or the process restarts. Expertise-scope tags are automatically induced from the experience under each Agent (LLM first, keyword fallback); failure only degrades and never overturns archived experience. After a successful archive, the system automatically triggers "C09 distillation draft → AI item-by-item decision (accept when there is no conflict; reject or rewrite-then-accept on conflict) → auto-solidify through the C09 <code>Confirm</code> authorization, conflict gate, and evaluation"; when AI is unavailable or solidification fails, the draft is kept with an "Ask AI to retry" fallback. Naming happens inside the creation conversation (<code>CommitCreateRequest.Name</code>), and an Agent can be renamed in "My Agents" after creation.</li></ul>
+<h3 id="sec-4-4">4.4 Cleanup Accompanying the Port-Boundary Review</h3>
+<table>
+<thead><tr><th>Scope</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>C15 workbench contract</td><td>Removed <code>Material</code> / <code>MediaKind</code> / <code>Chain</code> / <code>UploadRequest</code> / <code>ChainRequest</code> / <code>ListMaterialsRequest</code> / <code>GetMaterialRequest</code> / <code>AbortRequest</code> / <code>ListTasksRequest</code>, <code>DocStore</code> / <code>MaterialPut</code> / <code>ChainSource</code>, <code>Backend.StreamCapable/Stream/Abort</code>; <code>AskRequest</code> drops <code>Attachments</code> / <code>Stream</code> / <code>IdempotencyKey</code>, <code>TaskRecord</code> drops <code>IdempotencyKey</code></td></tr>
+<tr><td>C15 implementation &amp; wiring</td><td><code>portal.Service</code> keeps only <code>Ask</code> / <code>GetTask</code> / <code>Health</code>; <code>memstore</code> stores only tasks; <code>boot/workbench.go</code> exposes only <code>WorkbenchAsk</code> / <code>WorkbenchGetTask</code>; <code>boot/workbenchstore.go</code> keeps only <code>workbench_tasks</code>; <code>siteserver</code> routes are only <code>POST /api/workbench/ask</code>, <code>GET /api/workbench/tasks/{id}</code>, <code>GET /api/workbench/health</code>; purging a tenant deletes only <code>workbench_tasks</code></td></tr>
+<tr><td>C16 open API gateway</td><td>Contract and implementation remove the idempotency port: <code>InvokeRequest</code> / <code>Subscription</code> / <code>ExecutionRequest</code> / <code>TaskRecord</code> drop <code>IdempotencyKey</code>, <code>TaskRecord</code> drops <code>RequestFP</code>, <code>Store</code> drops <code>BindKey</code> / <code>GetByIdempotency</code> / <code>BindSubKey</code> / <code>GetSubByIdempotency</code>; error codes are reduced from 19 to 17; execution task IDs in the assembly layer are generated fresh each time</td></tr>
+<tr><td>Data migration</td><td><code>0001_lite_baseline</code> removes the <code>workbench_materials</code> and <code>workbench_idem</code> tables and their indexes (<code>.down.sql</code> synchronized); <code>vault_idempotency</code>, <code>adminconsole_idem</code>, and <code>userportal_idem</code> are retained</td></tr>
+<tr><td>Front-end &amp; i18n entries</td><td><code>ask</code> in <code>lib/workbench.ts</code> accepts only <code>agent_id</code> / <code>question</code>; <code>Ask.tsx</code> removes the attachment input, the <code>newKey()</code> idempotency key, and the related i18n keys (all three languages synchronized); the admin-console model endpoint hint no longer mentions the seven dedicated kinds</td></tr>
+<tr><td>Self-check &amp; copy</td><td>The <code>aei doctor</code> capability-boundary warning list drops the vanished C03 document injection and C15 document upload; C16 streaming channel, C30 offline package signature, C32 config, and C33 analyzer are still reported as capability boundaries</td></tr>
+<tr><td>Contract surface</td><td><code>surface_golden.txt</code> is re-signed for this round of trimming (removed items in C08/C12/C03/C15/C16); related unit and contract tests are converged accordingly</td></tr>
+</tbody></table>
+<hr>
+<h2 id="sec-5">5. Data and Storage Baseline</h2>
+<ul><li><strong>Fresh schema</strong>: <code>aei/migrations/sqlite</code> and <code>aei/migrations/postgres</code> each have two pairs of migration files:</li><li><code>0001_lite_baseline.up.sql</code> / <code>0001_lite_baseline.down.sql</code> (baseline: 31 business tables)</li><li><code>0002_agent_scopes.up.sql</code> / <code>0002_agent_scopes.down.sql</code> (adds the <code>userportal_agent_scopes</code> table, unique key <code>scope_key</code>, tenant index <code>idx_userportal_agent_scopes_tenant</code>)</li><li><code>sqlcore.SchemaVersion = "0002"</code>; the boot-layer ledger table-creation threshold constants (<code>agmLedgerMigration</code>, etc.) remain <code>"0001"</code>, because these tables are created by the baseline migration; the threshold checks the migration version the table belongs to and does not advance with 0002.</li><li>Only retained tables are created: baseline 31 + 1 added by <code>0002</code> = <strong>32 business tables</strong> (plus the migration meta table <code>schema_migrations</code> and SQLite's internal <code>sqlite_sequence</code>): audit, IAM, tenant &amp; distribution, decision chain, credential vault &amp; idempotency (<code>vault_idempotency</code>), masking rules, memory, creation sessions/instances/snapshots/specs, Agent manager profiles &amp; tasks, workbench tasks (<code>workbench_tasks</code> only), admin-console idempotency/confirmations, user-portal locale/idempotency/tasks/media, Agent ownership &amp; expertise scopes (<code>userportal_agent_scopes</code>), isolated instances, OIDC requests, raw experience records &amp; WAL, skill package repository &amp; current versions.</li><li><strong>No legacy upgrade compatibility</strong>: this is the first public release and does not provide in-place upgrades of pre-public legacy databases; a fresh installation migrates directly 0001 → 0002, and purging a tenant also deletes the corresponding rows in <code>userportal_agent_scopes</code>.</li><li>The remaining idempotency tables (<code>vault_idempotency</code> / <code>adminconsole_idem</code> / <code>userportal_idem</code>) serve only existing write interfaces; workbench material/idempotency tables (<code>workbench_materials</code> / <code>workbench_idem</code>) and the gateway idempotency index have been removed with the C15 / C16 trimming; the creation/submission flows have no idempotency tables or duplicate suppression.</li></ul>
+<hr>
+<h2 id="sec-6">6. Deployment and Operation</h2>
+<h3 id="sec-6-1">6.1 CLI</h3>
+<p><code>aei</code> retains: <code>version</code>, <code>doctor</code>, <code>serve</code>, <code>apikey</code>, <code>init</code>/<code>install</code>, <code>up</code>, <code>upgrade</code>, <code>rollback</code>, <code>model</code>, <code>storage</code>, <code>admin</code>, <code>uninstall</code>, <code>help</code>.</p>
+<ul><li><code>aei model</code> accepts only <code>chat</code> / <code>embedding</code> models; the model endpoint fields in <code>models.json</code> keep only the required items (including <code>vision</code> and the optional <code>io_schema</code> compatibility field; <code>infer_params</code> is no longer accepted).</li><li><code>aei doctor</code> reports the health of retained components and configuration; the removed ruleset/skill-credential checks have been removed together with the features.</li><li>The dev-mode substitute ledger (<code>DevSubstitutes</code>) retains only <code>c01.dev-provider</code> and <code>c03.tokenizer</code> (conditionally <code>c01.model-shadow:*</code>).</li></ul>
+<h3 id="sec-6-2">6.2 Model Configuration Example</h3>
+<p><code>&lt;data_dir&gt;/config/models.json</code> declares only chat / embedding models and vendor protocols (<code>openai</code> / <code>anthropic</code> / <code>gemini</code>):</p>
+<pre><code>{
+  "providers": [
+    { "id": "deepseek", "kind": "openai", "endpoint": "https://api.deepseek.com", "api_key_env": "DEEPSEEK_API_KEY" }
+  ],
+  "models": [
+    { "id": "deepseek-chat", "provider": "deepseek", "kind": "chat", "native_id": "deepseek-chat" }
+  ],
+  "routes": [
+    { "task": "qa", "model": "deepseek-chat" }
+  ]
+}</code></pre>
+<p><code>&lt;data_dir&gt;/config/services.json</code>, written by the admin console's "Service Configuration", is the runtime service pool: <code>llm_pool</code> and <code>transcribe_pool</code> each hold multiple endpoints (<code>id</code> / <code>name</code> / <code>endpoint</code> / <code>model</code> / priority / <code>enabled</code> / timeout / key or key environment variable), hot-reloaded on save; speech endpoints take a full transcription URL (which may include custom paths such as Dify <code>/v1/audio-to-text</code>), and transcription requests carry <code>request_id=mediaRef</code>. <code>config/models.json</code> serves only as a construction-time fallback for the C01 gateway and is no longer written by the admin console.</p>
+<h3 id="sec-6-3">6.3 Static Assets</h3>
+<p><code>aei/internal/delivery/siteserver/web</code> embeds the build output of <code>aei/console</code>; after changing the front end, re-run <code>npm run build</code> and copy <code>console/dist</code> into <code>web/</code> (<code>make console</code>).</p>
+<hr>
+<h2 id="sec-7">7. Front-end Page Set</h2>
+<table>
+<thead><tr><th>Site</th><th>Page</th><th>Route</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Public</td><td>Login / Register</td><td><code>/login</code>, <code>/register</code></td><td>Registration does not create a session; the user must sign in afterwards</td></tr>
+<tr><td>User portal <code>/portal</code></td><td>My Agents (default)</td><td><code>/portal/agents</code></td><td>Select/create Agent, entry only (text / speech-to-text), expertise-scope tags and read-only history; <code>/portal</code> redirects here</td></tr>
+<tr><td>User portal <code>/portal</code></td><td>Create Agent</td><td><code>/portal/create</code></td><td>Conversational creation (naming in the conversation, three-slot convergence, assembly preview and confirmation)</td></tr>
+<tr><td>User portal <code>/portal</code></td><td>Legacy entry compatibility</td><td><code>/portal/experience</code>, <code>/portal/distill</code></td><td>Both redirect to <code>/portal/agents</code> so old bookmarks do not land on a blank page</td></tr>
+<tr><td>Workbench <code>/workbench</code></td><td>Q&amp;A</td><td><code>/workbench</code> (default)</td><td>Select Agent, ask, poll the terminal state and display the answer text</td></tr>
+<tr><td>Admin console <code>/admin</code></td><td>Runtime status (health)</td><td><code>/admin/health</code> (default)</td><td>Conclusion-first summary cards and component groups</td></tr>
+<tr><td>Admin console <code>/admin</code></td><td>Agent management</td><td><code>/admin/agents</code></td><td>List and status of Agents in the tenant</td></tr>
+<tr><td>Admin console <code>/admin</code></td><td>Service configuration (LLM/speech service pools and automatic failover)</td><td><code>/admin/services</code> (<code>/admin/models</code> redirects here)</td><td>Endpoint cards, priority, key mode, probes, and failover</td></tr>
+<tr><td>Admin console <code>/admin</code></td><td>Data storage</td><td><code>/admin/storage</code></td><td>Storage overview and advanced settings</td></tr>
+</tbody></table>
+<p>The front end has 9 effective routes in total (including login/register), plus redirects for <code>/portal</code>, <code>/portal/experience</code>, <code>/portal/distill</code>, <code>/admin</code>, and <code>/admin/models</code>. The front-end contract projection is synchronized accordingly: <code>lib/portal.ts</code> is narrowed to the Agent workspace (Agent list/creation/rename, experience entry and automatic distillation, AgentScope and expertise-scope tags); <code>lib/admin.ts</code> keeps only health/Agents/service pools/storage; <code>lib/workbench.ts</code> keeps only Q&amp;A (no <code>attachments</code> / <code>idempotency_key</code>) and task queries; <code>sites/workbench/Ask.tsx</code> contains only the question input, task polling, and answer display.</p>
+<hr>
+<h2 id="sec-8">8. Acceptance and Gates</h2>
+<table>
+<thead><tr><th>Item</th><th>Command / Criterion</th></tr></thead>
+<tbody>
+<tr><td>Backend build</td><td><code>go build ./...</code></td></tr>
+<tr><td>Backend static check</td><td><code>go vet ./...</code></td></tr>
+<tr><td>Backend tests</td><td><code>go test ./...</code></td></tr>
+<tr><td>Contract surface freeze</td><td><code>go test ./test/contract -run TestContractSurfaceFrozen</code> (33 contract packages, <code>surface_golden.txt</code> re-signed)</td></tr>
+<tr><td>Front-end build</td><td><code>cd aei/console &amp;&amp; npm run build</code></td></tr>
+<tr><td>Front-end gates</td><td><code>cd aei/console &amp;&amp; npm run lint</code> (hooks order / UI literals / i18n keys / Agent picker / session probe / time format / UI contract / unparsed conflicts)</td></tr>
+<tr><td>Embedded assets</td><td><code>go test ./internal/delivery/siteserver</code> (asserts current page entries are present and removed page entries are absent)</td></tr>
+<tr><td>Installation &amp; migration</td><td><code>aei init</code> fresh installation; migration script continuity check</td></tr>
+<tr><td>Health check</td><td><code>aei doctor</code>; <code>GET /api/health</code></td></tr>
+<tr><td>Three-flow replay</td><td>Experience entry → distillation → solidification; conversational creation → preview → submit; workbench select Agent → ask → terminal state <code>succeeded</code></td></tr>
+</tbody></table>
+<blockquote><p>On the warnings of <code>aei doctor</code> (measured): dev mode ships two substitutes, <code>c01.dev-provider</code> / <code>c03.tokenizer</code>, by default, so the exit code is 1 (warnings exist) as expected; in addition, the C16 streaming channel, C30 offline package signature, C32 config, and C33 analyzer report warnings as "capability boundaries"—these capabilities were removed or left unwired by design and are not faults; the C03 document injection and C15 document upload have been removed along with their ports/wiring and no longer appear in the warnings. <code>aei doctor</code> should retain only the substitute warnings and the capability-boundary warnings above, and must not show <code>KindFault</code> items.</p></blockquote>
+</main>
+</div>
+</body>
+</html>

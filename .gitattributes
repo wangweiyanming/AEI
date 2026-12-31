@@ -1,0 +1,7 @@
+# 契约面金样本按字节比对（LF 固化，避免 core.autocrlf 误报全量差异）
+aei/test/contract/surface_golden.txt -text
+
+# 发布物签名与校验清单不做换行转换（差一个字节验签就失败）
+*.sig -text
+*.keyref -text
+SHA256SUMS.txt -text

@@ -1,0 +1,17 @@
+{
+  "domain": "notify",
+  "entries": {
+    "notify.agent.created": "Agent {name} 已建立",
+    "notify.agent.state_changed": "Agent {name} 目前狀態為 {state}",
+    "notify.expertise.confirmed": {
+      "one": "已固化 {count} 則經驗條目",
+      "other": "已固化 {count} 則經驗條目"
+    },
+    "notify.export.ready": "匯出完成：{file}",
+    "notify.import.done": {
+      "one": "已匯入 {count} 項",
+      "other": "已匯入 {count} 項"
+    },
+    "notify.system.maintenance": "預定維護時間：{at}"
+  }
+}

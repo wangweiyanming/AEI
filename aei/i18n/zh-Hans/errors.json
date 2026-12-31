@@ -1,0 +1,20 @@
+{
+  "domain": "errors",
+  "entries": {
+    "error.bad_request": "请求不合法",
+    "error.unauthenticated": "请先登录",
+    "error.forbidden": "你没有执行该操作的权限",
+    "error.not_found": "请求的资源不存在",
+    "error.conflict": "该资源已被他人修改",
+    "error.unprocessable": "请求未通过校验",
+    "error.too_many_requests": "请求过于频繁，请稍后再试",
+    "error.unavailable": "依赖的服务当前不可用",
+
+    "error.i18n.bundle_not_found": "缺少语言包",
+    "error.i18n.fallback_used": "缺少对应译文，已按默认语言显示",
+
+    "error.validation.required": "{field} 不能为空",
+    "error.validation.too_long": "{field} 最长 {max} 个字符",
+    "error.trace": "追踪标识：{trace_id}"
+  }
+}

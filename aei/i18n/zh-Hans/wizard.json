@@ -1,0 +1,19 @@
+{
+  "domain": "wizard",
+  "entries": {
+    "wizard.welcome": "欢迎使用 AEI Framework",
+    "wizard.step": "第 {current} 步，共 {total} 步",
+
+    "wizard.mode.title": "选择部署形态",
+    "wizard.mode.single": "单机——单个进程，不依赖任何外部服务",
+    "wizard.mode.standard": "标准——PostgreSQL 与 Redis 作为外部服务接入",
+    "wizard.mode.scale": "规模化——集群部署",
+
+    "wizard.data_dir.label": "数据目录",
+    "wizard.port.label": "监听端口",
+    "wizard.locale.label": "界面语言",
+
+    "wizard.finish": "完成设置",
+    "wizard.precheck.blocked": "环境预检未通过，请先处理下列项目再重试"
+  }
+}

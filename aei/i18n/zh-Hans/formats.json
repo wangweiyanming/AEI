@@ -1,0 +1,22 @@
+{
+  "timezone": "Asia/Shanghai",
+  "date": {
+    "short": "2006-01-02",
+    "long": "2006年1月2日",
+    "time": "15:04:05",
+    "datetime": "2006-01-02 15:04:05"
+  },
+  "number": {
+    "group": ",",
+    "decimal": ".",
+    "group_size": 3
+  },
+  "currency": {
+    "code": "CNY",
+    "symbol": "¥",
+    "position": "before",
+    "space": false,
+    "digits": 2
+  },
+  "calendar": "gregory"
+}

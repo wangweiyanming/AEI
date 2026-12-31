@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "default_locale": "zh-Hans",
+  "locales": [
+    {"code": "zh-Hans", "name": "简体中文", "status": "active", "coverage": 1.0},
+    {"code": "en", "name": "English", "status": "active", "coverage": 1.0}
+  ]
+}

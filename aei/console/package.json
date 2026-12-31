@@ -1,0 +1,30 @@
+{
+  "name": "aei-console",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AEI 三站点前端骨架：C33 用户站点 / C32 管理控制台 / C15 工作台，共用组件库，构建为静态资源内嵌 aei-core",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src --ext .ts,.tsx --max-warnings 0 && node scripts/check-hooks-order.mjs && node scripts/check-literals.mjs && node scripts/check-keys.mjs && node scripts/check-agent-picker.mjs && node scripts/check-session-probe.mjs && node scripts/check-format.mjs && node scripts/check-ui-contract.mjs && node scripts/check-unparsed-conflicts.mjs",
+    "test:guard": "node scripts/check-api-guard.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^8.57.0",
+    "typescript": "~5.5.4",
+    "vite": "^5.4.8"
+  }
+}

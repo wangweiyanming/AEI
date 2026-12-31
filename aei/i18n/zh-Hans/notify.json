@@ -1,0 +1,17 @@
+{
+  "domain": "notify",
+  "entries": {
+    "notify.agent.created": "Agent {name} 已创建",
+    "notify.agent.state_changed": "Agent {name} 当前状态为 {state}",
+    "notify.expertise.confirmed": {
+      "one": "已固化 {count} 条经验条目",
+      "other": "已固化 {count} 条经验条目"
+    },
+    "notify.export.ready": "导出完成：{file}",
+    "notify.import.done": {
+      "one": "已导入 {count} 项",
+      "other": "已导入 {count} 项"
+    },
+    "notify.system.maintenance": "计划维护时间：{at}"
+  }
+}

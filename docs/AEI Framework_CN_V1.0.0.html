@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEI Framework V1.0.0 · 中文版</title>
+<style>
+  :root { --navy:#061F32; --cyan:#08A6F6; --ink:#1f2937; --mut:#6b7280; --line:#e5e7eb; --bg:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; }
+  .wrap { display:flex; max-width:1280px; margin:0 auto; }
+  nav { width:290px; flex-shrink:0; position:sticky; top:0; height:100vh; overflow-y:auto; padding:24px 16px; background:#fff; border-right:1px solid var(--line); }
+  nav .nt { font-size:13px; font-weight:700; color:var(--navy); letter-spacing:.08em; margin-bottom:10px; }
+  nav a { display:block; text-decoration:none; color:#374151; font-size:13px; padding:3px 8px; border-radius:6px; }
+  nav a.l2 { font-weight:600; margin-top:6px; }
+  nav a.l3 { padding-left:22px; color:var(--mut); font-size:12px; }
+  nav a:hover { background:#eef6fc; color:var(--navy); }
+  nav .lang { margin-top:16px; padding:8px 8px 0; border-top:1px solid var(--line); font-size:12px; color:var(--mut); }
+  nav .lang a { display:inline; padding:0; color:var(--cyan); font-size:12px; }
+  main { flex:1; min-width:0; padding:40px 56px 80px; background:#fff; }
+  h1 { color:var(--navy); font-size:30px; border-bottom:3px solid var(--cyan); padding-bottom:12px; }
+  h2 { color:var(--navy); font-size:23px; margin-top:44px; border-left:5px solid var(--cyan); padding-left:12px; }
+  h3 { color:#0b3552; font-size:18px; margin-top:30px; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:13.5px; }
+  th { background:var(--navy); color:#fff; padding:8px 10px; text-align:left; font-weight:600; }
+  td { border:1px solid var(--line); padding:7px 10px; vertical-align:top; }
+  tr:nth-child(even) td { background:#f4f8fb; }
+  code { background:#eef2f6; padding:1px 6px; border-radius:4px; font-family:Consolas,"Courier New",monospace; font-size:12.5px; color:#b03a5b; }
+  pre { background:#0d2438; color:#d7e7f5; padding:16px 18px; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.6; }
+  pre code { background:none; color:inherit; padding:0; }
+  blockquote { border-left:4px solid var(--cyan); background:#f0f8fe; margin:14px 0; padding:10px 16px; color:#334155; border-radius:0 8px 8px 0; }
+  ul { padding-left:24px; }
+  li { margin:4px 0; }
+  a { color:var(--cyan); }
+  hr { border:none; border-top:1px solid var(--line); margin:32px 0; }
+  @media print { nav { display:none; } main { padding:0 8px; } pre { white-space:pre-wrap; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="nt">AEI Framework V1.0.0 · 目录</div>
+  <a class="l2" href="#sec-1">1. AEI的概念和价值</a>
+  <a class="l3" href="#sec-1-1">1.1 AEI的概念</a>
+  <a class="l3" href="#sec-1-2">1.2 AEI的价值</a>
+  <a class="l3" href="#sec-1-3">1.3 AEI与AGI及传统专家系统</a>
+  <a class="l3" href="#sec-1-4">1.4 AEI Framework</a>
+  <a class="l2" href="#sec-2">2. AEI Framework的模块和组件</a>
+  <a class="l3" href="#sec-2-1">2.1 两个模块及其组件</a>
+  <a class="l3" href="#sec-2-2">2.2 其他组件</a>
+  <a class="l2" href="#sec-3">3. 三条核心链路</a>
+  <a class="l3" href="#sec-3-1">3.1 创建契约</a>
+  <a class="l3" href="#sec-3-2">3.2 执行契约</a>
+  <a class="l2" href="#sec-4">4. 系统结构与装配</a>
+  <a class="l3" href="#sec-4-1">4.1 模块装配</a>
+  <a class="l3" href="#sec-4-2">4.2 系统组件职责（保留部分）</a>
+  <a class="l3" href="#sec-4-3">4.3 端口与最小替代</a>
+  <a class="l3" href="#sec-4-4">4.4 端口边界复查的配套清理</a>
+  <a class="l2" href="#sec-5">5. 数据与存储基线</a>
+  <a class="l2" href="#sec-6">6. 部署与运行</a>
+  <a class="l3" href="#sec-6-1">6.1 CLI</a>
+  <a class="l3" href="#sec-6-2">6.2 模型配置示例</a>
+  <a class="l3" href="#sec-6-3">6.3 静态资源</a>
+  <a class="l2" href="#sec-7">7. 前端页集</a>
+  <a class="l2" href="#sec-8">8. 验收与门禁</a>
+  <div class="lang">语言：中文版 ｜ <a href="AEI%20Framework_EN_V1.0.0.html">English</a></div>
+</nav>
+<main>
+<h1>AEI Framework V1.0.0</h1>
+<h2 id="sec-1">1. AEI的概念和价值</h2>
+<h3 id="sec-1-1">1.1 AEI的概念</h3>
+<p>大语言模型（LLM）的能力持续快速提升，AGI的实现可能不再遥远，但仅靠大语言模型难以完成高度细分、高度专业化、需要深厚专家经验的工作。专家人工智能（Artificial Expert Intelligence - AEI）建立了一套方法与框架，将大语言模型的能力与专家经验结合，能够对专家经验进行保存、萃取和利用，快速构建可信赖、可执行、可进化的专家级智能体。</p>
+<h3 id="sec-1-2">1.2 AEI的价值</h3>
+<p>对个人，可以通过AEI把自己的经验和认知进行数字化、AI化、持久化，每个人都可以借助AEI保存自己的经验、体现自己的价值，未来可能实现专家经验变现。对企业，可以通过AEI构建AEI Agent，既能保留企业内部专家的经验，又能给业务运转提供支撑，是企业面向AI时代实现AI转型的有效路径。</p>
+<p>超级AI时代的来临，未来很多工作和职业可能会被AI取代，那么人本身是否还有价值？如何在超级AI时代体现人自身的价值？事实是，历史数千年来，人主动发现新的领域、探索新的课题并且完整经历由概念到研究到执行，并且不断总结形成的知识、数据、经验、观点和文章、书籍，都成为了现在AI大模型免费蒸馏的源泉和AI智力的基础。未来，人探索更多的新领域和即将总结形成的新的知识、数据、经验、观点、文章都会以某种方式成为AI模型和AI智力的一部分，这个过程应当以一种更加公允的方式体现出人的价值。AEI将能够帮助每个人有效保存属于自己的知识、数据、经验和观点，当这些源源不断产生的新的知识和经验具备价值的时候，就是人和AI能够和谐共存的时候。这也是AEI的终极价值。</p>
+<h3 id="sec-1-3">1.3 AEI与AGI及传统专家系统</h3>
+<table>
+<thead><tr><th>维度</th><th>传统专家系统</th><th>AGI</th><th>AEI</th></tr></thead>
+<tbody>
+<tr><td><strong>知识来源</strong></td><td>人工编写规则</td><td>从海量数据自学习</td><td>专家经验封装 + 大模型泛化</td></tr>
+<tr><td><strong>推理能力</strong></td><td>基于固定规则链</td><td>通用推理，但不稳定</td><td>大模型推理 + 规则约束</td></tr>
+<tr><td><strong>适应性</strong></td><td>差，规则变更需人工</td><td>强，但可能产生幻觉</td><td>中，专家可快速迭代专家技能</td></tr>
+<tr><td><strong>可解释性</strong></td><td>强，规则可追溯</td><td>弱，黑盒</td><td>强，决策链路完整记录</td></tr>
+<tr><td><strong>感知能力</strong></td><td>无</td><td>无（只有文本输入，现场状态靠人转述）</td><td>有（输入模块接入传感器，把物理状态连续写进系统；「取数 → 推理 → 执行 → 回执」的第一环由<strong>一次取数</strong>变成<strong>连续观测</strong>）</td></tr>
+<tr><td><strong>执行能力</strong></td><td>无</td><td>无</td><td>有（执行模块：约束与检查 + 输出与执行；链接智能终端后可直接驱动软件终端与硬件终端，具备真正的终端执行能力）</td></tr>
+<tr><td><strong>专业深度</strong></td><td>高（依赖规则质量）</td><td>中（通用知识）</td><td>高（融合专家经验）</td></tr>
+<tr><td><strong>维护成本</strong></td><td>高</td><td>低（但调优难）</td><td>中（模块化，按需维护）</td></tr>
+</tbody></table>
+<h3 id="sec-1-4">1.4 AEI Framework</h3>
+<p>我们将会提供一整套AEI框架，AEI框架包含了AEI的所有模块和组件，AEI框架经过部署后，用户可以创建属于自己的专家级AEI智能体。</p>
+<hr>
+<h2 id="sec-2">2. AEI Framework的模块和组件</h2>
+<h3 id="sec-2-1">2.1 两个模块及其组件</h3>
+<table>
+<thead><tr><th>模块编号</th><th>模块</th><th>组件</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><strong>模块 1</strong></td><td><strong>大语言模型（LLM）</strong></td><td>C01–C06</td><td>C01 模型网关、C02 模型路由、C03 上下文管理器、C04 提示词、C05 输出解析、C06 内容安全</td></tr>
+<tr><td><strong>模块 2</strong></td><td><strong>专家技能（Expertise）</strong></td><td>C07–C13</td><td>C07 Expertise 管理器、C08 原始经验库、C09 精华萃取器、C10 经验评估器、C11 专业技能包仓库、C12 Expertise 触发器、C13 Expertise 编辑器</td></tr>
+</tbody></table>
+<h3 id="sec-2-2">2.2 其他组件</h3>
+<p>C14、C15、C16、C17、C18、C19、C20、C21、C22、C23、C24、C25、C26、C27、C28、C29、C30、C31、C32、C33。</p>
+<p>装配固定为 <strong>33 项组件</strong>：</p>
+<ul><li>模块 1 LLM：C01–C06（6）</li><li>模块 2 Expertise：C07–C13（7）</li><li>其他组件：C14–C33（20）</li></ul>
+<hr>
+<h2 id="sec-3">3. 三条核心链路</h2>
+<table>
+<thead><tr><th>#</th><th>链路</th><th>主入口</th><th>关键组件</th><th>验收形态</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>萃取经验</strong></td><td>录入（文字/语音转文字）→ 归档 → AI 萃取 → AI 排解冲突 → 自动固化</td><td>C08 → C09 → C10 → C11（C01 参与抽取）</td><td>人只录入；AI 自动提炼规则、改写或驳回冲突条目后经 C09 确认闸写入技能包并刷新专业范围；自动固化失败时保留草稿与「让 AI 重试」兜底</td></tr>
+<tr><td>2</td><td><strong>创建 Agent</strong></td><td>对话式创建 → 装配预览 → 确认创建</td><td>C14 + C33 + C31 + C17</td><td>对话收敛出三槽（scenario / materials / output），预览列出 LLM + Expertise 组件，提交后落实例并绑定技能包</td></tr>
+<tr><td>3</td><td><strong>工作台问答</strong></td><td>选 Agent → 提问 → 取任务句柄 → 轮询终态</td><td>C15 → C17 两节点流程（C07 检索 → C01 生成）</td><td><code>flow_spec=[expertise, llm]</code>、<code>flow_source=spec</code>、终态 <code>succeeded</code></td></tr>
+</tbody></table>
+<p>工作台问答契约：请求只含 <code>agent_id</code> 与 <code>question</code>（已删除 <code>attachments</code> / <code>stream</code> / <code>idempotency_key</code>），服务只保留 <code>Ask</code> 与 <code>GetTask</code>；材料上传、决策链查询、任务中止与任务列表已裁撤。前端问答页只剩问题输入与任务轮询。</p>
+<h3 id="sec-3-1">3.1 创建契约</h3>
+<ul><li>创建槽位只有 <strong>三槽</strong>：<code>scenario</code>、<code>materials</code>、<code>output</code>。</li><li>删除 <code>channel</code>、复杂度（<code>complexity</code>）、可选槽与跳过语义（<code>optional</code> / <code>skip_optional</code> / <code>skip_all_optional</code>）。</li><li>删除创建/提交接口的 <code>idempotency_key</code> 与重复抑制；<code>CommitCreateRequest</code> 只保留 <code>confirmed</code>、可选 <code>bindings</code>（仅 <code>Model</code> / <code>Packages</code>）与可选 <code>name</code>。</li><li>装配绑定 <code>Bindings</code> 只保留 <code>Model</code>（模型标识）与 <code>Packages</code>（<code>C07</code> 技能包映射）；模板、工具、规则集等绑定已删除。</li><li><code>AnswerCreateRequest</code> 除会话标识与追踪字段外只接受 <code>utterance</code>；<code>CommitCreateRequest</code> 不再接受 <code>config_version</code> / 幂等键。</li></ul>
+<h3 id="sec-3-2">3.2 执行契约</h3>
+<ul><li><code>FlowSpec</code> 删除 <code>Channels</code>、<code>ConfigVersion</code>、<code>Policy</code>；<code>Carrier</code> 删除 <code>Channel</code>；<code>rtm.Input</code> 删除 <code>Subject</code>。</li><li>C17 只执行 <code>expertise → llm</code> 两节点；<code>validate</code> 分支与 clamp/ruleengine/signoff 依赖已删除。</li><li>回答正文不提供独立 HTTP 取回端点：执行引擎从引用环境里最后一个成功节点取出回答文本，经 <code>RunHandle.Answer</code> / <code>RunTrace.Answer</code> → 工作台 <code>TaskHandle.Answer</code> / <code>BackendResult.Answer</code> / <code>BackendTrace.Answer</code> 随任务句柄与轮询状态原样带回（未产出或失败时为空，不拿错误信息顶替）；C01 生成节点不落 C15 决策链——这是完整版已有的产品边界，验收按任务结构与终态判定。</li></ul>
+<hr>
+<h2 id="sec-4">4. 系统结构与装配</h2>
+<h3 id="sec-4-1">4.1 模块装配</h3>
+<ul><li><code>creator/contract.BaseModules()</code> 只返回 <code>[LLM, Expertise]</code>（模块 1、模块 2）；<code>DefaultModuleOrder()</code> 返回 <code>[Expertise, LLM]</code>。</li><li>旧复杂度、按需模块与可选模块入口（<code>ComplexityOf</code> / <code>OnDemandModules</code> / <code>OptionalModules</code> 等）已随创建契约裁剪移除；<code>ModulesOf()</code> / <code>ComponentsFor()</code> 固定返回 2 个模块与 33 项组件清单。</li><li><code>baseComponents()</code> 显式枚举 33 个保留组件（C01–C33），不再追加任何已删组件。</li><li>技能包绑定：创建时 <code>Bindings.Packages["C07"]</code> 指向已固化技能包；未绑定时问答仍按 C07 检索降级路径运行。</li></ul>
+<h3 id="sec-4-2">4.2 系统组件职责（保留部分）</h3>
+<table>
+<thead><tr><th>组件</th><th>职责</th><th>裁剪说明</th></tr></thead>
+<tbody>
+<tr><td>C14</td><td>Agent 创建代理</td><td>删除 DryRun 端口、试跑门禁、复杂型分支；只保留简单型三槽生命周期</td></tr>
+<tr><td>C15</td><td>工作台与门户</td><td>只保留问答与任务查询（<code>Ask</code> / <code>GetTask</code>）；材料上传（依赖已删的文档模块）、决策链查询、任务中止、任务列表与幂等重放已裁；任务台账只保留 <code>workbench_tasks</code></td></tr>
+<tr><td>C16</td><td>开放接口网关</td><td>保留对外 REST 接口调用已创建 Agent 与回调；流式通道不装配（返回能力不可用）；幂等端口、幂等键索引与 <code>request_fp</code> 审计字段已删除（同键不再重放）</td></tr>
+<tr><td>C17</td><td>Agent Runtime 执行引擎</td><td>只执行 <code>expertise → llm</code> 两节点流程，删除 tool/skill/validate/dispatch 等节点与相关依赖</td></tr>
+<tr><td>C18</td><td>记忆组件</td><td>保留（C03 上下文管理器实际使用）；单机为内存 + 台账持久化，向量索引为开发态内存实现（按词命中打分，非真实向量库）</td></tr>
+<tr><td>C19–C22</td><td>C19 决策链记录器 / C20 凭据库 / C21 审计服务 / C22 实例与租户隔离器</td><td>保留</td></tr>
+<tr><td>C23–C27</td><td>C23 结构化存储适配器 / C24 缓存与会话存储 / C25 对象存储适配器 / C26 身份与访问服务 / C27 租户与组织管理</td><td>保留</td></tr>
+<tr><td>C28–C31</td><td>C28 脱敏服务 / C29 多语言与本地化服务 / C30 安装与部署管理器 / C31 Agent 管理器</td><td>保留；C31 删除配置版本依赖</td></tr>
+<tr><td>C32</td><td>管理控制台</td><td>只保留健康、Agent 管理、服务配置（大模型/语音服务池与自动故障转移）、存储投影</td></tr>
+<tr><td>C33</td><td>用户站点</td><td>只保留「我的 Agent」工作区（选/建 Agent、经验录入与萃取投影、专业范围标签与只读历史）；<code>/portal/experience</code>、<code>/portal/distill</code> 旧入口重定向至 <code>/portal/agents</code>；删除文档/成品/导入导出投影</td></tr>
+</tbody></table>
+<h3 id="sec-4-3">4.3 端口与最小替代</h3>
+<ul><li>C08 原始经验：自身记录保留 <code>source</code> / <code>timestamp</code> / <code>raw_ref</code> 最小血缘字段；<code>rawexp/contract</code> 已删除 <code>Lineage</code> 端口与 <code>LineageInput</code>，<code>archive</code> 不再依赖血缘端口，装配层也不再注入血缘记录器。</li><li>C12 触发器：只保留 <code>keyword</code> / <code>api_event</code> 两类触发条件；<code>Trigger.SensorPattern</code>、<code>SensorExpr</code>、<code>Context.Sensor/Features</code> 与 <code>sensor_pattern</code> 编译、求值、样例及测试均已删除。</li><li>C03 上下文管理器：装配层只注入 C18 记忆来源与分词器；<code>contextmgr/contract</code> 已删除 <code>DocumentSource</code> / <code>InputSource</code> / <code>DocumentHit</code> / <code>InputHit</code>，<code>SourceType</code> 只认 <code>memory</code>，注入按关键词命中评分与预算裁剪；健康检查不再有文档/输入项，也不再装配文档检索与来源端口。</li><li>语音经验：转写器外置到框架外服务（默认 <code>http://127.0.0.1:8300/transcribe</code>，可由 <code>AEI_TRANSCRIBE_URL</code> 或管理台「服务配置」语音池覆盖并即时生效）；服务池支持多个语音端点（完整转写 URL，含 Dify <code>/v1/audio-to-text</code> 等自定义路径，可选 Bearer 密钥或密钥环境变量）、按优先级选择、请求级故障转移与 30 秒故障冷却，探针以真实静音 WAV POST 验证；框架保留 <code>/api/portal/media</code> 媒体上传与 <code>pending_transcript</code> 状态机。</li><li>模型配置：只支持走 C01 网关的 <code>chat</code> 与 <code>embedding</code> 两类；专用模型（asr / ocr / video / detect / signal / forecast / control）及其执行器随 ML 模块删除。管理台「服务配置」是唯一的管理员配置入口：大模型池与语音池统一存于 <code>&lt;data_dir&gt;/config/services.json</code>，支持多端点、按优先级选择、请求级故障转移与连通性探针，保存即生效；旧的厂商连接/模型登记/任务路由界面与对应 <code>/api/admin/models*</code> 端点已删除，<code>config/models.json</code> 仅作为 C01 构造期兜底保留。</li><li>以 Agent 为中心：<code>userportal/contract</code> 新增 <code>AgentScope</code> 投影与自动排解端口；经验归属按 <code>(tenant, user, agent)</code> 固定到 <code>userportal_agent_scopes</code>，Agent 改名或进程重启不丢归属；专业范围标签按 Agent 名下经验自动归纳（大模型优先、关键词兜底），失败只降级不推翻已归档经验。归档成功后自动触发「C09 萃取草稿 → AI 逐条决议（无冲突采纳、冲突驳回或改写后采纳）→ 经 C09 <code>Confirm</code> 的授权、冲突闸与评估自动固化」；AI 不可用或固化失败时保留草稿并给出「让 AI 重试」兜底。创建对话内起名（<code>CommitCreateRequest.Name</code>），建好后可在「我的 Agent」改名。</li></ul>
+<h3 id="sec-4-4">4.4 端口边界复查的配套清理</h3>
+<table>
+<thead><tr><th>范围</th><th>处理结果</th></tr></thead>
+<tbody>
+<tr><td>C15 工作台契约</td><td>删除 <code>Material</code> / <code>MediaKind</code> / <code>Chain</code> / <code>UploadRequest</code> / <code>ChainRequest</code> / <code>ListMaterialsRequest</code> / <code>GetMaterialRequest</code> / <code>AbortRequest</code> / <code>ListTasksRequest</code>、<code>DocStore</code> / <code>MaterialPut</code> / <code>ChainSource</code>、<code>Backend.StreamCapable/Stream/Abort</code>；<code>AskRequest</code> 去 <code>Attachments</code> / <code>Stream</code> / <code>IdempotencyKey</code>，<code>TaskRecord</code> 去 <code>IdempotencyKey</code></td></tr>
+<tr><td>C15 实现与装配</td><td><code>portal.Service</code> 只保留 <code>Ask</code> / <code>GetTask</code> / <code>Health</code>；<code>memstore</code> 只存任务；<code>boot/workbench.go</code> 只暴露 <code>WorkbenchAsk</code> / <code>WorkbenchGetTask</code>；<code>boot/workbenchstore.go</code> 只保留 <code>workbench_tasks</code>；<code>siteserver</code> 路由只剩 <code>POST /api/workbench/ask</code>、<code>GET /api/workbench/tasks/{id}</code>、<code>GET /api/workbench/health</code>；清租户只删 <code>workbench_tasks</code></td></tr>
+<tr><td>C16 开放接口网关</td><td>契约与实现删除幂等端口：<code>InvokeRequest</code> / <code>Subscription</code> / <code>ExecutionRequest</code> / <code>TaskRecord</code> 去 <code>IdempotencyKey</code>，<code>TaskRecord</code> 去 <code>RequestFP</code>，<code>Store</code> 去 <code>BindKey</code> / <code>GetByIdempotency</code> / <code>BindSubKey</code> / <code>GetSubByIdempotency</code>；错误码由 19 枚收敛为 17 枚；装配层执行任务 ID 改为每次新生成</td></tr>
+<tr><td>数据迁移</td><td><code>0001_lite_baseline</code> 删除 <code>workbench_materials</code>、<code>workbench_idem</code> 两张表及其索引（<code>.down.sql</code> 同步）；保留 <code>vault_idempotency</code>、<code>adminconsole_idem</code>、<code>userportal_idem</code></td></tr>
+<tr><td>前端与词条</td><td><code>lib/workbench.ts</code> 的 <code>ask</code> 只接收 <code>agent_id</code> / <code>question</code>；<code>Ask.tsx</code> 删除附件输入、<code>newKey()</code> 幂等键与相关 i18n 键（三语同步）；管理台模型端点提示改为不再提七种专用 kind</td></tr>
+<tr><td>自检与文案</td><td><code>aei doctor</code> 能力边界告警清单去掉已消失的 C03 文档注入与 C15 文档上传；C16 流式通道、C30 离线包签名、C32 config、C33 analyzer 仍按能力边界提示</td></tr>
+<tr><td>契约面</td><td><code>surface_golden.txt</code> 按本轮收窄重签（C08/C12/C03/C15/C16 的删除项）；相关单测与契约测试同步收敛</td></tr>
+</tbody></table>
+<hr>
+<h2 id="sec-5">5. 数据与存储基线</h2>
+<ul><li><strong>全新 schema</strong>：<code>aei/migrations/sqlite</code> 与 <code>aei/migrations/postgres</code> 各有两对迁移文件：</li><li><code>0001_lite_baseline.up.sql</code> / <code>0001_lite_baseline.down.sql</code>（基线 31 张业务表）</li><li><code>0002_agent_scopes.up.sql</code> / <code>0002_agent_scopes.down.sql</code>（新增 <code>userportal_agent_scopes</code> 表，唯一键 <code>scope_key</code>，租户索引 <code>idx_userportal_agent_scopes_tenant</code>）</li><li><code>sqlcore.SchemaVersion = "0002"</code>；boot 层各台账建表门槛常量（<code>agmLedgerMigration</code> 等）仍为 <code>"0001"</code>，因为这些表在基线迁移创建，门槛校验的是表所属迁移版本，不随 0002 前移。</li><li>仅创建保留表：基线 31 张 + <code>0002</code> 新增 1 张 = <strong>32 张业务表</strong>（另有迁移元表 <code>schema_migrations</code> 与 SQLite 内部 <code>sqlite_sequence</code>）：审计、IAM、租户与分发、决策链、凭据库与幂等（<code>vault_idempotency</code>）、掩码规则、记忆、创建会话/实例/快照/规格、Agent 管理器档案与任务、工作台任务（仅 <code>workbench_tasks</code>）、管理台幂等/确认、用户站点语言/幂等/任务/媒体、Agent 归属与专业范围（<code>userportal_agent_scopes</code>）、隔离实例、OIDC 请求、原始经验记录与 WAL、技能包仓库与当前版本。</li><li><strong>不做旧版升级兼容</strong>：本版本为首个公开版本，不提供公开前历史版本数据库的原地升级；全新安装直接按 0001 → 0002 迁移，清租户同时删除 <code>userportal_agent_scopes</code> 对应行。</li><li>仍保留的幂等表（<code>vault_idempotency</code> / <code>adminconsole_idem</code> / <code>userportal_idem</code>）只服务既有写接口；工作台侧材料/幂等表（<code>workbench_materials</code> / <code>workbench_idem</code>）与网关幂等索引已随 C15 / C16 裁剪删除，创建/提交链路无幂等表与重复抑制。</li></ul>
+<hr>
+<h2 id="sec-6">6. 部署与运行</h2>
+<h3 id="sec-6-1">6.1 CLI</h3>
+<p><code>aei</code> 保留：<code>version</code>、<code>doctor</code>、<code>serve</code>、<code>apikey</code>、<code>init</code>/<code>install</code>、<code>up</code>、<code>upgrade</code>、<code>rollback</code>、<code>model</code>、<code>storage</code>、<code>admin</code>、<code>uninstall</code>、<code>help</code>。</p>
+<ul><li><code>aei model</code> 只接受 <code>chat</code> / <code>embedding</code> 模型；<code>models.json</code> 的模型端点字段只保留所需项（含 <code>vision</code> 与可选的 <code>io_schema</code> 兼容字段，不再接受 <code>infer_params</code>）。</li><li><code>aei doctor</code> 报告保留组件与配置健康度；被删的 ruleset/skill-credential 检查已随功能移除。</li><li>开发态替身台账（<code>DevSubstitutes</code>）只保留 <code>c01.dev-provider</code> 与 <code>c03.tokenizer</code>（条件性 <code>c01.model-shadow:*</code>）。</li></ul>
+<h3 id="sec-6-2">6.2 模型配置示例</h3>
+<p><code>&lt;data_dir&gt;/config/models.json</code> 只声明 chat / embedding 模型与厂商协议（<code>openai</code> / <code>anthropic</code> / <code>gemini</code>）：</p>
+<pre><code>{
+  "providers": [
+    { "id": "deepseek", "kind": "openai", "endpoint": "https://api.deepseek.com", "api_key_env": "DEEPSEEK_API_KEY" }
+  ],
+  "models": [
+    { "id": "deepseek-chat", "provider": "deepseek", "kind": "chat", "native_id": "deepseek-chat" }
+  ],
+  "routes": [
+    { "task": "qa", "model": "deepseek-chat" }
+  ]
+}</code></pre>
+<p>管理台「服务配置」写入的 <code>&lt;data_dir&gt;/config/services.json</code> 是运行期服务池：<code>llm_pool</code> 与 <code>transcribe_pool</code> 各为多条端点（<code>id</code> / <code>name</code> / <code>endpoint</code> / <code>model</code> / 优先级 / <code>enabled</code> / 超时 / 密钥或密钥环境变量），保存即热重载；语音端点填完整转写 URL（可含 Dify <code>/v1/audio-to-text</code> 等自定义路径），转写请求携带 <code>request_id=mediaRef</code>。<code>config/models.json</code> 只作 C01 网关构造期兜底，管理台不再写入。</p>
+<h3 id="sec-6-3">6.3 静态资源</h3>
+<p><code>aei/internal/delivery/siteserver/web</code> 内嵌 <code>aei/console</code> 的构建产物；修改前端后需重新执行 <code>npm run build</code> 并将 <code>console/dist</code> 复制到 <code>web/</code>（<code>make console</code>）。</p>
+<hr>
+<h2 id="sec-7">7. 前端页集</h2>
+<table>
+<thead><tr><th>站点</th><th>页面</th><th>路由</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>公共</td><td>登录 / 注册</td><td><code>/login</code>、<code>/register</code></td><td>注册不发会话，需再登录</td></tr>
+<tr><td>用户站点 <code>/portal</code></td><td>我的 Agent（默认页）</td><td><code>/portal/agents</code></td><td>选/建 Agent、只管录入（文字/语音转文字）、专业范围标签与只读历史；<code>/portal</code> 重定向至此</td></tr>
+<tr><td>用户站点 <code>/portal</code></td><td>创建 Agent</td><td><code>/portal/create</code></td><td>对话式创建（对话起名、三槽收敛、装配预览与确认）</td></tr>
+<tr><td>用户站点 <code>/portal</code></td><td>旧入口兼容</td><td><code>/portal/experience</code>、<code>/portal/distill</code></td><td>均重定向至 <code>/portal/agents</code>，旧书签不落空白页</td></tr>
+<tr><td>工作台 <code>/workbench</code></td><td>问答</td><td><code>/workbench</code>（默认页）</td><td>选 Agent、提问、轮询终态并展示回答正文</td></tr>
+<tr><td>管理台 <code>/admin</code></td><td>运行状态（健康）</td><td><code>/admin/health</code>（默认页）</td><td>结论优先的汇总卡片与组件分组</td></tr>
+<tr><td>管理台 <code>/admin</code></td><td>Agent 管理</td><td><code>/admin/agents</code></td><td>租户内 Agent 清单与状态</td></tr>
+<tr><td>管理台 <code>/admin</code></td><td>服务配置（大模型/语音服务池与自动故障转移）</td><td><code>/admin/services</code>（<code>/admin/models</code> 重定向至此）</td><td>端点卡片、优先级、密钥方式、探针与故障转移</td></tr>
+<tr><td>管理台 <code>/admin</code></td><td>数据存储</td><td><code>/admin/storage</code></td><td>存储总览与高级设置</td></tr>
+</tbody></table>
+<p>前端有效路由共 9 条（含登录/注册），另有 <code>/portal</code>、<code>/portal/experience</code>、<code>/portal/distill</code>、<code>/admin</code>、<code>/admin/models</code> 重定向。前端契约投影已同步：<code>lib/portal.ts</code> 收敛为 Agent 工作区（Agent 清单/创建/改名、经验录入与自动萃取、AgentScope 与专业范围标签）；<code>lib/admin.ts</code> 只保留健康/Agent/服务池/存储；<code>lib/workbench.ts</code> 只保留问答（无 <code>attachments</code> / <code>idempotency_key</code>）与任务查询；<code>sites/workbench/Ask.tsx</code> 只有问题输入、任务轮询与回答展示。</p>
+<hr>
+<h2 id="sec-8">8. 验收与门禁</h2>
+<table>
+<thead><tr><th>项</th><th>命令 / 判据</th></tr></thead>
+<tbody>
+<tr><td>后端构建</td><td><code>go build ./...</code></td></tr>
+<tr><td>后端静态检查</td><td><code>go vet ./...</code></td></tr>
+<tr><td>后端测试</td><td><code>go test ./...</code></td></tr>
+<tr><td>契约面冻结</td><td><code>go test ./test/contract -run TestContractSurfaceFrozen</code>（33 个契约包，已重签 <code>surface_golden.txt</code>）</td></tr>
+<tr><td>前端构建</td><td><code>cd aei/console &amp;&amp; npm run build</code></td></tr>
+<tr><td>前端门禁</td><td><code>cd aei/console &amp;&amp; npm run lint</code>（hooks 顺序 / 界面字面量 / 取词键 / Agent 选择器 / 会话探测 / 时间格式 / 界面契约 / 未解析冲突）</td></tr>
+<tr><td>内嵌产物</td><td><code>go test ./internal/delivery/siteserver</code>（断言当前页面词条在内、已删页面词条不在）</td></tr>
+<tr><td>安装与迁移</td><td><code>aei init</code> 全新安装；迁移脚本连续性校验</td></tr>
+<tr><td>健康检查</td><td><code>aei doctor</code>；<code>GET /api/health</code></td></tr>
+<tr><td>三链路复演</td><td>经验录入→萃取→固化；对话创建→预览→提交；工作台选 Agent→提问→终态 <code>succeeded</code></td></tr>
+</tbody></table>
+<blockquote><p>关于 <code>aei doctor</code> 的告警（实测）：开发态默认带 <code>c01.dev-provider</code> / <code>c03.tokenizer</code> 两处替身，故退出码为 1（存在 warning），属预期；此外 C16 流式通道、C30 离线包签名、C32 config、C33 analyzer 会以「能力边界（capability）」报 warning——这些能力已按设计移除/不装配，不是故障；C03 文档注入与 C15 文档上传已随端口/装配删除，不再出现在告警中。<code>aei doctor</code> 只应保留替身与上述能力边界两类 warning，不应出现 <code>KindFault</code> 项。</p></blockquote>
+</main>
+</div>
+</body>
+</html>

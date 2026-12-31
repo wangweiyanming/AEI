@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aei
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: aei/go.mod
+          cache-dependency-path: aei/go.sum
+      - name: gofmt
+        run: |
+          fmt=$(gofmt -l ./cmd ./internal ./test)
+          if [ -n "$fmt" ]; then echo "gofmt needed:"; echo "$fmt"; exit 1; fi
+      - name: go vet
+        run: go vet ./internal/... ./test/... ./cmd/...
+      - name: go build
+        run: CGO_ENABLED=0 go build ./...
+      - name: go test
+        run: go test ./internal/... ./test/... ./cmd/... -count=1 -p 3
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aei/console
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: aei/console/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:guard
+      - run: npm run build

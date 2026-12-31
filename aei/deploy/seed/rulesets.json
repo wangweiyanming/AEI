@@ -1,0 +1,97 @@
+{
+  "rule_sets": [
+    {
+      "id": "flow-standard",
+      "version_note": "流程自检基线：空流程、缺节点清单、未声明失败策略一律不放行",
+      "rules": [
+        {
+          "id": "RS-FLOW-001",
+          "assert": "node_count >= 1",
+          "on_fail": "reject",
+          "severity": "critical",
+          "category": "sop"
+        },
+        {
+          "id": "RS-FLOW-002",
+          "assert": "nodes exists",
+          "on_fail": "reject",
+          "severity": "high",
+          "category": "sop"
+        },
+        {
+          "id": "RS-FLOW-003",
+          "assert": "on_error exists",
+          "on_fail": "escalate",
+          "severity": "medium",
+          "category": "sop"
+        }
+      ]
+    },
+    {
+      "id": "agent-standard",
+      "version_note": "Agent 装配的入参基线：validate 节点判的是这一次的待处理内容，不是流程本身（流程合规由 flow-standard 在 C59 侧判）",
+      "rules": [
+        {
+          "id": "RS-AG-001",
+          "assert": "value exists",
+          "on_fail": "reject",
+          "severity": "critical",
+          "category": "sop"
+        }
+      ]
+    },
+    {
+      "id": "software-standard",
+      "version_note": "软件终端派发基线：指令必须指名目标系统与动作",
+      "rules": [
+        {
+          "id": "RS-SW-001",
+          "assert": "system_id exists",
+          "on_fail": "reject",
+          "severity": "critical",
+          "category": "instruction_standard"
+        },
+        {
+          "id": "RS-SW-002",
+          "assert": "action exists",
+          "on_fail": "reject",
+          "severity": "high",
+          "category": "instruction_standard"
+        }
+      ]
+    },
+    {
+      "id": "device-standard",
+      "version_note": "设备终端派发基线：指令必须指名设备与动作",
+      "rules": [
+        {
+          "id": "RS-DEV-001",
+          "assert": "device_id exists",
+          "on_fail": "reject",
+          "severity": "critical",
+          "category": "instruction_standard"
+        },
+        {
+          "id": "RS-DEV-002",
+          "assert": "action exists",
+          "on_fail": "reject",
+          "severity": "high",
+          "category": "instruction_standard"
+        }
+      ]
+    },
+    {
+      "id": "cfgagent-standard",
+      "version_note": "配置起草试跑基线：草稿必须指明通道",
+      "rules": [
+        {
+          "id": "RS-CFG-001",
+          "assert": "channel exists",
+          "on_fail": "reject",
+          "severity": "high",
+          "category": "sop"
+        }
+      ]
+    }
+  ]
+}

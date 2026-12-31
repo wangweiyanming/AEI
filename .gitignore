@@ -1,0 +1,38 @@
+# ---- 可再生产物（不入库）----
+# Go 构建缓存、覆盖率 profile、门禁日志、探针二进制、编辑器残留备份
+aei/build/
+# 顶层暂存（go build/test 的临时目录）
+build/
+build_tmp/
+gotmp/
+# 前端依赖与中间产物（dist 可从源码重建；siteserver/web 是 go:embed 内嵌的一份，入库）
+aei/console/node_modules/
+aei/console/dist/
+# 运行时数据（单机形态的 PebbleDB/对象存储落盘；含测试在包目录下生成的 var/）
+**/var/
+# 本地 go build 产物（一键安装实测时在模块目录留下的一份二进制）
+aei/aei
+aei/aei.exe
+# 本地构建输出目录（与 aei/build/ 同语义，不入库）
+aei/bin/
+# 操作系统/编辑器杂项
+.DS_Store
+Thumbs.db
+*.swp
+# 备份层给每次保存生成的数字后缀副本（V2.28 起，别让它们入库）
+*.go.[0-9]*
+*~
+quarantine_*/
+__pycache__/
+# Claude Code 本地说明与配置（不入库）
+CLAUDE.md
+.claude/
+# UI 回归测试产出（不入库：bug 记录 + 人工验收清单）
+docs/ui-test-bugs-2.html
+docs/manual-verification.html
+# AI 开发坑分类框架（排查清单，不入库）
+docs/ai-dev-pitfalls.html
+# AI 坑扫描发现问题清单（不入库）
+docs/ai-pitfall-findings.html
+# WorkBuddy 本地工作日志与项目数据（不入库）
+.workbuddy/

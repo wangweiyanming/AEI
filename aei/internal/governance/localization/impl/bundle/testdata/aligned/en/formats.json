@@ -1,0 +1,7 @@
+{
+  "timezone": "UTC",
+  "date": {"short": "2006-01-02", "long": "January 2, 2006", "time": "15:04:05", "datetime": "2006-01-02 15:04:05"},
+  "number": {"group": ",", "decimal": ".", "group_size": 3},
+  "currency": {"code": "USD", "symbol": "$", "position": "before", "space": false, "digits": 2},
+  "calendar": "gregory"
+}

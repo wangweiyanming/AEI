@@ -1,0 +1,2632 @@
+internal/delivery/adminconsole/contract|ActRequest|Action AdminAction
+internal/delivery/adminconsole/contract|ActRequest|ConfirmToken string
+internal/delivery/adminconsole/contract|ActRequest|IdempotencyKey string
+internal/delivery/adminconsole/contract|ActRequest|Params map[string]string
+internal/delivery/adminconsole/contract|ActRequest|Target string
+internal/delivery/adminconsole/contract|ActRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|ActResult|Action AdminAction
+internal/delivery/adminconsole/contract|ActResult|At time.Time
+internal/delivery/adminconsole/contract|ActResult|JobID string
+internal/delivery/adminconsole/contract|ActResult|Message string
+internal/delivery/adminconsole/contract|ActResult|Outcome string
+internal/delivery/adminconsole/contract|ActResult|RollbackRef string
+internal/delivery/adminconsole/contract|ActResult|Target string
+internal/delivery/adminconsole/contract|AgentListReply|Items []agm.AgentSummary
+internal/delivery/adminconsole/contract|AgentListReply|Limit int
+internal/delivery/adminconsole/contract|AgentListReply|TenantID string
+internal/delivery/adminconsole/contract|AgentListRequest|ExcludeTerminal bool
+internal/delivery/adminconsole/contract|AgentListRequest|Keyword string
+internal/delivery/adminconsole/contract|AgentListRequest|Limit int
+internal/delivery/adminconsole/contract|AgentListRequest|States []string
+internal/delivery/adminconsole/contract|AgentListRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|Agents|Get(ctx context.Context, req agm.GetRequest) (#0 agm.AgentDetail, #1 error)
+internal/delivery/adminconsole/contract|Agents|ListAgents(ctx context.Context, req agm.TenantFilter) (#0 []agm.AgentSummary, #1 error)
+internal/delivery/adminconsole/contract|Agents|Progress(ctx context.Context, req agm.JobRequest) (#0 agm.Progress, #1 error)
+internal/delivery/adminconsole/contract|Agents|Retire(ctx context.Context, req agm.RetireRequest) (#0 agm.Result, #1 error)
+internal/delivery/adminconsole/contract|Agents|Transit(ctx context.Context, req agm.TransitRequest) (#0 agm.Result, #1 error)
+internal/delivery/adminconsole/contract|AuditPage|Entries []AuditEntry
+internal/delivery/adminconsole/contract|AuditPage|NextCursor string
+internal/delivery/adminconsole/contract|AuditSearch|Search(ctx context.Context, q auditcontract.SearchQuery) (#0 auditcontract.SearchResult, #1 error)
+internal/delivery/adminconsole/contract|Auditor|Emit(ctx context.Context, e auditcontract.Event) (#0 error)
+internal/delivery/adminconsole/contract|AuthRequest|SessionToken string
+internal/delivery/adminconsole/contract|AuthRequest|TraceID string
+internal/delivery/adminconsole/contract|Authorizer|Authorize(ctx context.Context, req iam.AuthorizeRequest) (#0 iam.Decision, #1 error)
+internal/delivery/adminconsole/contract|ChannelEvidence|Device int64
+internal/delivery/adminconsole/contract|ChannelEvidence|Document int64
+internal/delivery/adminconsole/contract|ChannelEvidence|Human int64
+internal/delivery/adminconsole/contract|ChannelEvidence|Software int64
+internal/delivery/adminconsole/contract|ConfigBatchReceipt|Fingerprint string
+internal/delivery/adminconsole/contract|ConfigBatchReceipt|Olds []string
+internal/delivery/adminconsole/contract|ConfigBatchReceipt|Version string
+internal/delivery/adminconsole/contract|ConfigChange|IdempotencyKey string
+internal/delivery/adminconsole/contract|ConfigChange|Operator string
+internal/delivery/adminconsole/contract|ConfigChange|Path string
+internal/delivery/adminconsole/contract|ConfigChange|Reason string
+internal/delivery/adminconsole/contract|ConfigChange|TenantID string
+internal/delivery/adminconsole/contract|ConfigChange|Value string
+internal/delivery/adminconsole/contract|ConfigChannel|Apply(ctx context.Context, change ConfigChange) (#0 ConfigReceipt, #1 error)
+internal/delivery/adminconsole/contract|ConfigChannel|ApplyBatch(ctx context.Context, changes []ConfigChange) (#0 ConfigBatchReceipt, #1 error)
+internal/delivery/adminconsole/contract|ConfigChannel|Get(ctx context.Context, path string) (#0 string, #1 bool, #2 error)
+internal/delivery/adminconsole/contract|ConfigChannel|Rollback(ctx context.Context, targetVersion string, reason string, operator string, tenantID string, idempotencyKey string) (#0 ConfigReceipt, #1 error)
+internal/delivery/adminconsole/contract|ConfigReceipt|Fingerprint string
+internal/delivery/adminconsole/contract|ConfigReceipt|New string
+internal/delivery/adminconsole/contract|ConfigReceipt|Old string
+internal/delivery/adminconsole/contract|ConfigReceipt|Version string
+internal/delivery/adminconsole/contract|ConfigResult|Fingerprint string
+internal/delivery/adminconsole/contract|ConfigResult|New string
+internal/delivery/adminconsole/contract|ConfigResult|Old string
+internal/delivery/adminconsole/contract|ConfigResult|Path string
+internal/delivery/adminconsole/contract|ConfigResult|RequiresRestart bool
+internal/delivery/adminconsole/contract|ConfigResult|Version string
+internal/delivery/adminconsole/contract|ConfirmGrant|Action AdminAction
+internal/delivery/adminconsole/contract|ConfirmGrant|ExpiresAt time.Time
+internal/delivery/adminconsole/contract|ConfirmGrant|Target string
+internal/delivery/adminconsole/contract|ConfirmGrant|Token string
+internal/delivery/adminconsole/contract|ConfirmRequest|Action AdminAction
+internal/delivery/adminconsole/contract|ConfirmRequest|Params map[string]string
+internal/delivery/adminconsole/contract|ConfirmRequest|Target string
+internal/delivery/adminconsole/contract|ConfirmRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|ConfirmToken|Action AdminAction
+internal/delivery/adminconsole/contract|ConfirmToken|CreatedAt time.Time
+internal/delivery/adminconsole/contract|ConfirmToken|ExpiresAt time.Time
+internal/delivery/adminconsole/contract|ConfirmToken|Fingerprint string
+internal/delivery/adminconsole/contract|ConfirmToken|Hash string
+internal/delivery/adminconsole/contract|ConfirmToken|Op string
+internal/delivery/adminconsole/contract|ConfirmToken|Subject string
+internal/delivery/adminconsole/contract|ConfirmToken|Target string
+internal/delivery/adminconsole/contract|ConfirmToken|TenantID string
+internal/delivery/adminconsole/contract|ConfirmToken|Used bool
+internal/delivery/adminconsole/contract|DegradedComponent|Capability bool
+internal/delivery/adminconsole/contract|DegradedComponent|Component string
+internal/delivery/adminconsole/contract|DegradedComponent|Reason string
+internal/delivery/adminconsole/contract|DegradedComponent|Status health.Status
+internal/delivery/adminconsole/contract|IdempotencyRecord|CreatedAt time.Time
+internal/delivery/adminconsole/contract|IdempotencyRecord|Done bool
+internal/delivery/adminconsole/contract|IdempotencyRecord|Fingerprint string
+internal/delivery/adminconsole/contract|IdempotencyRecord|Key string
+internal/delivery/adminconsole/contract|IdempotencyRecord|Op string
+internal/delivery/adminconsole/contract|IdempotencyRecord|RefID string
+internal/delivery/adminconsole/contract|IdempotencyRecord|Subject string
+internal/delivery/adminconsole/contract|IdempotencyRecord|TenantID string
+internal/delivery/adminconsole/contract|LLMPoolEntry|APIKey string
+internal/delivery/adminconsole/contract|LLMPoolEntry|APIKeyEnv string
+internal/delivery/adminconsole/contract|LLMPoolEntry|Enabled bool
+internal/delivery/adminconsole/contract|LLMPoolEntry|Endpoint string
+internal/delivery/adminconsole/contract|LLMPoolEntry|ID string
+internal/delivery/adminconsole/contract|LLMPoolEntry|Model string
+internal/delivery/adminconsole/contract|LLMPoolEntry|Name string
+internal/delivery/adminconsole/contract|LLMPoolEntry|Priority int
+internal/delivery/adminconsole/contract|LLMPoolEntry|TimeoutSeconds int
+internal/delivery/adminconsole/contract|LLMPoolView|APIKeyEnv string
+internal/delivery/adminconsole/contract|LLMPoolView|CheckedAt string
+internal/delivery/adminconsole/contract|LLMPoolView|Credential string
+internal/delivery/adminconsole/contract|LLMPoolView|Detail string
+internal/delivery/adminconsole/contract|LLMPoolView|Enabled bool
+internal/delivery/adminconsole/contract|LLMPoolView|Endpoint string
+internal/delivery/adminconsole/contract|LLMPoolView|ID string
+internal/delivery/adminconsole/contract|LLMPoolView|LatencyMS int64
+internal/delivery/adminconsole/contract|LLMPoolView|Model string
+internal/delivery/adminconsole/contract|LLMPoolView|Name string
+internal/delivery/adminconsole/contract|LLMPoolView|Priority int
+internal/delivery/adminconsole/contract|LLMPoolView|Status string
+internal/delivery/adminconsole/contract|LLMPoolView|TimeoutSeconds int
+internal/delivery/adminconsole/contract|LLMServiceInput|APIKey string
+internal/delivery/adminconsole/contract|LLMServiceInput|Endpoint string
+internal/delivery/adminconsole/contract|LLMServiceInput|Model string
+internal/delivery/adminconsole/contract|LLMServiceInput|TimeoutSeconds int
+internal/delivery/adminconsole/contract|LLMServiceView|Credential string
+internal/delivery/adminconsole/contract|LLMServiceView|Endpoint string
+internal/delivery/adminconsole/contract|LLMServiceView|Model string
+internal/delivery/adminconsole/contract|LLMServiceView|ProviderID string
+internal/delivery/adminconsole/contract|LLMServiceView|TimeoutSeconds int
+internal/delivery/adminconsole/contract|Localizer|T(ctx context.Context, req l10n.TRequest) (#0 l10n.TResult, #1 error)
+internal/delivery/adminconsole/contract|MetricsRequest|Granularity Granularity
+internal/delivery/adminconsole/contract|MetricsRequest|Window Window
+internal/delivery/adminconsole/contract|MetricsRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|MetricsSource|Collect(ctx context.Context, window Window, granularity Granularity) (#0 Snapshot, #1 error)
+internal/delivery/adminconsole/contract|ParamCatalogResult|ConfigVersion string
+internal/delivery/adminconsole/contract|ParamCatalogResult|Items []ParamItem
+internal/delivery/adminconsole/contract|ParamCatalogSource|ParamSpecs(ctx context.Context) (#0 []ParamSpec, #1 error)
+internal/delivery/adminconsole/contract|ParamChangeView|New string
+internal/delivery/adminconsole/contract|ParamChangeView|Old string
+internal/delivery/adminconsole/contract|ParamChangeView|Path string
+internal/delivery/adminconsole/contract|ParamChangeView|RequiresRestart bool
+internal/delivery/adminconsole/contract|ParamEdit|Path string
+internal/delivery/adminconsole/contract|ParamEdit|Value string
+internal/delivery/adminconsole/contract|ParamItem|Current string
+internal/delivery/adminconsole/contract|ParamItem|RequiresRestart bool
+internal/delivery/adminconsole/contract|ParamItem|Source string
+internal/delivery/adminconsole/contract|ParamItem|embed ParamSpec
+internal/delivery/adminconsole/contract|ParamPublishRequest|Edits []ParamEdit
+internal/delivery/adminconsole/contract|ParamPublishRequest|IdempotencyKey string
+internal/delivery/adminconsole/contract|ParamPublishRequest|Reason string
+internal/delivery/adminconsole/contract|ParamPublishRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|ParamPublishResult|Changes []ParamChangeView
+internal/delivery/adminconsole/contract|ParamPublishResult|Fingerprint string
+internal/delivery/adminconsole/contract|ParamPublishResult|Replayed bool
+internal/delivery/adminconsole/contract|ParamPublishResult|RequiresRestart bool
+internal/delivery/adminconsole/contract|ParamPublishResult|Unchanged bool
+internal/delivery/adminconsole/contract|ParamPublishResult|Version string
+internal/delivery/adminconsole/contract|ParamSpec|Default string
+internal/delivery/adminconsole/contract|ParamSpec|Kind ParamKind
+internal/delivery/adminconsole/contract|ParamSpec|LabelKey string
+internal/delivery/adminconsole/contract|ParamSpec|Max float64
+internal/delivery/adminconsole/contract|ParamSpec|Min float64
+internal/delivery/adminconsole/contract|ParamSpec|Module string
+internal/delivery/adminconsole/contract|ParamSpec|Options []string
+internal/delivery/adminconsole/contract|ParamSpec|Path string
+internal/delivery/adminconsole/contract|ParamSpec|ReaderKey string
+internal/delivery/adminconsole/contract|ProgressRequest|JobID string
+internal/delivery/adminconsole/contract|ProgressRequest|Source TaskSource
+internal/delivery/adminconsole/contract|ProgressRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|ProgressView|AgentID string
+internal/delivery/adminconsole/contract|ProgressView|Index *int
+internal/delivery/adminconsole/contract|ProgressView|JobID string
+internal/delivery/adminconsole/contract|ProgressView|Message string
+internal/delivery/adminconsole/contract|ProgressView|NewAgentID string
+internal/delivery/adminconsole/contract|ProgressView|Op string
+internal/delivery/adminconsole/contract|ProgressView|Source TaskSource
+internal/delivery/adminconsole/contract|ProgressView|State string
+internal/delivery/adminconsole/contract|ProgressView|Step string
+internal/delivery/adminconsole/contract|ProgressView|Terminal bool
+internal/delivery/adminconsole/contract|ProgressView|Total *int
+internal/delivery/adminconsole/contract|ProgressView|UpdatedAt time.Time
+internal/delivery/adminconsole/contract|RoleBindings|GrantRole(ctx context.Context, subject string, role string) (#0 error)
+internal/delivery/adminconsole/contract|RuntimeServices|Save(ctx context.Context, req ServiceSaveRequest) (#0 ServiceSaveResult, #1 error)
+internal/delivery/adminconsole/contract|RuntimeServices|Test(ctx context.Context, req ServiceTestRequest) (#0 ServiceTestResult, #1 error)
+internal/delivery/adminconsole/contract|RuntimeServices|View(ctx context.Context) (#0 ServicesView, #1 error)
+internal/delivery/adminconsole/contract|SearchAuditRequest|Actor string
+internal/delivery/adminconsole/contract|SearchAuditRequest|Cursor string
+internal/delivery/adminconsole/contract|SearchAuditRequest|From time.Time
+internal/delivery/adminconsole/contract|SearchAuditRequest|Kind auditcontract.Action
+internal/delivery/adminconsole/contract|SearchAuditRequest|Limit int
+internal/delivery/adminconsole/contract|SearchAuditRequest|Object string
+internal/delivery/adminconsole/contract|SearchAuditRequest|To time.Time
+internal/delivery/adminconsole/contract|SearchAuditRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|ServiceSaveRequest|ID string
+internal/delivery/adminconsole/contract|ServiceSaveRequest|Kind ServiceKind
+internal/delivery/adminconsole/contract|ServiceSaveRequest|LLM *LLMServiceInput
+internal/delivery/adminconsole/contract|ServiceSaveRequest|LLMPool []LLMPoolEntry
+internal/delivery/adminconsole/contract|ServiceSaveRequest|Reason string
+internal/delivery/adminconsole/contract|ServiceSaveRequest|Transcribe *TranscribeServiceInput
+internal/delivery/adminconsole/contract|ServiceSaveRequest|TranscribePool []TranscribePoolEntry
+internal/delivery/adminconsole/contract|ServiceSaveRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|ServiceSaveResult|Detail string
+internal/delivery/adminconsole/contract|ServiceSaveResult|Kind ServiceKind
+internal/delivery/adminconsole/contract|ServiceSaveResult|Ok bool
+internal/delivery/adminconsole/contract|ServiceSaveResult|RestartRequired bool
+internal/delivery/adminconsole/contract|ServiceTestRequest|ID string
+internal/delivery/adminconsole/contract|ServiceTestRequest|Kind ServiceKind
+internal/delivery/adminconsole/contract|ServiceTestRequest|LLM *LLMServiceInput
+internal/delivery/adminconsole/contract|ServiceTestRequest|Transcribe *TranscribeServiceInput
+internal/delivery/adminconsole/contract|ServiceTestRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|ServiceTestResult|Detail string
+internal/delivery/adminconsole/contract|ServiceTestResult|Kind ServiceKind
+internal/delivery/adminconsole/contract|ServiceTestResult|LatencyMS int64
+internal/delivery/adminconsole/contract|ServiceTestResult|Ok bool
+internal/delivery/adminconsole/contract|ServicesView|LLM LLMServiceView
+internal/delivery/adminconsole/contract|ServicesView|LLMPool []LLMPoolView
+internal/delivery/adminconsole/contract|ServicesView|Transcribe TranscribeServiceView
+internal/delivery/adminconsole/contract|ServicesView|TranscribePool []TranscribePoolView
+internal/delivery/adminconsole/contract|Service|Act(ctx context.Context, req ActRequest) (#0 ActResult, #1 error)
+internal/delivery/adminconsole/contract|Service|Confirm(ctx context.Context, req ConfirmRequest) (#0 ConfirmGrant, #1 error)
+internal/delivery/adminconsole/contract|Service|Health() (#0 health.Report)
+internal/delivery/adminconsole/contract|Service|ListAgents(ctx context.Context, req AgentListRequest) (#0 AgentListReply, #1 error)
+internal/delivery/adminconsole/contract|Service|Metrics(ctx context.Context, req MetricsRequest) (#0 Snapshot, #1 error)
+internal/delivery/adminconsole/contract|Service|ParamCatalog(ctx context.Context, req AuthRequest) (#0 ParamCatalogResult, #1 error)
+internal/delivery/adminconsole/contract|Service|Progress(ctx context.Context, req ProgressRequest) (#0 ProgressView, #1 error)
+internal/delivery/adminconsole/contract|Service|PublishParams(ctx context.Context, req ParamPublishRequest) (#0 ParamPublishResult, #1 error)
+internal/delivery/adminconsole/contract|Service|SearchAudit(ctx context.Context, req SearchAuditRequest) (#0 AuditPage, #1 error)
+internal/delivery/adminconsole/contract|Service|ServiceSave(ctx context.Context, req ServiceSaveRequest) (#0 ServiceSaveResult, #1 error)
+internal/delivery/adminconsole/contract|Service|ServiceTest(ctx context.Context, req ServiceTestRequest) (#0 ServiceTestResult, #1 error)
+internal/delivery/adminconsole/contract|Service|Services(ctx context.Context, req AuthRequest) (#0 ServicesView, #1 error)
+internal/delivery/adminconsole/contract|Service|SetConfig(ctx context.Context, req SetConfigRequest) (#0 ConfigResult, #1 error)
+internal/delivery/adminconsole/contract|Service|Storage(ctx context.Context, req AuthRequest) (#0 StorageView, #1 error)
+internal/delivery/adminconsole/contract|Service|StorageAct(ctx context.Context, req StorageActRequest) (#0 StorageActResult, #1 error)
+internal/delivery/adminconsole/contract|Service|StorageConfirm(ctx context.Context, req StorageConfirmRequest) (#0 StorageConfirmGrant, #1 error)
+internal/delivery/adminconsole/contract|Service|StorageTest(ctx context.Context, req StorageTestRequest) (#0 StorageTestResult, #1 error)
+internal/delivery/adminconsole/contract|Sessions|ValidateSession(ctx context.Context, token string) (#0 iam.Session, #1 error)
+internal/delivery/adminconsole/contract|SetConfigRequest|IdempotencyKey string
+internal/delivery/adminconsole/contract|SetConfigRequest|Path string
+internal/delivery/adminconsole/contract|SetConfigRequest|Reason string
+internal/delivery/adminconsole/contract|SetConfigRequest|Value string
+internal/delivery/adminconsole/contract|SetConfigRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|Snapshot|CollectedAt time.Time
+internal/delivery/adminconsole/contract|Snapshot|DegradedComponents []DegradedComponent
+internal/delivery/adminconsole/contract|Snapshot|DispatchTotal int64
+internal/delivery/adminconsole/contract|Snapshot|Granularity Granularity
+internal/delivery/adminconsole/contract|Snapshot|OnlineAgents int
+internal/delivery/adminconsole/contract|Snapshot|QPS float64
+internal/delivery/adminconsole/contract|Snapshot|QueueDepth int
+internal/delivery/adminconsole/contract|Snapshot|Since time.Time
+internal/delivery/adminconsole/contract|Snapshot|StorageUsedBytes int64
+internal/delivery/adminconsole/contract|Snapshot|SuccessRate float64
+internal/delivery/adminconsole/contract|Snapshot|ThrottleHits int64
+internal/delivery/adminconsole/contract|Snapshot|TokenTotal int64
+internal/delivery/adminconsole/contract|Snapshot|UnclampedDispatchByChannel ChannelEvidence
+internal/delivery/adminconsole/contract|Snapshot|UnclampedDispatchTotal int64
+internal/delivery/adminconsole/contract|Snapshot|UnclampedRequireMissByChannel ChannelEvidence
+internal/delivery/adminconsole/contract|Snapshot|UnclampedRequireMissTotal int64
+internal/delivery/adminconsole/contract|Snapshot|Window Window
+internal/delivery/adminconsole/contract|Snapshot|WindowApplied bool
+internal/delivery/adminconsole/contract|StorageActRequest|ConfirmToken string
+internal/delivery/adminconsole/contract|StorageActRequest|IdempotencyKey string
+internal/delivery/adminconsole/contract|StorageActRequest|Op StorageOp
+internal/delivery/adminconsole/contract|StorageActRequest|Postgres *StoragePGInput
+internal/delivery/adminconsole/contract|StorageActRequest|Reason string
+internal/delivery/adminconsole/contract|StorageActRequest|Redis *StorageRedisInput
+internal/delivery/adminconsole/contract|StorageActRequest|S3 *StorageS3Input
+internal/delivery/adminconsole/contract|StorageActRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|StorageActResult|AdminSecret string
+internal/delivery/adminconsole/contract|StorageActResult|At time.Time
+internal/delivery/adminconsole/contract|StorageActResult|Message string
+internal/delivery/adminconsole/contract|StorageActResult|Op StorageOp
+internal/delivery/adminconsole/contract|StorageActResult|Outcome string
+internal/delivery/adminconsole/contract|StorageActResult|RestartRequired bool
+internal/delivery/adminconsole/contract|StorageApplyOutcome|AdminCreated bool
+internal/delivery/adminconsole/contract|StorageApplyOutcome|AdminSecret string
+internal/delivery/adminconsole/contract|StorageApplyOutcome|Buckets []string
+internal/delivery/adminconsole/contract|StorageApplyOutcome|Message string
+internal/delivery/adminconsole/contract|StorageApplyOutcome|MigratedTo string
+internal/delivery/adminconsole/contract|StorageConfirmGrant|ExpiresAt time.Time
+internal/delivery/adminconsole/contract|StorageConfirmGrant|Op StorageOp
+internal/delivery/adminconsole/contract|StorageConfirmGrant|Token string
+internal/delivery/adminconsole/contract|StorageConfirmRequest|Op StorageOp
+internal/delivery/adminconsole/contract|StorageConfirmRequest|Postgres *StoragePGInput
+internal/delivery/adminconsole/contract|StorageConfirmRequest|Redis *StorageRedisInput
+internal/delivery/adminconsole/contract|StorageConfirmRequest|S3 *StorageS3Input
+internal/delivery/adminconsole/contract|StorageConfirmRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|StorageFileView|Exists bool
+internal/delivery/adminconsole/contract|StorageFileView|Path string
+internal/delivery/adminconsole/contract|StorageFileView|Postgres *StoragePGView
+internal/delivery/adminconsole/contract|StorageFileView|Problems []string
+internal/delivery/adminconsole/contract|StorageFileView|Redis *StorageRedisView
+internal/delivery/adminconsole/contract|StorageFileView|S3 *StorageS3View
+internal/delivery/adminconsole/contract|StoragePGInput|DSN string
+internal/delivery/adminconsole/contract|StoragePGView|DSNHint string
+internal/delivery/adminconsole/contract|StoragePGView|HasInlineCred bool
+internal/delivery/adminconsole/contract|StorageProvisioner|ApplyObject(ctx context.Context, o StorageS3Input) (#0 StorageApplyOutcome, #1 error)
+internal/delivery/adminconsole/contract|StorageProvisioner|ApplyPG(ctx context.Context, p StoragePGInput) (#0 StorageApplyOutcome, #1 error)
+internal/delivery/adminconsole/contract|StorageProvisioner|ApplyRedis(ctx context.Context, r StorageRedisInput) (#0 StorageApplyOutcome, #1 error)
+internal/delivery/adminconsole/contract|StorageProvisioner|Inspect(ctx context.Context) (#0 StorageView, #1 error)
+internal/delivery/adminconsole/contract|StorageProvisioner|RemoveObject(ctx context.Context) (#0 error)
+internal/delivery/adminconsole/contract|StorageProvisioner|RemovePG(ctx context.Context) (#0 error)
+internal/delivery/adminconsole/contract|StorageProvisioner|RemoveRedis(ctx context.Context) (#0 error)
+internal/delivery/adminconsole/contract|StorageProvisioner|Test(ctx context.Context, req StorageTestRequest) (#0 StorageTestResult, #1 error)
+internal/delivery/adminconsole/contract|StorageRedisInput|Addr string
+internal/delivery/adminconsole/contract|StorageRedisInput|Password string
+internal/delivery/adminconsole/contract|StorageRedisInput|Username string
+internal/delivery/adminconsole/contract|StorageRedisView|Addr string
+internal/delivery/adminconsole/contract|StorageRedisView|PasswordSet bool
+internal/delivery/adminconsole/contract|StorageRedisView|UsernameSet bool
+internal/delivery/adminconsole/contract|StorageS3Input|AccessKey string
+internal/delivery/adminconsole/contract|StorageS3Input|Endpoint string
+internal/delivery/adminconsole/contract|StorageS3Input|PathStyle bool
+internal/delivery/adminconsole/contract|StorageS3Input|Region string
+internal/delivery/adminconsole/contract|StorageS3Input|SecretKey string
+internal/delivery/adminconsole/contract|StorageS3View|AccessKeySet bool
+internal/delivery/adminconsole/contract|StorageS3View|Endpoint string
+internal/delivery/adminconsole/contract|StorageS3View|PathStyle bool
+internal/delivery/adminconsole/contract|StorageS3View|Region string
+internal/delivery/adminconsole/contract|StorageS3View|SecretKeySet bool
+internal/delivery/adminconsole/contract|StorageSlotView|EnvLocked bool
+internal/delivery/adminconsole/contract|StorageSlotView|From string
+internal/delivery/adminconsole/contract|StorageSlotView|Hint string
+internal/delivery/adminconsole/contract|StorageSlotView|Impl string
+internal/delivery/adminconsole/contract|StorageSlotView|Pending bool
+internal/delivery/adminconsole/contract|StorageSlotView|Slot string
+internal/delivery/adminconsole/contract|StorageTestRequest|Postgres *StoragePGInput
+internal/delivery/adminconsole/contract|StorageTestRequest|Redis *StorageRedisInput
+internal/delivery/adminconsole/contract|StorageTestRequest|S3 *StorageS3Input
+internal/delivery/adminconsole/contract|StorageTestRequest|embed AuthRequest
+internal/delivery/adminconsole/contract|StorageTestResult|Detail string
+internal/delivery/adminconsole/contract|StorageTestResult|Ok bool
+internal/delivery/adminconsole/contract|StorageTestResult|Slot string
+internal/delivery/adminconsole/contract|StorageView|File StorageFileView
+internal/delivery/adminconsole/contract|StorageView|Slots []StorageSlotView
+internal/delivery/adminconsole/contract|Store|ClaimIdempotency(ctx context.Context, rec IdempotencyRecord) (existing IdempotencyRecord, claimed bool, err error)
+internal/delivery/adminconsole/contract|Store|CompleteIdempotency(ctx context.Context, tenantID string, subject string, op string, key string, refID string) (#0 error)
+internal/delivery/adminconsole/contract|Store|ConsumeConfirmToken(ctx context.Context, hash string) (#0 ConfirmToken, #1 bool, #2 error)
+internal/delivery/adminconsole/contract|Store|PutConfirmToken(ctx context.Context, tok ConfirmToken) (#0 error)
+internal/delivery/adminconsole/contract|Store|ReleaseIdempotency(ctx context.Context, tenantID string, subject string, op string, key string) (#0 error)
+internal/delivery/adminconsole/contract|Tenants|AddMember(ctx context.Context, tenantID string, m tenantcontract.Member, operator string) (#0 tenantcontract.MembershipView, #1 error)
+internal/delivery/adminconsole/contract|Tenants|CreateTenant(ctx context.Context, t tenantcontract.Tenant, operator string) (#0 tenantcontract.TenantView, #1 error)
+internal/delivery/adminconsole/contract|Tenants|DeleteTenant(ctx context.Context, tenantID string, req tenantcontract.DeleteRequest, operator string) (#0 tenantcontract.DeleteResult, #1 error)
+internal/delivery/adminconsole/contract|Tenants|GrantRole(ctx context.Context, tenantID string, userID string, role string, operator string) (#0 error)
+internal/delivery/adminconsole/contract|Tenants|ListTenants(ctx context.Context) (#0 []tenantcontract.TenantView, #1 error)
+internal/delivery/adminconsole/contract|TranscribePoolEntry|APIKey string
+internal/delivery/adminconsole/contract|TranscribePoolEntry|APIKeyEnv string
+internal/delivery/adminconsole/contract|TranscribePoolEntry|Enabled bool
+internal/delivery/adminconsole/contract|TranscribePoolEntry|Endpoint string
+internal/delivery/adminconsole/contract|TranscribePoolEntry|ID string
+internal/delivery/adminconsole/contract|TranscribePoolEntry|Name string
+internal/delivery/adminconsole/contract|TranscribePoolEntry|Priority int
+internal/delivery/adminconsole/contract|TranscribePoolEntry|TimeoutSeconds int
+internal/delivery/adminconsole/contract|TranscribePoolView|APIKeyEnv string
+internal/delivery/adminconsole/contract|TranscribePoolView|CheckedAt string
+internal/delivery/adminconsole/contract|TranscribePoolView|Credential string
+internal/delivery/adminconsole/contract|TranscribePoolView|Detail string
+internal/delivery/adminconsole/contract|TranscribePoolView|Enabled bool
+internal/delivery/adminconsole/contract|TranscribePoolView|Endpoint string
+internal/delivery/adminconsole/contract|TranscribePoolView|ID string
+internal/delivery/adminconsole/contract|TranscribePoolView|LatencyMS int64
+internal/delivery/adminconsole/contract|TranscribePoolView|Name string
+internal/delivery/adminconsole/contract|TranscribePoolView|Priority int
+internal/delivery/adminconsole/contract|TranscribePoolView|Status string
+internal/delivery/adminconsole/contract|TranscribePoolView|TimeoutSeconds int
+internal/delivery/adminconsole/contract|TranscribeServiceInput|Endpoint string
+internal/delivery/adminconsole/contract|TranscribeServiceInput|TimeoutSeconds int
+internal/delivery/adminconsole/contract|TranscribeServiceView|Endpoint string
+internal/delivery/adminconsole/contract|TranscribeServiceView|TimeoutSeconds int
+internal/delivery/agentmgr/contract|AgentDetail|AssemblyLogRef string
+internal/delivery/agentmgr/contract|AgentDetail|Components []ComponentRef
+internal/delivery/agentmgr/contract|AgentDetail|Description string
+internal/delivery/agentmgr/contract|AgentDetail|Modules []cre.Module
+internal/delivery/agentmgr/contract|AgentDetail|ModulesOrder []cre.Module
+internal/delivery/agentmgr/contract|AgentDetail|SnapshotRef string
+internal/delivery/agentmgr/contract|AgentDetail|embed AgentSummary
+internal/delivery/agentmgr/contract|AgentSummary|AgentID string
+internal/delivery/agentmgr/contract|AgentSummary|CreatedAt time.Time
+internal/delivery/agentmgr/contract|AgentSummary|Fingerprint string
+internal/delivery/agentmgr/contract|AgentSummary|Name string
+internal/delivery/agentmgr/contract|AgentSummary|Named bool
+internal/delivery/agentmgr/contract|AgentSummary|OwnerID string
+internal/delivery/agentmgr/contract|AgentSummary|State cre.AgentState
+internal/delivery/agentmgr/contract|AgentSummary|TenantID string
+internal/delivery/agentmgr/contract|AgentSummary|UpdatedAt time.Time
+internal/delivery/agentmgr/contract|AgentSummary|Version int
+internal/delivery/agentmgr/contract|Auditor|Emit(ctx context.Context, e auditcontract.Event) (#0 error)
+internal/delivery/agentmgr/contract|Authorizer|Authorize(ctx context.Context, req iam.AuthorizeRequest) (#0 iam.Decision, #1 error)
+internal/delivery/agentmgr/contract|ComponentRef|Code string
+internal/delivery/agentmgr/contract|ComponentRef|Version string
+internal/delivery/agentmgr/contract|Creators|Snapshot(ctx context.Context, agentID string) (#0 cre.Snapshot, #1 error)
+internal/delivery/agentmgr/contract|Creators|Start(ctx context.Context, req cre.StartRequest) (#0 cre.Session, #1 cre.Question, #2 error)
+internal/delivery/agentmgr/contract|Creators|Transit(ctx context.Context, req cre.TransitRequest) (#0 cre.AgentInstance, #1 error)
+internal/delivery/agentmgr/contract|Filter|Actor string
+internal/delivery/agentmgr/contract|Filter|ExcludeTerminal bool
+internal/delivery/agentmgr/contract|Filter|Keyword string
+internal/delivery/agentmgr/contract|Filter|Limit int
+internal/delivery/agentmgr/contract|Filter|States []cre.AgentState
+internal/delivery/agentmgr/contract|Filter|TenantID string
+internal/delivery/agentmgr/contract|Filter|TraceID string
+internal/delivery/agentmgr/contract|Filter|UserID string
+internal/delivery/agentmgr/contract|GetRequest|Actor string
+internal/delivery/agentmgr/contract|GetRequest|AgentID string
+internal/delivery/agentmgr/contract|GetRequest|TenantID string
+internal/delivery/agentmgr/contract|GetRequest|TraceID string
+internal/delivery/agentmgr/contract|Instances|GetAgent(ctx context.Context, agentID string) (#0 cre.AgentInstance, #1 bool, #2 error)
+internal/delivery/agentmgr/contract|Instances|ListAgents(ctx context.Context, userID string, limit int) (#0 []cre.AgentInstance, #1 error)
+internal/delivery/agentmgr/contract|Instances|ListAgentsByTenant(ctx context.Context, tenantID string, limit int) (#0 []cre.AgentInstance, #1 error)
+internal/delivery/agentmgr/contract|Isolator|Enforce(ctx context.Context, c iso.Context, r iso.Resource, a iso.Action) (#0 iso.Decision, #1 error)
+internal/delivery/agentmgr/contract|Isolator|Purge(ctx context.Context, instanceID string) (#0 iso.PurgeResult, #1 error)
+internal/delivery/agentmgr/contract|JobRequest|Actor string
+internal/delivery/agentmgr/contract|JobRequest|JobID string
+internal/delivery/agentmgr/contract|JobRequest|TenantID string
+internal/delivery/agentmgr/contract|Localizer|T(ctx context.Context, req l10n.TRequest) (#0 l10n.TResult, #1 error)
+internal/delivery/agentmgr/contract|Patch|Description *string
+internal/delivery/agentmgr/contract|Patch|Name *string
+internal/delivery/agentmgr/contract|Profile|AgentID string
+internal/delivery/agentmgr/contract|Profile|CreatedAt time.Time
+internal/delivery/agentmgr/contract|Profile|Description string
+internal/delivery/agentmgr/contract|Profile|Name string
+internal/delivery/agentmgr/contract|Profile|NameKey string
+internal/delivery/agentmgr/contract|Profile|TenantID string
+internal/delivery/agentmgr/contract|Profile|UpdatedAt time.Time
+internal/delivery/agentmgr/contract|Profile|UserID string
+internal/delivery/agentmgr/contract|Progress|AgentID string
+internal/delivery/agentmgr/contract|Progress|JobID string
+internal/delivery/agentmgr/contract|Progress|Message string
+internal/delivery/agentmgr/contract|Progress|NewAgentID string
+internal/delivery/agentmgr/contract|Progress|Op string
+internal/delivery/agentmgr/contract|Progress|State JobState
+internal/delivery/agentmgr/contract|Progress|Step string
+internal/delivery/agentmgr/contract|Progress|TenantID string
+internal/delivery/agentmgr/contract|Progress|UpdatedAt time.Time
+internal/delivery/agentmgr/contract|Result|AgentID string
+internal/delivery/agentmgr/contract|Result|Cleaned []string
+internal/delivery/agentmgr/contract|Result|JobID string
+internal/delivery/agentmgr/contract|Result|OK bool
+internal/delivery/agentmgr/contract|Result|Op string
+internal/delivery/agentmgr/contract|Result|Pending []string
+internal/delivery/agentmgr/contract|Result|Reason string
+internal/delivery/agentmgr/contract|Result|State cre.AgentState
+internal/delivery/agentmgr/contract|Result|Version int
+internal/delivery/agentmgr/contract|RetireRequest|AgentID string
+internal/delivery/agentmgr/contract|RetireRequest|ConfirmToken string
+internal/delivery/agentmgr/contract|RetireRequest|IdempotencyKey string
+internal/delivery/agentmgr/contract|RetireRequest|Operator string
+internal/delivery/agentmgr/contract|RetireRequest|PurgeData bool
+internal/delivery/agentmgr/contract|RetireRequest|Reason string
+internal/delivery/agentmgr/contract|RetireRequest|TenantID string
+internal/delivery/agentmgr/contract|RetireRequest|TraceID string
+internal/delivery/agentmgr/contract|Service|Get(ctx context.Context, req GetRequest) (#0 AgentDetail, #1 error)
+internal/delivery/agentmgr/contract|Service|Health() (#0 health.Report)
+internal/delivery/agentmgr/contract|Service|List(ctx context.Context, f Filter) (#0 []AgentSummary, #1 error)
+internal/delivery/agentmgr/contract|Service|ListTenant(ctx context.Context, f TenantFilter) (#0 []AgentSummary, #1 error)
+internal/delivery/agentmgr/contract|Service|Progress(ctx context.Context, req JobRequest) (#0 Progress, #1 error)
+internal/delivery/agentmgr/contract|Service|Retire(ctx context.Context, req RetireRequest) (#0 Result, #1 error)
+internal/delivery/agentmgr/contract|Service|StartCreate(ctx context.Context, req StartCreateRequest) (#0 SessionRef, #1 error)
+internal/delivery/agentmgr/contract|Service|Transit(ctx context.Context, req TransitRequest) (#0 Result, #1 error)
+internal/delivery/agentmgr/contract|Service|Update(ctx context.Context, req UpdateRequest) (#0 Result, #1 error)
+internal/delivery/agentmgr/contract|SessionRef|Locale string
+internal/delivery/agentmgr/contract|SessionRef|Question *cre.Question
+internal/delivery/agentmgr/contract|SessionRef|Seq int
+internal/delivery/agentmgr/contract|SessionRef|SessionID string
+internal/delivery/agentmgr/contract|SessionRef|TenantID string
+internal/delivery/agentmgr/contract|SessionRef|UserID string
+internal/delivery/agentmgr/contract|StartCreateRequest|Intent string
+internal/delivery/agentmgr/contract|StartCreateRequest|Locale string
+internal/delivery/agentmgr/contract|StartCreateRequest|TenantID string
+internal/delivery/agentmgr/contract|StartCreateRequest|TraceID string
+internal/delivery/agentmgr/contract|StartCreateRequest|UserID string
+internal/delivery/agentmgr/contract|Store|DeleteProfile(ctx context.Context, agentID string) (#0 error)
+internal/delivery/agentmgr/contract|Store|FindByName(ctx context.Context, userID string, nameKey string) (#0 Profile, #1 bool, #2 error)
+internal/delivery/agentmgr/contract|Store|GetJob(ctx context.Context, jobID string) (#0 Progress, #1 bool, #2 error)
+internal/delivery/agentmgr/contract|Store|GetProfile(ctx context.Context, agentID string) (#0 Profile, #1 bool, #2 error)
+internal/delivery/agentmgr/contract|Store|PutJob(ctx context.Context, p Progress) (#0 error)
+internal/delivery/agentmgr/contract|Store|PutProfile(ctx context.Context, p Profile) (#0 error)
+internal/delivery/agentmgr/contract|TenantFilter|Actor string
+internal/delivery/agentmgr/contract|TenantFilter|ExcludeTerminal bool
+internal/delivery/agentmgr/contract|TenantFilter|Keyword string
+internal/delivery/agentmgr/contract|TenantFilter|Limit int
+internal/delivery/agentmgr/contract|TenantFilter|States []cre.AgentState
+internal/delivery/agentmgr/contract|TenantFilter|TenantID string
+internal/delivery/agentmgr/contract|TenantFilter|TraceID string
+internal/delivery/agentmgr/contract|TransitRequest|AgentID string
+internal/delivery/agentmgr/contract|TransitRequest|DryRunPassed *bool
+internal/delivery/agentmgr/contract|TransitRequest|IdempotencyKey string
+internal/delivery/agentmgr/contract|TransitRequest|Operator string
+internal/delivery/agentmgr/contract|TransitRequest|Reason string
+internal/delivery/agentmgr/contract|TransitRequest|TenantID string
+internal/delivery/agentmgr/contract|TransitRequest|To cre.AgentState
+internal/delivery/agentmgr/contract|TransitRequest|TraceID string
+internal/delivery/agentmgr/contract|UpdateRequest|AgentID string
+internal/delivery/agentmgr/contract|UpdateRequest|ExpectVersion int
+internal/delivery/agentmgr/contract|UpdateRequest|Operator string
+internal/delivery/agentmgr/contract|UpdateRequest|Patch Patch
+internal/delivery/agentmgr/contract|UpdateRequest|Reason string
+internal/delivery/agentmgr/contract|UpdateRequest|TenantID string
+internal/delivery/agentmgr/contract|UpdateRequest|TraceID string
+internal/delivery/installer/contract|Accounts|CreateFirstAdmin(ctx context.Context, req CreateAdminRequest) (#0 AdminAccount, #1 bool, #2 error)
+internal/delivery/installer/contract|AdminAccount|AccountID string
+internal/delivery/installer/contract|AdminAccount|InitialSecret string
+internal/delivery/installer/contract|AdminAccount|Subject string
+internal/delivery/installer/contract|Artifact|Kind ArtifactKind
+internal/delivery/installer/contract|Artifact|Name string
+internal/delivery/installer/contract|Artifact|SHA256 string
+internal/delivery/installer/contract|Artifact|Size int64
+internal/delivery/installer/contract|Auditor|Emit(ctx context.Context, ev auditcontract.Event) (#0 error)
+internal/delivery/installer/contract|BackupRef|Bytes int64
+internal/delivery/installer/contract|BackupRef|Checksum string
+internal/delivery/installer/contract|BackupRef|Ref string
+internal/delivery/installer/contract|BackupRequest|DataDir string
+internal/delivery/installer/contract|BackupRequest|Reason string
+internal/delivery/installer/contract|BackupRequest|Target string
+internal/delivery/installer/contract|Backups|Backup(ctx context.Context, req BackupRequest) (#0 BackupRef, #1 error)
+internal/delivery/installer/contract|Backups|Restore(ctx context.Context, req RestoreRequest) (#0 error)
+internal/delivery/installer/contract|BundleImportRequest|DataDir string
+internal/delivery/installer/contract|BundleImportRequest|Path string
+internal/delivery/installer/contract|BundleImportRequest|VerifySignature bool
+internal/delivery/installer/contract|BundleRequest|Dest string
+internal/delivery/installer/contract|BundleRequest|IncludeDocs bool
+internal/delivery/installer/contract|BundleRequest|Version string
+internal/delivery/installer/contract|Bundle|Artifacts []Artifact
+internal/delivery/installer/contract|Bundle|Bytes int64
+internal/delivery/installer/contract|Bundle|Checksum string
+internal/delivery/installer/contract|Bundle|FormatVersion string
+internal/delivery/installer/contract|Bundle|Path string
+internal/delivery/installer/contract|Bundle|Signature string
+internal/delivery/installer/contract|Bundle|SignatureKeyRef string
+internal/delivery/installer/contract|Bundle|Version string
+internal/delivery/installer/contract|Check|Advice string
+internal/delivery/installer/contract|Check|Detail string
+internal/delivery/installer/contract|Check|Level CheckLevel
+internal/delivery/installer/contract|Check|Name string
+internal/delivery/installer/contract|CreateAdminRequest|Actor string
+internal/delivery/installer/contract|CreateAdminRequest|Locale string
+internal/delivery/installer/contract|CreateAdminRequest|TenantID string
+internal/delivery/installer/contract|Downloader|Fetch(ctx context.Context, req FetchRequest) (#0 int64, #1 error)
+internal/delivery/installer/contract|FetchRequest|Dest string
+internal/delivery/installer/contract|FetchRequest|SHA256 string
+internal/delivery/installer/contract|FetchRequest|URL string
+internal/delivery/installer/contract|FileInfo|Dir bool
+internal/delivery/installer/contract|FileInfo|FreeBytes int64
+internal/delivery/installer/contract|FileInfo|Path string
+internal/delivery/installer/contract|FileInfo|Size int64
+internal/delivery/installer/contract|InstallRequest|PrecheckReport *Report
+internal/delivery/installer/contract|InstallRequest|Profile Profile
+internal/delivery/installer/contract|Installer|BundleExport(ctx context.Context, req BundleRequest) (#0 Bundle, #1 error)
+internal/delivery/installer/contract|Installer|BundleImport(ctx context.Context, req BundleImportRequest) (#0 Result, #1 error)
+internal/delivery/installer/contract|Installer|Cancel(ctx context.Context, taskID string) (#0 error)
+internal/delivery/installer/contract|Installer|Health() (#0 health.Report)
+internal/delivery/installer/contract|Installer|Install(ctx context.Context, req InstallRequest) (#0 Result, #1 error)
+internal/delivery/installer/contract|Installer|Precheck(ctx context.Context, req PrecheckRequest) (#0 Report, #1 error)
+internal/delivery/installer/contract|Installer|Progress(ctx context.Context, taskID string) (#0 Progress, #1 error)
+internal/delivery/installer/contract|Installer|Uninstall(ctx context.Context, req UninstallRequest) (#0 Result, #1 error)
+internal/delivery/installer/contract|Installer|Upgrade(ctx context.Context, req UpgradeRequest) (#0 Result, #1 error)
+internal/delivery/installer/contract|Localizer|T(ctx context.Context, req l10n.TRequest) (#0 l10n.TResult, #1 error)
+internal/delivery/installer/contract|MigrateRequest|DataDir string
+internal/delivery/installer/contract|MigrateRequest|DryRun bool
+internal/delivery/installer/contract|MigrateRequest|Mode Mode
+internal/delivery/installer/contract|MigrateRequest|ToVersion string
+internal/delivery/installer/contract|PrecheckRequest|DataDir string
+internal/delivery/installer/contract|PrecheckRequest|Mode Mode
+internal/delivery/installer/contract|PrecheckRequest|Port int
+internal/delivery/installer/contract|Profile|DataDir string
+internal/delivery/installer/contract|Profile|Locale string
+internal/delivery/installer/contract|Profile|Mode Mode
+internal/delivery/installer/contract|Profile|Offline bool
+internal/delivery/installer/contract|Profile|Port int
+internal/delivery/installer/contract|Profile|WithModels []string
+internal/delivery/installer/contract|Progress|Index int
+internal/delivery/installer/contract|Progress|Message string
+internal/delivery/installer/contract|Progress|Op Op
+internal/delivery/installer/contract|Progress|State string
+internal/delivery/installer/contract|Progress|Step StepName
+internal/delivery/installer/contract|Progress|TaskID string
+internal/delivery/installer/contract|Progress|Total int
+internal/delivery/installer/contract|Progress|UpdatedAt time.Time
+internal/delivery/installer/contract|PutSecretRequest|Caller string
+internal/delivery/installer/contract|PutSecretRequest|Name string
+internal/delivery/installer/contract|PutSecretRequest|Namespace string
+internal/delivery/installer/contract|PutSecretRequest|Value []byte
+internal/delivery/installer/contract|Record|Actor string
+internal/delivery/installer/contract|Record|DataDir string
+internal/delivery/installer/contract|Record|InstalledAt time.Time
+internal/delivery/installer/contract|Record|InstanceID string
+internal/delivery/installer/contract|Record|LastUpgradeAt time.Time
+internal/delivery/installer/contract|Record|Mode Mode
+internal/delivery/installer/contract|Record|RecordID string
+internal/delivery/installer/contract|Record|RollbackRef string
+internal/delivery/installer/contract|Record|State InstanceState
+internal/delivery/installer/contract|Record|Version string
+internal/delivery/installer/contract|Registrar|Register(ctx context.Context, spec ServiceSpec) (#0 error)
+internal/delivery/installer/contract|Registrar|Supported() (#0 bool)
+internal/delivery/installer/contract|Registrar|Unregister(ctx context.Context, name string) (#0 error)
+internal/delivery/installer/contract|Report|CheckedAt time.Time
+internal/delivery/installer/contract|Report|Checks []Check
+internal/delivery/installer/contract|Report|Mode Mode
+internal/delivery/installer/contract|Report|Verdict Verdict
+internal/delivery/installer/contract|RestoreRequest|DataDir string
+internal/delivery/installer/contract|RestoreRequest|Ref string
+internal/delivery/installer/contract|Result|AdminSecret string
+internal/delivery/installer/contract|Result|Mode Mode
+internal/delivery/installer/contract|Result|OK bool
+internal/delivery/installer/contract|Result|Op Op
+internal/delivery/installer/contract|Result|RollbackRef string
+internal/delivery/installer/contract|Result|Steps []Step
+internal/delivery/installer/contract|Result|TaskID string
+internal/delivery/installer/contract|Result|Version string
+internal/delivery/installer/contract|Schema|Migrate(ctx context.Context, req MigrateRequest) (#0 error)
+internal/delivery/installer/contract|Secrets|Put(ctx context.Context, req PutSecretRequest) (#0 string, #1 error)
+internal/delivery/installer/contract|ServiceSpec|Args []string
+internal/delivery/installer/contract|ServiceSpec|AutoStart bool
+internal/delivery/installer/contract|ServiceSpec|Binary string
+internal/delivery/installer/contract|ServiceSpec|DataDir string
+internal/delivery/installer/contract|ServiceSpec|Name string
+internal/delivery/installer/contract|ServiceSpec|Port int
+internal/delivery/installer/contract|Signatures|Verify(ctx context.Context, req VerifyRequest) (#0 error)
+internal/delivery/installer/contract|Step|Detail string
+internal/delivery/installer/contract|Step|EndedAt time.Time
+internal/delivery/installer/contract|Step|Err string
+internal/delivery/installer/contract|Step|Name StepName
+internal/delivery/installer/contract|Step|StartedAt time.Time
+internal/delivery/installer/contract|Step|Status StepStatus
+internal/delivery/installer/contract|Storage|EnsureDir(ctx context.Context, path string, perm uint32) (#0 error)
+internal/delivery/installer/contract|Storage|ReadFile(ctx context.Context, path string) (#0 []byte, #1 error)
+internal/delivery/installer/contract|Storage|Remove(ctx context.Context, path string) (#0 error)
+internal/delivery/installer/contract|Storage|Rename(ctx context.Context, from string, to string) (#0 error)
+internal/delivery/installer/contract|Storage|Stat(ctx context.Context, path string) (#0 FileInfo, #1 bool, #2 error)
+internal/delivery/installer/contract|Storage|WriteFile(ctx context.Context, path string, data []byte, perm uint32) (#0 error)
+internal/delivery/installer/contract|Store|Append(ctx context.Context, rec Record) (#0 error)
+internal/delivery/installer/contract|Store|History(ctx context.Context, dataDir string) (#0 []Record, #1 error)
+internal/delivery/installer/contract|Store|Latest(ctx context.Context, dataDir string) (#0 Record, #1 bool, #2 error)
+internal/delivery/installer/contract|UninstallRequest|ConfirmToken string
+internal/delivery/installer/contract|UninstallRequest|DataDir string
+internal/delivery/installer/contract|UninstallRequest|PurgeData bool
+internal/delivery/installer/contract|UpgradeRequest|Backup *bool
+internal/delivery/installer/contract|UpgradeRequest|DataDir string
+internal/delivery/installer/contract|UpgradeRequest|TargetVersion string
+internal/delivery/installer/contract|VerifyRequest|KeyRef string
+internal/delivery/installer/contract|VerifyRequest|Payload []byte
+internal/delivery/installer/contract|VerifyRequest|Signature string
+internal/delivery/userportal/contract|Accounts|Authenticate(ctx context.Context, c iam.Credential) (#0 iam.Session, #1 error)
+internal/delivery/userportal/contract|Accounts|RegisterAccount(ctx context.Context, username string, password string, tenantID string, roles []string) (#0 error)
+internal/delivery/userportal/contract|Accounts|Revoke(ctx context.Context, tokenOrKey string) (#0 error)
+internal/delivery/userportal/contract|Accounts|ValidateSession(ctx context.Context, token string) (#0 iam.Session, #1 error)
+internal/delivery/userportal/contract|Account|RegisteredAt time.Time
+internal/delivery/userportal/contract|Account|Roles []string
+internal/delivery/userportal/contract|Account|TenantID string
+internal/delivery/userportal/contract|Account|Username string
+internal/delivery/userportal/contract|AgentScope|AgentID string
+internal/delivery/userportal/contract|AgentScope|CreatedAt time.Time
+internal/delivery/userportal/contract|AgentScope|Domain string
+internal/delivery/userportal/contract|AgentScope|ExperienceCount int
+internal/delivery/userportal/contract|AgentScope|Specialties []string
+internal/delivery/userportal/contract|AgentScope|SpecialtySource string
+internal/delivery/userportal/contract|AgentScope|SpecialtyUpdatedAt time.Time
+internal/delivery/userportal/contract|AgentScope|TenantID string
+internal/delivery/userportal/contract|AgentScope|UpdatedAt time.Time
+internal/delivery/userportal/contract|AgentScope|UserID string
+internal/delivery/userportal/contract|Agents|Get(ctx context.Context, req agm.GetRequest) (#0 agm.AgentDetail, #1 error)
+internal/delivery/userportal/contract|Agents|List(ctx context.Context, f agm.Filter) (#0 []agm.AgentSummary, #1 error)
+internal/delivery/userportal/contract|Agents|Progress(ctx context.Context, req agm.JobRequest) (#0 agm.Progress, #1 error)
+internal/delivery/userportal/contract|Agents|Retire(ctx context.Context, req agm.RetireRequest) (#0 agm.Result, #1 error)
+internal/delivery/userportal/contract|Agents|StartCreate(ctx context.Context, req agm.StartCreateRequest) (#0 agm.SessionRef, #1 error)
+internal/delivery/userportal/contract|Agents|Transit(ctx context.Context, req agm.TransitRequest) (#0 agm.Result, #1 error)
+internal/delivery/userportal/contract|Agents|Update(ctx context.Context, req agm.UpdateRequest) (#0 agm.Result, #1 error)
+internal/delivery/userportal/contract|AnswerCreateRequest|SessionID string
+internal/delivery/userportal/contract|AnswerCreateRequest|TraceID string
+internal/delivery/userportal/contract|AnswerCreateRequest|Utterance string
+internal/delivery/userportal/contract|AnswerCreateRequest|embed AuthRequest
+internal/delivery/userportal/contract|AssetsRequest|Limit int
+internal/delivery/userportal/contract|AssetsRequest|RawCursor string
+internal/delivery/userportal/contract|AssetsRequest|embed AuthRequest
+internal/delivery/userportal/contract|Assets|AgentScopes []AgentScope
+internal/delivery/userportal/contract|Assets|Agents []agm.AgentSummary
+internal/delivery/userportal/contract|Assets|AgentsHasMore *bool
+internal/delivery/userportal/contract|Assets|Packages []pkg.PackageMeta
+internal/delivery/userportal/contract|Assets|PackagesAvailable bool
+internal/delivery/userportal/contract|Assets|PackagesReason string
+internal/delivery/userportal/contract|Assets|RawRecords []raw.Record
+internal/delivery/userportal/contract|Assets|RawRecordsHasMore bool
+internal/delivery/userportal/contract|Assets|RawRecordsNextCursor string
+internal/delivery/userportal/contract|Assets|RecordContents map[string]string
+internal/delivery/userportal/contract|Auditor|Emit(ctx context.Context, e auditcontract.Event) (#0 error)
+internal/delivery/userportal/contract|AuthRequest|SessionToken string
+internal/delivery/userportal/contract|AuthRequest|TraceID string
+internal/delivery/userportal/contract|Authorizer|Authorize(ctx context.Context, req iam.AuthorizeRequest) (#0 iam.Decision, #1 error)
+internal/delivery/userportal/contract|AutoConfirmDraftRequest|DraftID string
+internal/delivery/userportal/contract|AutoConfirmDraftRequest|embed AuthRequest
+internal/delivery/userportal/contract|AutoResolver|Resolve(ctx context.Context, draft ext.Draft) (#0 []ext.Decision, #1 error)
+internal/delivery/userportal/contract|CommitCreateRequest|Bindings rtm.Bindings
+internal/delivery/userportal/contract|CommitCreateRequest|Confirmed bool
+internal/delivery/userportal/contract|CommitCreateRequest|Name string
+internal/delivery/userportal/contract|CommitCreateRequest|SessionID string
+internal/delivery/userportal/contract|CommitCreateRequest|TraceID string
+internal/delivery/userportal/contract|CommitCreateRequest|embed AuthRequest
+internal/delivery/userportal/contract|ConfirmDistillRequest|Decisions []ext.Decision
+internal/delivery/userportal/contract|ConfirmDistillRequest|DraftID string
+internal/delivery/userportal/contract|ConfirmDistillRequest|IdempotencyKey string
+internal/delivery/userportal/contract|ConfirmDistillRequest|embed AuthRequest
+internal/delivery/userportal/contract|ConfirmRetireReply|AgentID string
+internal/delivery/userportal/contract|ConfirmRetireReply|ExpiresAt time.Time
+internal/delivery/userportal/contract|ConfirmRetireReply|Name string
+internal/delivery/userportal/contract|ConfirmRetireReply|PurgeData bool
+internal/delivery/userportal/contract|ConfirmRetireReply|Token string
+internal/delivery/userportal/contract|ConfirmRetireReply|Version int
+internal/delivery/userportal/contract|ConfirmRetireRequest|AgentID string
+internal/delivery/userportal/contract|ConfirmRetireRequest|PurgeData bool
+internal/delivery/userportal/contract|ConfirmRetireRequest|embed AuthRequest
+internal/delivery/userportal/contract|CreatedAgent|NameError string
+internal/delivery/userportal/contract|CreatedAgent|NameStatus string
+internal/delivery/userportal/contract|CreatedAgent|embed cre.AgentInstance
+internal/delivery/userportal/contract|Creators|Answer(ctx context.Context, req cre.AnswerRequest) (#0 cre.AnswerResult, #1 error)
+internal/delivery/userportal/contract|Creators|Commit(ctx context.Context, req cre.CommitRequest) (#0 cre.AgentInstance, #1 error)
+internal/delivery/userportal/contract|Creators|GetSession(ctx context.Context, sessionID string) (#0 cre.Session, #1 error)
+internal/delivery/userportal/contract|DistillRequest|AgentID string
+internal/delivery/userportal/contract|DistillRequest|Domain string
+internal/delivery/userportal/contract|DistillRequest|IdempotencyKey string
+internal/delivery/userportal/contract|DistillRequest|RawIDs []string
+internal/delivery/userportal/contract|DistillRequest|embed AuthRequest
+internal/delivery/userportal/contract|Distiller|Confirm(ctx context.Context, req ext.ConfirmRequest) (#0 ext.ConfirmResult, #1 error)
+internal/delivery/userportal/contract|Distiller|Distill(ctx context.Context, req ext.DistillRequest) (#0 ext.Draft, #1 error)
+internal/delivery/userportal/contract|Distiller|GetDraft(ctx context.Context, id string) (#0 ext.Draft, #1 error)
+internal/delivery/userportal/contract|DraftRequest|DraftID string
+internal/delivery/userportal/contract|DraftRequest|embed AuthRequest
+internal/delivery/userportal/contract|ExperienceRequest|AgentID string
+internal/delivery/userportal/contract|ExperienceRequest|Content string
+internal/delivery/userportal/contract|ExperienceRequest|ContentType string
+internal/delivery/userportal/contract|ExperienceRequest|Domain string
+internal/delivery/userportal/contract|ExperienceRequest|IdempotencyKey string
+internal/delivery/userportal/contract|ExperienceRequest|Kind ExperienceKind
+internal/delivery/userportal/contract|ExperienceRequest|MediaRef string
+internal/delivery/userportal/contract|ExperienceRequest|SourceRef string
+internal/delivery/userportal/contract|ExperienceRequest|embed AuthRequest
+internal/delivery/userportal/contract|IdempotencyRecord|CreatedAt time.Time
+internal/delivery/userportal/contract|IdempotencyRecord|Done bool
+internal/delivery/userportal/contract|IdempotencyRecord|Fingerprint string
+internal/delivery/userportal/contract|IdempotencyRecord|Key string
+internal/delivery/userportal/contract|IdempotencyRecord|Op string
+internal/delivery/userportal/contract|IdempotencyRecord|RefID string
+internal/delivery/userportal/contract|IdempotencyRecord|TenantID string
+internal/delivery/userportal/contract|IdempotencyRecord|UserID string
+internal/delivery/userportal/contract|JobBinding|CreatedAt time.Time
+internal/delivery/userportal/contract|JobBinding|JobID string
+internal/delivery/userportal/contract|JobBinding|Op string
+internal/delivery/userportal/contract|JobBinding|Source JobSource
+internal/delivery/userportal/contract|JobBinding|TenantID string
+internal/delivery/userportal/contract|JobBinding|UserID string
+internal/delivery/userportal/contract|JobRef|JobID string
+internal/delivery/userportal/contract|JobRef|Message string
+internal/delivery/userportal/contract|JobRef|Op string
+internal/delivery/userportal/contract|JobRef|Progress *float64
+internal/delivery/userportal/contract|JobRef|Status JobState
+internal/delivery/userportal/contract|JobRef|UpdatedAt time.Time
+internal/delivery/userportal/contract|JobRequest|JobID string
+internal/delivery/userportal/contract|JobRequest|embed AuthRequest
+internal/delivery/userportal/contract|Localizer|ListLocales(ctx context.Context) (#0 []l10n.LocaleMeta, #1 error)
+internal/delivery/userportal/contract|Localizer|T(ctx context.Context, req l10n.TRequest) (#0 l10n.TResult, #1 error)
+internal/delivery/userportal/contract|LoginRequest|OIDCToken string
+internal/delivery/userportal/contract|LoginRequest|Password string
+internal/delivery/userportal/contract|LoginRequest|TenantID string
+internal/delivery/userportal/contract|LoginRequest|TraceID string
+internal/delivery/userportal/contract|LoginRequest|Username string
+internal/delivery/userportal/contract|LogoutRequest|embed AuthRequest
+internal/delivery/userportal/contract|MediaBinding|Bytes int
+internal/delivery/userportal/contract|MediaBinding|Checksum string
+internal/delivery/userportal/contract|MediaBinding|ContentType string
+internal/delivery/userportal/contract|MediaBinding|CreatedAt time.Time
+internal/delivery/userportal/contract|MediaBinding|Kind string
+internal/delivery/userportal/contract|MediaBinding|MediaRef string
+internal/delivery/userportal/contract|MediaBinding|TenantID string
+internal/delivery/userportal/contract|MediaBinding|UserID string
+internal/delivery/userportal/contract|MediaPut|Body []byte
+internal/delivery/userportal/contract|MediaPut|ContentType string
+internal/delivery/userportal/contract|MediaPut|Name string
+internal/delivery/userportal/contract|MediaPut|Subject string
+internal/delivery/userportal/contract|MediaPut|TenantID string
+internal/delivery/userportal/contract|MediaStore|Put(ctx context.Context, p MediaPut) (mediaRef string, err error)
+internal/delivery/userportal/contract|MediaUpload|Bytes int
+internal/delivery/userportal/contract|MediaUpload|Checksum string
+internal/delivery/userportal/contract|MediaUpload|ContentType string
+internal/delivery/userportal/contract|MediaUpload|CreatedAt time.Time
+internal/delivery/userportal/contract|MediaUpload|Kind string
+internal/delivery/userportal/contract|MediaUpload|MediaRef string
+internal/delivery/userportal/contract|Packages|Fetch(ctx context.Context, ref string) (#0 pkg.Package, #1 error)
+internal/delivery/userportal/contract|Packages|Publish(ctx context.Context, req pkg.PublishRequest) (#0 pkg.Version, #1 error)
+internal/delivery/userportal/contract|PrefsRequest|Locale *string
+internal/delivery/userportal/contract|PrefsRequest|embed AuthRequest
+internal/delivery/userportal/contract|Prefs|Locale string
+internal/delivery/userportal/contract|Records|Append(ctx context.Context, req raw.AppendRequest) (#0 string, #1 error)
+internal/delivery/userportal/contract|Records|Content(ctx context.Context, ref string) (#0 []byte, #1 error)
+internal/delivery/userportal/contract|Records|Get(ctx context.Context, req raw.GetRequest) (#0 raw.Record, #1 error)
+internal/delivery/userportal/contract|Records|List(ctx context.Context, filter raw.ExportFilter, tenantID string, limit int) (#0 []raw.Record, #1 error)
+internal/delivery/userportal/contract|Ref|ArchivedAt time.Time
+internal/delivery/userportal/contract|Ref|Degraded bool
+internal/delivery/userportal/contract|Ref|DistillDraftID string
+internal/delivery/userportal/contract|Ref|DistillHint DistillHint
+internal/delivery/userportal/contract|Ref|DistillReason string
+internal/delivery/userportal/contract|Ref|DistillStatus DistillState
+internal/delivery/userportal/contract|Ref|Fingerprint string
+internal/delivery/userportal/contract|Ref|RecordID string
+internal/delivery/userportal/contract|Ref|TranscriptStatus TranscriptState
+internal/delivery/userportal/contract|RegisterRequest|IdempotencyKey string
+internal/delivery/userportal/contract|RegisterRequest|Password string
+internal/delivery/userportal/contract|RegisterRequest|TenantID string
+internal/delivery/userportal/contract|RegisterRequest|TraceID string
+internal/delivery/userportal/contract|RegisterRequest|Username string
+internal/delivery/userportal/contract|RetireAgentRequest|AgentID string
+internal/delivery/userportal/contract|RetireAgentRequest|ConfirmToken string
+internal/delivery/userportal/contract|RetireAgentRequest|Confirmed bool
+internal/delivery/userportal/contract|RetireAgentRequest|IdempotencyKey string
+internal/delivery/userportal/contract|RetireAgentRequest|PurgeData bool
+internal/delivery/userportal/contract|RetireAgentRequest|Reason string
+internal/delivery/userportal/contract|RetireAgentRequest|embed AuthRequest
+internal/delivery/userportal/contract|Service|AnswerCreate(ctx context.Context, req AnswerCreateRequest) (#0 cre.AnswerResult, #1 error)
+internal/delivery/userportal/contract|Service|AutoConfirmDraft(ctx context.Context, req AutoConfirmDraftRequest) (#0 ext.ConfirmResult, #1 error)
+internal/delivery/userportal/contract|Service|CommitCreate(ctx context.Context, req CommitCreateRequest) (#0 CreatedAgent, #1 error)
+internal/delivery/userportal/contract|Service|ConfirmDistill(ctx context.Context, req ConfirmDistillRequest) (#0 ext.ConfirmResult, #1 error)
+internal/delivery/userportal/contract|Service|DistillExperience(ctx context.Context, req DistillRequest) (#0 ext.Draft, #1 error)
+internal/delivery/userportal/contract|Service|GetDistillDraft(ctx context.Context, req DraftRequest) (#0 ext.Draft, #1 error)
+internal/delivery/userportal/contract|Service|GetPrefs(ctx context.Context, req AuthRequest) (#0 Prefs, #1 error)
+internal/delivery/userportal/contract|Service|Health() (#0 health.Report)
+internal/delivery/userportal/contract|Service|JobStatus(ctx context.Context, req JobRequest) (#0 JobRef, #1 error)
+internal/delivery/userportal/contract|Service|ListAssets(ctx context.Context, req AssetsRequest) (#0 Assets, #1 error)
+internal/delivery/userportal/contract|Service|Login(ctx context.Context, req LoginRequest) (#0 Session, #1 error)
+internal/delivery/userportal/contract|Service|Logout(ctx context.Context, req LogoutRequest) (#0 error)
+internal/delivery/userportal/contract|Service|PrepareRetire(ctx context.Context, req ConfirmRetireRequest) (#0 ConfirmRetireReply, #1 error)
+internal/delivery/userportal/contract|Service|Register(ctx context.Context, req RegisterRequest) (#0 Account, #1 error)
+internal/delivery/userportal/contract|Service|RetireAgent(ctx context.Context, req RetireAgentRequest) (#0 JobRef, #1 error)
+internal/delivery/userportal/contract|Service|SetPrefs(ctx context.Context, req PrefsRequest) (#0 Prefs, #1 error)
+internal/delivery/userportal/contract|Service|StartCreate(ctx context.Context, req StartCreateRequest) (#0 agm.SessionRef, #1 error)
+internal/delivery/userportal/contract|Service|SubmitExperience(ctx context.Context, req ExperienceRequest) (#0 Ref, #1 error)
+internal/delivery/userportal/contract|Service|Transcribe(ctx context.Context, req TranscribeRequest) (#0 TranscribeResult, #1 error)
+internal/delivery/userportal/contract|Service|TransitAgent(ctx context.Context, req TransitAgentRequest) (#0 agm.Result, #1 error)
+internal/delivery/userportal/contract|Service|UpdateAgent(ctx context.Context, req UpdateAgentRequest) (#0 agm.Result, #1 error)
+internal/delivery/userportal/contract|Service|UploadMedia(ctx context.Context, req UploadMediaRequest) (#0 MediaUpload, #1 error)
+internal/delivery/userportal/contract|Session|ExpiresAt time.Time
+internal/delivery/userportal/contract|Session|Roles []string
+internal/delivery/userportal/contract|Session|Subject string
+internal/delivery/userportal/contract|Session|TenantID string
+internal/delivery/userportal/contract|Session|Token string
+internal/delivery/userportal/contract|SpecialtyTagger|Tag(ctx context.Context, agentLabel string, materials []string) (#0 []string, #1 error)
+internal/delivery/userportal/contract|StartCreateRequest|Intent string
+internal/delivery/userportal/contract|StartCreateRequest|Locale string
+internal/delivery/userportal/contract|StartCreateRequest|embed AuthRequest
+internal/delivery/userportal/contract|Store|ClaimIdempotency(ctx context.Context, rec IdempotencyRecord) (existing IdempotencyRecord, claimed bool, err error)
+internal/delivery/userportal/contract|Store|CompleteIdempotency(ctx context.Context, tenantID string, userID string, op string, key string, refID string) (#0 error)
+internal/delivery/userportal/contract|Store|GetAgentScope(ctx context.Context, tenantID string, userID string, agentID string) (#0 AgentScope, #1 bool, #2 error)
+internal/delivery/userportal/contract|Store|GetJob(ctx context.Context, jobID string) (#0 JobBinding, #1 bool, #2 error)
+internal/delivery/userportal/contract|Store|GetLocale(ctx context.Context, tenantID string, userID string) (#0 string, #1 bool, #2 error)
+internal/delivery/userportal/contract|Store|GetMedia(ctx context.Context, mediaRef string) (#0 MediaBinding, #1 bool, #2 error)
+internal/delivery/userportal/contract|Store|ListAgentScopes(ctx context.Context, tenantID string, userID string) (#0 []AgentScope, #1 error)
+internal/delivery/userportal/contract|Store|PutAgentScope(ctx context.Context, s AgentScope) (#0 error)
+internal/delivery/userportal/contract|Store|PutJob(ctx context.Context, b JobBinding) (#0 error)
+internal/delivery/userportal/contract|Store|PutLocale(ctx context.Context, tenantID string, userID string, locale string) (#0 error)
+internal/delivery/userportal/contract|Store|PutMedia(ctx context.Context, b MediaBinding) (#0 error)
+internal/delivery/userportal/contract|Store|ReleaseIdempotency(ctx context.Context, tenantID string, userID string, op string, key string) (#0 error)
+internal/delivery/userportal/contract|TranscribeRequest|ContentType string
+internal/delivery/userportal/contract|TranscribeRequest|MediaRef string
+internal/delivery/userportal/contract|TranscribeRequest|embed AuthRequest
+internal/delivery/userportal/contract|TranscribeResult|Text string
+internal/delivery/userportal/contract|Transcriber|Transcribe(ctx context.Context, mediaRef string, contentType string) (#0 string, #1 error)
+internal/delivery/userportal/contract|TransitAgentRequest|AgentID string
+internal/delivery/userportal/contract|TransitAgentRequest|DryRunPassed *bool
+internal/delivery/userportal/contract|TransitAgentRequest|IdempotencyKey string
+internal/delivery/userportal/contract|TransitAgentRequest|Reason string
+internal/delivery/userportal/contract|TransitAgentRequest|To string
+internal/delivery/userportal/contract|TransitAgentRequest|TraceID string
+internal/delivery/userportal/contract|TransitAgentRequest|embed AuthRequest
+internal/delivery/userportal/contract|UpdateAgentRequest|AgentID string
+internal/delivery/userportal/contract|UpdateAgentRequest|Description *string
+internal/delivery/userportal/contract|UpdateAgentRequest|Name *string
+internal/delivery/userportal/contract|UpdateAgentRequest|Reason string
+internal/delivery/userportal/contract|UpdateAgentRequest|TraceID string
+internal/delivery/userportal/contract|UpdateAgentRequest|embed AuthRequest
+internal/delivery/userportal/contract|UploadMediaRequest|ContentType string
+internal/delivery/userportal/contract|UploadMediaRequest|DataBase64 string
+internal/delivery/userportal/contract|UploadMediaRequest|IdempotencyKey string
+internal/delivery/userportal/contract|UploadMediaRequest|Kind ExperienceKind
+internal/delivery/userportal/contract|UploadMediaRequest|TraceID string
+internal/delivery/userportal/contract|UploadMediaRequest|embed AuthRequest
+internal/expertise/distiller/contract|Alerter|Alert(ctx context.Context, level string, message string) ()
+internal/expertise/distiller/contract|AuditEvent|Action string
+internal/expertise/distiller/contract|AuditEvent|Actor string
+internal/expertise/distiller/contract|AuditEvent|Detail string
+internal/expertise/distiller/contract|AuditEvent|Target string
+internal/expertise/distiller/contract|AuditEvent|TenantID string
+internal/expertise/distiller/contract|AuditEvent|TraceID string
+internal/expertise/distiller/contract|Auditor|Emit(ctx context.Context, ev AuditEvent) (#0 error)
+internal/expertise/distiller/contract|Authorizer|CanConfirm(ctx context.Context, actor string, domain string, tenantID string) (#0 bool, #1 string, #2 error)
+internal/expertise/distiller/contract|CommitEntry|Conclusion string
+internal/expertise/distiller/contract|CommitEntry|Condition string
+internal/expertise/distiller/contract|CommitEntry|Confidence float64
+internal/expertise/distiller/contract|CommitEntry|Content string
+internal/expertise/distiller/contract|CommitEntry|ID string
+internal/expertise/distiller/contract|CommitEntry|SourceRefs []string
+internal/expertise/distiller/contract|CommitEntry|Type EntryType
+internal/expertise/distiller/contract|CommitRequest|Actor string
+internal/expertise/distiller/contract|CommitRequest|Entries []CommitEntry
+internal/expertise/distiller/contract|CommitRequest|IdempotencyKey string
+internal/expertise/distiller/contract|CommitRequest|PackageRef string
+internal/expertise/distiller/contract|CommitRequest|TenantID string
+internal/expertise/distiller/contract|CommitRequest|TraceID string
+internal/expertise/distiller/contract|CommitResult|EntryIDs []string
+internal/expertise/distiller/contract|CommitResult|PackageVersion string
+internal/expertise/distiller/contract|CommitResult|PreviousVersion string
+internal/expertise/distiller/contract|ConfirmRequest|Actor string
+internal/expertise/distiller/contract|ConfirmRequest|Decisions []Decision
+internal/expertise/distiller/contract|ConfirmRequest|DraftID string
+internal/expertise/distiller/contract|ConfirmRequest|IdempotencyKey string
+internal/expertise/distiller/contract|ConfirmRequest|TenantID string
+internal/expertise/distiller/contract|ConfirmRequest|TraceID string
+internal/expertise/distiller/contract|ConfirmResult|EntryIDs []string
+internal/expertise/distiller/contract|ConfirmResult|PackageVersion string
+internal/expertise/distiller/contract|ConfirmResult|PreviousVersion string
+internal/expertise/distiller/contract|ConfirmResult|Replayed bool
+internal/expertise/distiller/contract|Conflict|Estimated bool
+internal/expertise/distiller/contract|Conflict|ExistingEntryID string
+internal/expertise/distiller/contract|Conflict|Reason string
+internal/expertise/distiller/contract|Conflict|Similarity float64
+internal/expertise/distiller/contract|Decision|Action DecisionAction
+internal/expertise/distiller/contract|Decision|Content string
+internal/expertise/distiller/contract|Decision|EntryID string
+internal/expertise/distiller/contract|DistillOptions|ConflictCheck bool
+internal/expertise/distiller/contract|DistillOptions|Dedupe bool
+internal/expertise/distiller/contract|DistillRequest|Actor string
+internal/expertise/distiller/contract|DistillRequest|Model string
+internal/expertise/distiller/contract|DistillRequest|Options DistillOptions
+internal/expertise/distiller/contract|DistillRequest|RawIDs []string
+internal/expertise/distiller/contract|DistillRequest|TargetPackage string
+internal/expertise/distiller/contract|DistillRequest|TenantID string
+internal/expertise/distiller/contract|DistillRequest|TraceID string
+internal/expertise/distiller/contract|Distiller|Confirm(ctx context.Context, req ConfirmRequest) (#0 ConfirmResult, #1 error)
+internal/expertise/distiller/contract|Distiller|Distill(ctx context.Context, req DistillRequest) (#0 Draft, #1 error)
+internal/expertise/distiller/contract|Distiller|GetDraft(ctx context.Context, id string) (#0 Draft, #1 error)
+internal/expertise/distiller/contract|Distiller|Health() (#0 health.Report)
+internal/expertise/distiller/contract|Draft|Actor string
+internal/expertise/distiller/contract|Draft|ConfirmedAt time.Time
+internal/expertise/distiller/contract|Draft|ConfirmedBy string
+internal/expertise/distiller/contract|Draft|CreatedAt time.Time
+internal/expertise/distiller/contract|Draft|Entries []Entry
+internal/expertise/distiller/contract|Draft|EntryIDs []string
+internal/expertise/distiller/contract|Draft|Evaluated bool
+internal/expertise/distiller/contract|Draft|Fingerprint string
+internal/expertise/distiller/contract|Draft|ID string
+internal/expertise/distiller/contract|Draft|Model string
+internal/expertise/distiller/contract|Draft|Options DistillOptions
+internal/expertise/distiller/contract|Draft|PackageVersion string
+internal/expertise/distiller/contract|Draft|PreviousVersion string
+internal/expertise/distiller/contract|Draft|RawIDs []string
+internal/expertise/distiller/contract|Draft|Replayed bool
+internal/expertise/distiller/contract|Draft|Status DraftStatus
+internal/expertise/distiller/contract|Draft|TargetPackage string
+internal/expertise/distiller/contract|Draft|TenantID string
+internal/expertise/distiller/contract|Entry|Conclusion string
+internal/expertise/distiller/contract|Entry|Condition string
+internal/expertise/distiller/contract|Entry|Confidence float64
+internal/expertise/distiller/contract|Entry|Conflicts []Conflict
+internal/expertise/distiller/contract|Entry|Content string
+internal/expertise/distiller/contract|Entry|ID string
+internal/expertise/distiller/contract|Entry|SourceRefs []string
+internal/expertise/distiller/contract|Entry|Type EntryType
+internal/expertise/distiller/contract|Entry|UnparsedConflicts []string
+internal/expertise/distiller/contract|EvaluateReport|Evaluated bool
+internal/expertise/distiller/contract|EvaluateReport|Passed bool
+internal/expertise/distiller/contract|EvaluateReport|Reason string
+internal/expertise/distiller/contract|EvaluateRequest|EntryIDs []string
+internal/expertise/distiller/contract|EvaluateRequest|PackageRef string
+internal/expertise/distiller/contract|EvaluateRequest|TenantID string
+internal/expertise/distiller/contract|EvaluateRequest|TraceID string
+internal/expertise/distiller/contract|Evaluator|Evaluate(ctx context.Context, req EvaluateRequest) (#0 EvaluateReport, #1 error)
+internal/expertise/distiller/contract|ExistingEntry|Content string
+internal/expertise/distiller/contract|ExistingEntry|ID string
+internal/expertise/distiller/contract|ExistingEntry|Type EntryType
+internal/expertise/distiller/contract|ModelReply|Model string
+internal/expertise/distiller/contract|ModelReply|Provider string
+internal/expertise/distiller/contract|ModelReply|Text string
+internal/expertise/distiller/contract|ModelRequest|MaxTokens int
+internal/expertise/distiller/contract|ModelRequest|Model string
+internal/expertise/distiller/contract|ModelRequest|System string
+internal/expertise/distiller/contract|ModelRequest|Temperature float64
+internal/expertise/distiller/contract|ModelRequest|TraceID string
+internal/expertise/distiller/contract|ModelRequest|User string
+internal/expertise/distiller/contract|Model|Chat(ctx context.Context, req ModelRequest) (#0 ModelReply, #1 error)
+internal/expertise/distiller/contract|Parser|Parse(ctx context.Context, raw string, maxRepair int) (#0 map[string]any, #1 error)
+internal/expertise/distiller/contract|RawArchive|Get(ctx context.Context, id string) (#0 RawMaterial, #1 error)
+internal/expertise/distiller/contract|RawContent|Get(ctx context.Context, ref string) (#0 []byte, #1 error)
+internal/expertise/distiller/contract|RawMaterial|Author string
+internal/expertise/distiller/contract|RawMaterial|CreatedAt time.Time
+internal/expertise/distiller/contract|RawMaterial|Domain string
+internal/expertise/distiller/contract|RawMaterial|ID string
+internal/expertise/distiller/contract|RawMaterial|Source string
+internal/expertise/distiller/contract|RawMaterial|SourceRef string
+internal/expertise/distiller/contract|RawMaterial|Text string
+internal/expertise/distiller/contract|Store|ByFingerprint(ctx context.Context, fingerprint string) (#0 Draft, #1 bool, #2 error)
+internal/expertise/distiller/contract|Store|Get(ctx context.Context, id string) (#0 Draft, #1 error)
+internal/expertise/distiller/contract|Store|Health() (#0 health.Report)
+internal/expertise/distiller/contract|Store|Put(ctx context.Context, d Draft) (#0 error)
+internal/expertise/distiller/contract|Target|Commit(ctx context.Context, req CommitRequest) (#0 CommitResult, #1 error)
+internal/expertise/distiller/contract|Target|Load(ctx context.Context, packageRef string) (#0 []ExistingEntry, #1 error)
+internal/expertise/editor/contract|AuditEvent|Action string
+internal/expertise/editor/contract|AuditEvent|Actor string
+internal/expertise/editor/contract|AuditEvent|Details map[string]any
+internal/expertise/editor/contract|AuditEvent|Reason string
+internal/expertise/editor/contract|AuditEvent|Result string
+internal/expertise/editor/contract|AuditEvent|Target string
+internal/expertise/editor/contract|AuditEvent|TenantID string
+internal/expertise/editor/contract|AuditEvent|TraceID string
+internal/expertise/editor/contract|AuditEvent|Ts time.Time
+internal/expertise/editor/contract|AuditSink|Emit(ctx context.Context, ev AuditEvent) (#0 error)
+internal/expertise/editor/contract|AuthorizeRequest|Actor string
+internal/expertise/editor/contract|AuthorizeRequest|PackageRef string
+internal/expertise/editor/contract|AuthorizeRequest|Paths []string
+internal/expertise/editor/contract|AuthorizeRequest|TenantID string
+internal/expertise/editor/contract|AuthorizeResult|Allowed bool
+internal/expertise/editor/contract|AuthorizeResult|DeniedPaths []string
+internal/expertise/editor/contract|AuthorizeResult|Reason string
+internal/expertise/editor/contract|Change|After any
+internal/expertise/editor/contract|Change|Before any
+internal/expertise/editor/contract|Change|Op string
+internal/expertise/editor/contract|Change|Path string
+internal/expertise/editor/contract|DiffRequest|From string
+internal/expertise/editor/contract|DiffRequest|Ref string
+internal/expertise/editor/contract|DiffRequest|TenantID string
+internal/expertise/editor/contract|DiffRequest|To string
+internal/expertise/editor/contract|DiffRequest|TraceID string
+internal/expertise/editor/contract|EditRequest|Actor string
+internal/expertise/editor/contract|EditRequest|Entry string
+internal/expertise/editor/contract|EditRequest|Patch []PatchOp
+internal/expertise/editor/contract|EditRequest|SessionID string
+internal/expertise/editor/contract|EditRequest|TenantID string
+internal/expertise/editor/contract|EditRequest|TraceID string
+internal/expertise/editor/contract|Editor|Diff(ctx context.Context, req DiffRequest) (#0 []Change, #1 error)
+internal/expertise/editor/contract|Editor|Edit(ctx context.Context, req EditRequest) (#0 PackageView, #1 error)
+internal/expertise/editor/contract|Editor|Health() (#0 health.Report)
+internal/expertise/editor/contract|Editor|Open(ctx context.Context, req OpenRequest) (#0 PackageView, #1 error)
+internal/expertise/editor/contract|Editor|PendingAudit() (#0 []AuditEvent)
+internal/expertise/editor/contract|Editor|Save(ctx context.Context, req SaveRequest) (#0 Version, #1 error)
+internal/expertise/editor/contract|Entry|Governed bool
+internal/expertise/editor/contract|Entry|Kind string
+internal/expertise/editor/contract|Entry|Label string
+internal/expertise/editor/contract|Entry|Path string
+internal/expertise/editor/contract|Evaluation|SuccessCriteria string
+internal/expertise/editor/contract|Evaluation|TestCases []TestCase
+internal/expertise/editor/contract|OpenRequest|Actor string
+internal/expertise/editor/contract|OpenRequest|Ref string
+internal/expertise/editor/contract|OpenRequest|TenantID string
+internal/expertise/editor/contract|OpenRequest|TraceID string
+internal/expertise/editor/contract|PackageContent|Contributor string
+internal/expertise/editor/contract|PackageContent|Description string
+internal/expertise/editor/contract|PackageContent|Domain string
+internal/expertise/editor/contract|PackageContent|Evaluation Evaluation
+internal/expertise/editor/contract|PackageContent|Name string
+internal/expertise/editor/contract|PackageContent|Prompts map[string]string
+internal/expertise/editor/contract|PackageContent|Rules []Rule
+internal/expertise/editor/contract|PackageContent|Tools []Tool
+internal/expertise/editor/contract|PackageContent|Triggers []Trigger
+internal/expertise/editor/contract|PackageContent|Version string
+internal/expertise/editor/contract|PackageContent|Workflow map[string]string
+internal/expertise/editor/contract|PackageView|BaseChecksum string
+internal/expertise/editor/contract|PackageView|BaseVersion string
+internal/expertise/editor/contract|PackageView|Checksum string
+internal/expertise/editor/contract|PackageView|Content PackageContent
+internal/expertise/editor/contract|PackageView|Dirty bool
+internal/expertise/editor/contract|PackageView|Entries []Entry
+internal/expertise/editor/contract|PackageView|Patches int
+internal/expertise/editor/contract|PackageView|Ref string
+internal/expertise/editor/contract|PackageView|SessionID string
+internal/expertise/editor/contract|PackageView|UpdatedAt time.Time
+internal/expertise/editor/contract|PatchOp|Op string
+internal/expertise/editor/contract|PatchOp|Path string
+internal/expertise/editor/contract|PatchOp|Value any
+internal/expertise/editor/contract|Policy|Authorize(ctx context.Context, req AuthorizeRequest) (#0 AuthorizeResult, #1 error)
+internal/expertise/editor/contract|Policy|GovernedFields(ctx context.Context, packageRef string) (#0 []string, #1 error)
+internal/expertise/editor/contract|PublishRequest|Actor string
+internal/expertise/editor/contract|PublishRequest|Content PackageContent
+internal/expertise/editor/contract|PublishRequest|IdempotencyKey string
+internal/expertise/editor/contract|PublishRequest|Ref string
+internal/expertise/editor/contract|PublishRequest|TraceID string
+internal/expertise/editor/contract|Rule|Conclusion string
+internal/expertise/editor/contract|Rule|Condition string
+internal/expertise/editor/contract|Rule|Confidence float64
+internal/expertise/editor/contract|SaveRequest|Actor string
+internal/expertise/editor/contract|SaveRequest|IdempotencyKey string
+internal/expertise/editor/contract|SaveRequest|SessionID string
+internal/expertise/editor/contract|SaveRequest|TenantID string
+internal/expertise/editor/contract|SaveRequest|TraceID string
+internal/expertise/editor/contract|Store|Load(ctx context.Context, ref string) (#0 VersionedPackage, #1 error)
+internal/expertise/editor/contract|Store|Publish(ctx context.Context, req PublishRequest) (#0 Version, #1 error)
+internal/expertise/editor/contract|TestCase|Expected string
+internal/expertise/editor/contract|TestCase|Input map[string]any
+internal/expertise/editor/contract|Tool|Handler string
+internal/expertise/editor/contract|Tool|Input map[string]string
+internal/expertise/editor/contract|Tool|Name string
+internal/expertise/editor/contract|Tool|Output map[string]string
+internal/expertise/editor/contract|Trigger|APIEvent string
+internal/expertise/editor/contract|Trigger|Keyword string
+internal/expertise/editor/contract|VersionedPackage|Checksum string
+internal/expertise/editor/contract|VersionedPackage|Content PackageContent
+internal/expertise/editor/contract|VersionedPackage|Ref string
+internal/expertise/editor/contract|VersionedPackage|Version string
+internal/expertise/editor/contract|Version|CreatedAt time.Time
+internal/expertise/editor/contract|Version|Previous string
+internal/expertise/editor/contract|Version|Ref string
+internal/expertise/editor/contract|Version|Version string
+internal/expertise/evaluator/contract|CaseResult|CaseID string
+internal/expertise/evaluator/contract|CaseResult|Confidence float64
+internal/expertise/evaluator/contract|CaseResult|Estimated bool
+internal/expertise/evaluator/contract|CaseResult|Expected string
+internal/expertise/evaluator/contract|CaseResult|Got string
+internal/expertise/evaluator/contract|CaseResult|Match bool
+internal/expertise/evaluator/contract|Case|Expected string
+internal/expertise/evaluator/contract|Case|ID string
+internal/expertise/evaluator/contract|Case|Input map[string]any
+internal/expertise/evaluator/contract|CompareRequest|After Variant
+internal/expertise/evaluator/contract|CompareRequest|Before Variant
+internal/expertise/evaluator/contract|CompareRequest|Metrics []string
+internal/expertise/evaluator/contract|CompareRequest|SuiteRef string
+internal/expertise/evaluator/contract|CompareRequest|TenantID string
+internal/expertise/evaluator/contract|CompareRequest|Tolerance float64
+internal/expertise/evaluator/contract|CompareRequest|TraceID string
+internal/expertise/evaluator/contract|EvaluateRequest|Baseline map[string]float64
+internal/expertise/evaluator/contract|EvaluateRequest|EntryIDs []string
+internal/expertise/evaluator/contract|EvaluateRequest|Metrics []string
+internal/expertise/evaluator/contract|EvaluateRequest|PackageRef string
+internal/expertise/evaluator/contract|EvaluateRequest|SuiteRef string
+internal/expertise/evaluator/contract|EvaluateRequest|TenantID string
+internal/expertise/evaluator/contract|EvaluateRequest|Tolerance float64
+internal/expertise/evaluator/contract|EvaluateRequest|TraceID string
+internal/expertise/evaluator/contract|Evaluator|Compare(ctx context.Context, req CompareRequest) (#0 Report, #1 error)
+internal/expertise/evaluator/contract|Evaluator|Evaluate(ctx context.Context, req EvaluateRequest) (#0 Report, #1 error)
+internal/expertise/evaluator/contract|Evaluator|Export(ctx context.Context, runID string) (#0 []byte, #1 error)
+internal/expertise/evaluator/contract|Evaluator|Get(ctx context.Context, runID string) (#0 Report, #1 bool, #2 error)
+internal/expertise/evaluator/contract|Evaluator|Health() (#0 health.Report)
+internal/expertise/evaluator/contract|MetricDef|HigherIsBetter bool
+internal/expertise/evaluator/contract|MetricDef|Intercepting bool
+internal/expertise/evaluator/contract|MetricDef|Label string
+internal/expertise/evaluator/contract|MetricDef|Name string
+internal/expertise/evaluator/contract|PredictRequest|EntryIDs []string
+internal/expertise/evaluator/contract|PredictRequest|Input map[string]any
+internal/expertise/evaluator/contract|PredictRequest|PackageRef string
+internal/expertise/evaluator/contract|PredictRequest|Question string
+internal/expertise/evaluator/contract|PredictRequest|TenantID string
+internal/expertise/evaluator/contract|PredictRequest|TraceID string
+internal/expertise/evaluator/contract|PredictResult|Conclusion string
+internal/expertise/evaluator/contract|PredictResult|Confidence float64
+internal/expertise/evaluator/contract|PredictResult|Estimated bool
+internal/expertise/evaluator/contract|PredictResult|Model string
+internal/expertise/evaluator/contract|Predictor|Predict(ctx context.Context, req PredictRequest) (#0 PredictResult, #1 error)
+internal/expertise/evaluator/contract|Regression|After float64
+internal/expertise/evaluator/contract|Regression|Before float64
+internal/expertise/evaluator/contract|Regression|Delta float64
+internal/expertise/evaluator/contract|Regression|Intercepting bool
+internal/expertise/evaluator/contract|Regression|Metric string
+internal/expertise/evaluator/contract|Regression|Reason string
+internal/expertise/evaluator/contract|Report|AfterRef string
+internal/expertise/evaluator/contract|Report|Baseline map[string]float64
+internal/expertise/evaluator/contract|Report|BeforeRef string
+internal/expertise/evaluator/contract|Report|Blocked bool
+internal/expertise/evaluator/contract|Report|CaseResults []CaseResult
+internal/expertise/evaluator/contract|Report|Cases int
+internal/expertise/evaluator/contract|Report|CreatedAt time.Time
+internal/expertise/evaluator/contract|Report|Delta map[string]float64
+internal/expertise/evaluator/contract|Report|DurationMs int64
+internal/expertise/evaluator/contract|Report|Metrics map[string]float64
+internal/expertise/evaluator/contract|Report|PackageRef string
+internal/expertise/evaluator/contract|Report|Passed bool
+internal/expertise/evaluator/contract|Report|Regressions []Regression
+internal/expertise/evaluator/contract|Report|RunID string
+internal/expertise/evaluator/contract|Report|SuiteChecksum string
+internal/expertise/evaluator/contract|Report|SuiteRef string
+internal/expertise/evaluator/contract|Report|TenantID string
+internal/expertise/evaluator/contract|Report|TraceID string
+internal/expertise/evaluator/contract|SuiteStore|HasEntries(ctx context.Context, packageRef string, entryIDs []string) (#0 []string, #1 error)
+internal/expertise/evaluator/contract|SuiteStore|LoadSuite(ctx context.Context, ref string) (#0 Suite, #1 error)
+internal/expertise/evaluator/contract|Suite|Cases []Case
+internal/expertise/evaluator/contract|Suite|MinAccuracy float64
+internal/expertise/evaluator/contract|Suite|PackageRef string
+internal/expertise/evaluator/contract|Suite|Ref string
+internal/expertise/evaluator/contract|Suite|SuccessCriteria string
+internal/expertise/evaluator/contract|Variant|EntryIDs []string
+internal/expertise/evaluator/contract|Variant|Ref string
+internal/expertise/manager/contract|AuditSink|Emit(ctx context.Context, ev audit.Event) (#0 error)
+internal/expertise/manager/contract|ChainSink|Record(ctx context.Context, ev decisionchain.DecisionEvent) (#0 string, #1 error)
+internal/expertise/manager/contract|Entry|Confidence float64
+internal/expertise/manager/contract|Entry|Estimated bool
+internal/expertise/manager/contract|Entry|ID string
+internal/expertise/manager/contract|Entry|Kind string
+internal/expertise/manager/contract|Entry|Locator locator.Ref
+internal/expertise/manager/contract|Entry|Matched int
+internal/expertise/manager/contract|Entry|MatchedOn []string
+internal/expertise/manager/contract|Entry|PackageRef string
+internal/expertise/manager/contract|Entry|Path string
+internal/expertise/manager/contract|Entry|Score float64
+internal/expertise/manager/contract|Entry|Terms []string
+internal/expertise/manager/contract|Entry|Text string
+internal/expertise/manager/contract|Entry|Triggered bool
+internal/expertise/manager/contract|Entry|Version string
+internal/expertise/manager/contract|LoadRequest|Actor string
+internal/expertise/manager/contract|LoadRequest|AllowDowngrade bool
+internal/expertise/manager/contract|LoadRequest|Ref string
+internal/expertise/manager/contract|LoadRequest|TenantID string
+internal/expertise/manager/contract|LoadRequest|TraceID string
+internal/expertise/manager/contract|LoadResult|Degraded bool
+internal/expertise/manager/contract|LoadResult|Package Package
+internal/expertise/manager/contract|LoadResult|Previous string
+internal/expertise/manager/contract|LoadResult|Reason string
+internal/expertise/manager/contract|LoadResult|Version string
+internal/expertise/manager/contract|LoadedVersion|Checksum string
+internal/expertise/manager/contract|LoadedVersion|Degraded bool
+internal/expertise/manager/contract|LoadedVersion|Entries int
+internal/expertise/manager/contract|LoadedVersion|LoadedAt time.Time
+internal/expertise/manager/contract|LoadedVersion|Ref string
+internal/expertise/manager/contract|LoadedVersion|Version string
+internal/expertise/manager/contract|Manager|GetVersion(ctx context.Context, ref string) (#0 LoadedVersion, #1 error)
+internal/expertise/manager/contract|Manager|Health() (#0 health.Report)
+internal/expertise/manager/contract|Manager|Load(ctx context.Context, req LoadRequest) (#0 LoadResult, #1 error)
+internal/expertise/manager/contract|Manager|Match(ctx context.Context, req MatchRequest) (#0 []Entry, #1 error)
+internal/expertise/manager/contract|Manager|Misses() (#0 []Miss)
+internal/expertise/manager/contract|Manager|Versions(ctx context.Context) (#0 []LoadedVersion)
+internal/expertise/manager/contract|MatchContext|Events []string
+internal/expertise/manager/contract|MatchContext|Features map[string]any
+internal/expertise/manager/contract|MatchContext|Text string
+internal/expertise/manager/contract|MatchRequest|AgentID string
+internal/expertise/manager/contract|MatchRequest|Context MatchContext
+internal/expertise/manager/contract|MatchRequest|Kinds []string
+internal/expertise/manager/contract|MatchRequest|Limit int
+internal/expertise/manager/contract|MatchRequest|MinScore float64
+internal/expertise/manager/contract|MatchRequest|Packages []string
+internal/expertise/manager/contract|MatchRequest|TenantID string
+internal/expertise/manager/contract|MatchRequest|TraceID string
+internal/expertise/manager/contract|Miss|EntryID string
+internal/expertise/manager/contract|Miss|Kind string
+internal/expertise/manager/contract|Miss|PackageRef string
+internal/expertise/manager/contract|Miss|Reason string
+internal/expertise/manager/contract|PackageStore|Load(ctx context.Context, ref string) (#0 pkgrepo.Package, #1 error)
+internal/expertise/manager/contract|Package|Checksum string
+internal/expertise/manager/contract|Package|Description string
+internal/expertise/manager/contract|Package|Domain string
+internal/expertise/manager/contract|Package|Entries []Entry
+internal/expertise/manager/contract|Package|LoadedAt time.Time
+internal/expertise/manager/contract|Package|Name string
+internal/expertise/manager/contract|Package|Prompts map[string]string
+internal/expertise/manager/contract|Package|Ref string
+internal/expertise/manager/contract|Package|Rules []pkgrepo.Rule
+internal/expertise/manager/contract|Package|Tools []pkgrepo.Tool
+internal/expertise/manager/contract|Package|Version string
+internal/expertise/manager/contract|TriggerContext|Events []string
+internal/expertise/manager/contract|TriggerContext|Features map[string]any
+internal/expertise/manager/contract|TriggerContext|Packages []string
+internal/expertise/manager/contract|TriggerContext|Text string
+internal/expertise/manager/contract|TriggerContext|TraceID string
+internal/expertise/manager/contract|TriggerHit|Kind string
+internal/expertise/manager/contract|TriggerHit|PackageRef string
+internal/expertise/manager/contract|TriggerHit|Score float64
+internal/expertise/manager/contract|TriggerHit|TriggerID string
+internal/expertise/manager/contract|Trigger|Evaluate(ctx context.Context, c TriggerContext) (#0 []TriggerHit, #1 error)
+internal/expertise/pkgrepo/contract|Alerter|Alert(ctx context.Context, level string, message string) ()
+internal/expertise/pkgrepo/contract|Evaluation|SuccessCriteria string
+internal/expertise/pkgrepo/contract|Evaluation|TestCases []TestCase
+internal/expertise/pkgrepo/contract|LocalStore|List(ctx context.Context, domain string) (#0 []PackageMeta, #1 error)
+internal/expertise/pkgrepo/contract|LocalStore|Load(ctx context.Context, ref PackageRef) (#0 Package, #1 error)
+internal/expertise/pkgrepo/contract|ObjectStore|Upload(ctx context.Context, key string, data []byte) (#0 string, #1 error)
+internal/expertise/pkgrepo/contract|PackageMeta|Description string
+internal/expertise/pkgrepo/contract|PackageMeta|Domain string
+internal/expertise/pkgrepo/contract|PackageMeta|Name string
+internal/expertise/pkgrepo/contract|PackageMeta|Ref PackageRef
+internal/expertise/pkgrepo/contract|PackageMeta|Source StorageMode
+internal/expertise/pkgrepo/contract|PackageMeta|Version string
+internal/expertise/pkgrepo/contract|PackageRef|Domain string
+internal/expertise/pkgrepo/contract|PackageRef|Name string
+internal/expertise/pkgrepo/contract|PackageRef|Version string
+internal/expertise/pkgrepo/contract|Package|Contributor string
+internal/expertise/pkgrepo/contract|Package|Description string
+internal/expertise/pkgrepo/contract|Package|Domain string
+internal/expertise/pkgrepo/contract|Package|Evaluation Evaluation
+internal/expertise/pkgrepo/contract|Package|Name string
+internal/expertise/pkgrepo/contract|Package|Prompts map[string]string
+internal/expertise/pkgrepo/contract|Package|Ref PackageRef
+internal/expertise/pkgrepo/contract|Package|Rules []Rule
+internal/expertise/pkgrepo/contract|Package|Source StorageMode
+internal/expertise/pkgrepo/contract|Package|Tools []Tool
+internal/expertise/pkgrepo/contract|Package|Triggers []Trigger
+internal/expertise/pkgrepo/contract|Package|Version string
+internal/expertise/pkgrepo/contract|Package|Workflow map[string]string
+internal/expertise/pkgrepo/contract|PublishRequest|Actor string
+internal/expertise/pkgrepo/contract|PublishRequest|IdempotencyKey string
+internal/expertise/pkgrepo/contract|PublishRequest|Mode StorageMode
+internal/expertise/pkgrepo/contract|PublishRequest|Package Package
+internal/expertise/pkgrepo/contract|PublishRequest|TraceID string
+internal/expertise/pkgrepo/contract|Repository|Fetch(ctx context.Context, ref string, mode StorageMode) (#0 Package, #1 error)
+internal/expertise/pkgrepo/contract|Repository|Health() (#0 health.Report)
+internal/expertise/pkgrepo/contract|Repository|List(ctx context.Context, mode StorageMode, domain string) (#0 []PackageMeta, #1 error)
+internal/expertise/pkgrepo/contract|Repository|Publish(ctx context.Context, req PublishRequest) (#0 Version, #1 error)
+internal/expertise/pkgrepo/contract|Repository|Rollback(ctx context.Context, ref string, version string, mode StorageMode) (#0 Version, #1 error)
+internal/expertise/pkgrepo/contract|Rule|Conclusion string
+internal/expertise/pkgrepo/contract|Rule|Condition string
+internal/expertise/pkgrepo/contract|Rule|Confidence float64
+internal/expertise/pkgrepo/contract|SystemStore|List(ctx context.Context, domain string) (#0 []PackageMeta, #1 error)
+internal/expertise/pkgrepo/contract|SystemStore|Load(ctx context.Context, ref PackageRef) (#0 Package, #1 error)
+internal/expertise/pkgrepo/contract|SystemStore|Save(ctx context.Context, p Package) (#0 error)
+internal/expertise/pkgrepo/contract|SystemStore|SetCurrent(ctx context.Context, ref PackageRef, version string) (#0 error)
+internal/expertise/pkgrepo/contract|SystemStore|Versions(ctx context.Context, ref PackageRef) (#0 []string, #1 error)
+internal/expertise/pkgrepo/contract|TestCase|Expected string
+internal/expertise/pkgrepo/contract|TestCase|Input map[string]any
+internal/expertise/pkgrepo/contract|Tool|Handler string
+internal/expertise/pkgrepo/contract|Tool|Input map[string]string
+internal/expertise/pkgrepo/contract|Tool|Name string
+internal/expertise/pkgrepo/contract|Tool|Output map[string]string
+internal/expertise/pkgrepo/contract|Trigger|APIEvent string
+internal/expertise/pkgrepo/contract|Trigger|Keyword string
+internal/expertise/pkgrepo/contract|Version|CreatedAt time.Time
+internal/expertise/pkgrepo/contract|Version|Previous string
+internal/expertise/pkgrepo/contract|Version|Ref PackageRef
+internal/expertise/pkgrepo/contract|Version|Version string
+internal/expertise/rawexp/contract|Alerter|Alert(ctx context.Context, level string, message string) ()
+internal/expertise/rawexp/contract|AppendRequest|Author string
+internal/expertise/rawexp/contract|AppendRequest|Content []byte
+internal/expertise/rawexp/contract|AppendRequest|ContentRef string
+internal/expertise/rawexp/contract|AppendRequest|ContentType string
+internal/expertise/rawexp/contract|AppendRequest|CreatedAt time.Time
+internal/expertise/rawexp/contract|AppendRequest|Domain string
+internal/expertise/rawexp/contract|AppendRequest|Metadata map[string]string
+internal/expertise/rawexp/contract|AppendRequest|RecordID string
+internal/expertise/rawexp/contract|AppendRequest|Source Source
+internal/expertise/rawexp/contract|AppendRequest|TenantID string
+internal/expertise/rawexp/contract|AppendRequest|TraceID string
+internal/expertise/rawexp/contract|AppendRequest|Transcript string
+internal/expertise/rawexp/contract|Archive|Append(ctx context.Context, req AppendRequest) (#0 string, #1 error)
+internal/expertise/rawexp/contract|Archive|Export(ctx context.Context, req ExportRequest) (#0 string, #1 error)
+internal/expertise/rawexp/contract|Archive|ExportJob(ctx context.Context, jobID string) (#0 ExportJob, #1 error)
+internal/expertise/rawexp/contract|Archive|Flush(ctx context.Context) (#0 int, #1 error)
+internal/expertise/rawexp/contract|Archive|Get(ctx context.Context, req GetRequest) (#0 Record, #1 error)
+internal/expertise/rawexp/contract|Archive|Health() (#0 health.Report)
+internal/expertise/rawexp/contract|ContentStore|Get(ctx context.Context, ref string) (#0 []byte, #1 error)
+internal/expertise/rawexp/contract|ContentStore|Put(ctx context.Context, key string, body []byte, contentType string) (#0 string, #1 error)
+internal/expertise/rawexp/contract|ExportFilter|Author string
+internal/expertise/rawexp/contract|ExportFilter|Domain string
+internal/expertise/rawexp/contract|ExportFilter|From *time.Time
+internal/expertise/rawexp/contract|ExportFilter|Source Source
+internal/expertise/rawexp/contract|ExportFilter|To *time.Time
+internal/expertise/rawexp/contract|ExportJob|Count int
+internal/expertise/rawexp/contract|ExportJob|ID string
+internal/expertise/rawexp/contract|ExportJob|Reason string
+internal/expertise/rawexp/contract|ExportJob|Ref string
+internal/expertise/rawexp/contract|ExportJob|Status string
+internal/expertise/rawexp/contract|ExportRequest|Filter ExportFilter
+internal/expertise/rawexp/contract|ExportRequest|TenantID string
+internal/expertise/rawexp/contract|ExportRequest|TraceID string
+internal/expertise/rawexp/contract|GetRequest|ID string
+internal/expertise/rawexp/contract|GetRequest|TenantID string
+internal/expertise/rawexp/contract|Record|Author string
+internal/expertise/rawexp/contract|Record|ContentType string
+internal/expertise/rawexp/contract|Record|CreatedAt time.Time
+internal/expertise/rawexp/contract|Record|Degraded bool
+internal/expertise/rawexp/contract|Record|Domain string
+internal/expertise/rawexp/contract|Record|Hash string
+internal/expertise/rawexp/contract|Record|ID string
+internal/expertise/rawexp/contract|Record|Metadata map[string]string
+internal/expertise/rawexp/contract|Record|Size int64
+internal/expertise/rawexp/contract|Record|Source Source
+internal/expertise/rawexp/contract|Record|SourceRef string
+internal/expertise/rawexp/contract|Record|TenantID string
+internal/expertise/rawexp/contract|Record|TraceID string
+internal/expertise/rawexp/contract|Record|Transcript string
+internal/expertise/rawexp/contract|Record|TranscriptRef string
+internal/expertise/rawexp/contract|Store|Append(ctx context.Context, r Record) (#0 error)
+internal/expertise/rawexp/contract|Store|Exists(ctx context.Context, id string) (#0 string, #1 bool, #2 error)
+internal/expertise/rawexp/contract|Store|Get(ctx context.Context, id string) (#0 Record, #1 error)
+internal/expertise/rawexp/contract|Store|List(ctx context.Context, filter ExportFilter, tenantID string, limit int) (#0 []Record, #1 error)
+internal/expertise/rawexp/contract|WAL|Drain(ctx context.Context) (#0 []Record, #1 error)
+internal/expertise/rawexp/contract|WAL|Enqueue(ctx context.Context, r Record) (#0 error)
+internal/expertise/rawexp/contract|WAL|Pending() (#0 int)
+internal/expertise/trigger/contract|CompiledSet|Dropped []Miss
+internal/expertise/trigger/contract|CompiledSet|NConflict int
+internal/expertise/trigger/contract|CompiledSet|NInvalid int
+internal/expertise/trigger/contract|CompiledSet|PackageRef string
+internal/expertise/trigger/contract|CompiledSet|Rules []Rule
+internal/expertise/trigger/contract|CompiledSet|Version string
+internal/expertise/trigger/contract|Condition|APIEvent string
+internal/expertise/trigger/contract|Condition|ID string
+internal/expertise/trigger/contract|Condition|Keyword string
+internal/expertise/trigger/contract|Context|Events []string
+internal/expertise/trigger/contract|Context|Limit int
+internal/expertise/trigger/contract|Context|MinScore float64
+internal/expertise/trigger/contract|Context|Packages []string
+internal/expertise/trigger/contract|Context|TenantID string
+internal/expertise/trigger/contract|Context|Text string
+internal/expertise/trigger/contract|Context|TraceID string
+internal/expertise/trigger/contract|Miss|Kind string
+internal/expertise/trigger/contract|Miss|PackageRef string
+internal/expertise/trigger/contract|Miss|Reason string
+internal/expertise/trigger/contract|Miss|TriggerID string
+internal/expertise/trigger/contract|Rule|Event string
+internal/expertise/trigger/contract|Rule|ID string
+internal/expertise/trigger/contract|Rule|Keyword string
+internal/expertise/trigger/contract|Rule|KeywordLower string
+internal/expertise/trigger/contract|Rule|Kind string
+internal/expertise/trigger/contract|Rule|PkgRef string
+internal/expertise/trigger/contract|Rule|Score float64
+internal/expertise/trigger/contract|Source|List(ctx context.Context) (#0 []TriggerSet, #1 error)
+internal/expertise/trigger/contract|Throttle|Allow(ctx context.Context, key string, at time.Time) (#0 bool, #1 error)
+internal/expertise/trigger/contract|TriggerHit|Kind string
+internal/expertise/trigger/contract|TriggerHit|MatchedOn string
+internal/expertise/trigger/contract|TriggerHit|PackageRef string
+internal/expertise/trigger/contract|TriggerHit|Score float64
+internal/expertise/trigger/contract|TriggerHit|TriggerID string
+internal/expertise/trigger/contract|TriggerSet|Conditions []Condition
+internal/expertise/trigger/contract|TriggerSet|PackageRef string
+internal/expertise/trigger/contract|TriggerSet|Version string
+internal/expertise/trigger/contract|Trigger|Evaluate(ctx context.Context, c Context) (#0 []TriggerHit, #1 error)
+internal/expertise/trigger/contract|Trigger|Health() (#0 health.Report)
+internal/expertise/trigger/contract|Trigger|Misses() (#0 []Miss)
+internal/expertise/trigger/contract|Trigger|Reload(ctx context.Context) (#0 error)
+internal/governance/audit/contract|Audit|DeadLetters() (#0 []Event)
+internal/governance/audit/contract|Audit|Emit(ctx context.Context, ev Event) (#0 error)
+internal/governance/audit/contract|Audit|Export(ctx context.Context, q ExportQuery) (#0 string, #1 error)
+internal/governance/audit/contract|Audit|GetJob(ctx context.Context, jobID string) (#0 Job, #1 error)
+internal/governance/audit/contract|Audit|Health() (#0 health.Report)
+internal/governance/audit/contract|Audit|Search(ctx context.Context, q SearchQuery) (#0 SearchResult, #1 error)
+internal/governance/audit/contract|Event|Action Action
+internal/governance/audit/contract|Event|Actor string
+internal/governance/audit/contract|Event|Details map[string]any
+internal/governance/audit/contract|Event|ID string
+internal/governance/audit/contract|Event|Object string
+internal/governance/audit/contract|Event|Reason string
+internal/governance/audit/contract|Event|Result Result
+internal/governance/audit/contract|Event|TenantID string
+internal/governance/audit/contract|Event|TraceID string
+internal/governance/audit/contract|Event|Ts time.Time
+internal/governance/audit/contract|ExportQuery|Format ExportFormat
+internal/governance/audit/contract|ExportQuery|RequesterRole string
+internal/governance/audit/contract|ExportQuery|embed SearchQuery
+internal/governance/audit/contract|Job|CreatedAt time.Time
+internal/governance/audit/contract|Job|Data []byte
+internal/governance/audit/contract|Job|Error string
+internal/governance/audit/contract|Job|FinishedAt *time.Time
+internal/governance/audit/contract|Job|ID string
+internal/governance/audit/contract|Job|Status JobStatus
+internal/governance/audit/contract|SearchQuery|Action Action
+internal/governance/audit/contract|SearchQuery|Actor string
+internal/governance/audit/contract|SearchQuery|Cursor string
+internal/governance/audit/contract|SearchQuery|From time.Time
+internal/governance/audit/contract|SearchQuery|Limit int
+internal/governance/audit/contract|SearchQuery|Object string
+internal/governance/audit/contract|SearchQuery|TenantID string
+internal/governance/audit/contract|SearchQuery|To time.Time
+internal/governance/audit/contract|SearchResult|Items []Event
+internal/governance/audit/contract|SearchResult|NextCursor string
+internal/governance/audit/contract|Store|Append(ctx context.Context, ev Event) (#0 error)
+internal/governance/audit/contract|Store|Query(ctx context.Context, q SearchQuery) (#0 SearchResult, #1 error)
+internal/governance/decisionchain/contract|DecisionEvent|Actor string
+internal/governance/decisionchain/contract|DecisionEvent|AgentID string
+internal/governance/decisionchain/contract|DecisionEvent|ConfigFingerprint string
+internal/governance/decisionchain/contract|DecisionEvent|Hash string
+internal/governance/decisionchain/contract|DecisionEvent|ID string
+internal/governance/decisionchain/contract|DecisionEvent|Payload map[string]any
+internal/governance/decisionchain/contract|DecisionEvent|PrevHash string
+internal/governance/decisionchain/contract|DecisionEvent|Refs []locator.Ref
+internal/governance/decisionchain/contract|DecisionEvent|Step Step
+internal/governance/decisionchain/contract|DecisionEvent|TenantID string
+internal/governance/decisionchain/contract|DecisionEvent|TraceID string
+internal/governance/decisionchain/contract|DecisionEvent|Ts time.Time
+internal/governance/decisionchain/contract|QueryResult|Items []DecisionEvent
+internal/governance/decisionchain/contract|QueryResult|NextCursor string
+internal/governance/decisionchain/contract|Query|AgentID string
+internal/governance/decisionchain/contract|Query|Cursor string
+internal/governance/decisionchain/contract|Query|From time.Time
+internal/governance/decisionchain/contract|Query|Limit int
+internal/governance/decisionchain/contract|Query|Step Step
+internal/governance/decisionchain/contract|Query|TenantID string
+internal/governance/decisionchain/contract|Query|To time.Time
+internal/governance/decisionchain/contract|Query|TraceID string
+internal/governance/decisionchain/contract|Recorder|Health() (#0 health.Report)
+internal/governance/decisionchain/contract|Recorder|Query(ctx context.Context, q Query) (#0 QueryResult, #1 error)
+internal/governance/decisionchain/contract|Recorder|Record(ctx context.Context, ev DecisionEvent) (#0 string, #1 error)
+internal/governance/decisionchain/contract|Recorder|Verify(ctx context.Context, traceID string) (#0 VerifyResult, #1 error)
+internal/governance/decisionchain/contract|Store|Append(ctx context.Context, ev DecisionEvent) (#0 error)
+internal/governance/decisionchain/contract|Store|Load(ctx context.Context) (#0 []DecisionEvent, #1 error)
+internal/governance/decisionchain/contract|Store|Query(ctx context.Context, q Query) (#0 QueryResult, #1 error)
+internal/governance/decisionchain/contract|VerifyResult|BrokenAt string
+internal/governance/decisionchain/contract|VerifyResult|Hash string
+internal/governance/decisionchain/contract|VerifyResult|Intact bool
+internal/governance/iam/contract|APIKeyRequest|Scopes []Scope
+internal/governance/iam/contract|APIKeyRequest|Subject string
+internal/governance/iam/contract|APIKeyRequest|TTL time.Duration
+internal/governance/iam/contract|APIKey|ExpiresAt time.Time
+internal/governance/iam/contract|APIKey|KeyID string
+internal/governance/iam/contract|APIKey|Scopes []Scope
+internal/governance/iam/contract|APIKey|Secret string
+internal/governance/iam/contract|AuthorizeRequest|Action Action
+internal/governance/iam/contract|AuthorizeRequest|Ctx AuthzCtx
+internal/governance/iam/contract|AuthorizeRequest|Resource string
+internal/governance/iam/contract|AuthorizeRequest|Subject string
+internal/governance/iam/contract|AuthzCtx|AgentID string
+internal/governance/iam/contract|AuthzCtx|Channel string
+internal/governance/iam/contract|AuthzCtx|DataScope string
+internal/governance/iam/contract|AuthzCtx|TenantID string
+internal/governance/iam/contract|Credential|Payload map[string]string
+internal/governance/iam/contract|Credential|Type CredentialType
+internal/governance/iam/contract|Decision|Allowed bool
+internal/governance/iam/contract|Decision|PolicyID string
+internal/governance/iam/contract|Decision|Reason string
+internal/governance/iam/contract|Service|Authenticate(ctx context.Context, c Credential) (#0 Session, #1 error)
+internal/governance/iam/contract|Service|Authorize(ctx context.Context, req AuthorizeRequest) (#0 Decision, #1 error)
+internal/governance/iam/contract|Service|Health() (#0 health.Report)
+internal/governance/iam/contract|Service|IssueAPIKey(ctx context.Context, req APIKeyRequest) (#0 APIKey, #1 error)
+internal/governance/iam/contract|Service|Refresh(ctx context.Context, token string) (#0 Session, #1 error)
+internal/governance/iam/contract|Service|RegisterAccount(ctx context.Context, username string, password string, tenantID string, roles []string) (#0 error)
+internal/governance/iam/contract|Service|Revoke(ctx context.Context, tokenOrKey string) (#0 error)
+internal/governance/iam/contract|Service|ValidateSession(ctx context.Context, token string) (#0 Session, #1 error)
+internal/governance/iam/contract|Session|ExpiresAt time.Time
+internal/governance/iam/contract|Session|Roles []string
+internal/governance/iam/contract|Session|Subject string
+internal/governance/iam/contract|Session|TenantID string
+internal/governance/iam/contract|Session|Token string
+internal/governance/isolation/contract|Context|AgentID string
+internal/governance/isolation/contract|Context|Subject string
+internal/governance/isolation/contract|Context|TenantID string
+internal/governance/isolation/contract|Decision|Allowed bool
+internal/governance/isolation/contract|Decision|PolicyID string
+internal/governance/isolation/contract|Decision|Reason string
+internal/governance/isolation/contract|Isolator|Enforce(ctx context.Context, c Context, r Resource, a Action) (#0 Decision, #1 error)
+internal/governance/isolation/contract|Isolator|Health() (#0 health.Report)
+internal/governance/isolation/contract|Isolator|Purge(ctx context.Context, instanceID string) (#0 PurgeResult, #1 error)
+internal/governance/isolation/contract|Isolator|Scope(ctx context.Context, c Context) (#0 TenantScope, #1 error)
+internal/governance/isolation/contract|PurgeResult|DeletedCounts map[string]int
+internal/governance/isolation/contract|PurgeResult|InstanceID string
+internal/governance/isolation/contract|PurgeResult|Pending []string
+internal/governance/isolation/contract|Resource|ID string
+internal/governance/isolation/contract|Resource|OwnerAgent string
+internal/governance/isolation/contract|Resource|OwnerTenant string
+internal/governance/isolation/contract|Resource|Type ResourceType
+internal/governance/isolation/contract|TenantScope|AgentID string
+internal/governance/isolation/contract|TenantScope|DataBoundary string
+internal/governance/isolation/contract|TenantScope|QuotaRef string
+internal/governance/isolation/contract|TenantScope|TenantID string
+internal/governance/localization/contract|BundleInfo|Entries int
+internal/governance/localization/contract|BundleInfo|Locale string
+internal/governance/localization/contract|BundleInfo|Missing []string
+internal/governance/localization/contract|BundleInfo|Version string
+internal/governance/localization/contract|FormatRequest|Currency string
+internal/governance/localization/contract|FormatRequest|Kind FormatKind
+internal/governance/localization/contract|FormatRequest|Layout string
+internal/governance/localization/contract|FormatRequest|Locale string
+internal/governance/localization/contract|FormatRequest|TimeZone string
+internal/governance/localization/contract|FormatRequest|Value any
+internal/governance/localization/contract|LocaleMeta|Code string
+internal/governance/localization/contract|LocaleMeta|Coverage float64
+internal/governance/localization/contract|LocaleMeta|Name string
+internal/governance/localization/contract|LocaleMeta|Status Status
+internal/governance/localization/contract|Localization|Format(ctx context.Context, req FormatRequest) (#0 string, #1 error)
+internal/governance/localization/contract|Localization|Health() (#0 health.Report)
+internal/governance/localization/contract|Localization|ListLocales(ctx context.Context) (#0 []LocaleMeta, #1 error)
+internal/governance/localization/contract|Localization|Reload(ctx context.Context, req ReloadRequest) (#0 BundleInfo, #1 error)
+internal/governance/localization/contract|Localization|Resolve(ctx context.Context, req ResolveRequest) (#0 string, #1 error)
+internal/governance/localization/contract|Localization|T(ctx context.Context, req TRequest) (#0 TResult, #1 error)
+internal/governance/localization/contract|ReloadRequest|BundleRef string
+internal/governance/localization/contract|ReloadRequest|Checksum string
+internal/governance/localization/contract|ResolveRequest|AcceptLanguage string
+internal/governance/localization/contract|ResolveRequest|TenantDefault string
+internal/governance/localization/contract|ResolveRequest|UserPref string
+internal/governance/localization/contract|TRequest|Args map[string]any
+internal/governance/localization/contract|TRequest|Fallback string
+internal/governance/localization/contract|TRequest|Key string
+internal/governance/localization/contract|TRequest|Locale string
+internal/governance/localization/contract|TResult|FallbackUsed bool
+internal/governance/localization/contract|TResult|Hit bool
+internal/governance/localization/contract|TResult|Locale string
+internal/governance/localization/contract|TResult|Text string
+internal/governance/masking/contract|Applied|FieldPath string
+internal/governance/masking/contract|Applied|RuleID string
+internal/governance/masking/contract|Applied|Strategy Strategy
+internal/governance/masking/contract|MaskedPayload|AppliedRules []Applied
+internal/governance/masking/contract|MaskedPayload|Degraded bool
+internal/governance/masking/contract|MaskedPayload|Payload any
+internal/governance/masking/contract|Policy|Level Level
+internal/governance/masking/contract|Policy|Purpose Purpose
+internal/governance/masking/contract|Policy|Role string
+internal/governance/masking/contract|Rule|FieldPath string
+internal/governance/masking/contract|Rule|ID string
+internal/governance/masking/contract|Rule|Params map[string]any
+internal/governance/masking/contract|Rule|Pattern string
+internal/governance/masking/contract|Rule|Strategy Strategy
+internal/governance/masking/contract|Service|Health() (#0 health.Report)
+internal/governance/masking/contract|Service|IsSensitive(ctx context.Context, fieldPath string) (#0 bool, #1 error)
+internal/governance/masking/contract|Service|Mask(ctx context.Context, payload any, p Policy) (#0 MaskedPayload, #1 error)
+internal/governance/masking/contract|Service|RegisterRule(ctx context.Context, r Rule) (#0 string, #1 error)
+internal/governance/masking/contract|Store|LoadRules(ctx context.Context) (#0 []Rule, #1 error)
+internal/governance/masking/contract|Store|SaveRule(ctx context.Context, r Rule) (#0 error)
+internal/governance/tenant/contract|DeleteRequest|IdempotencyKey string
+internal/governance/tenant/contract|DeleteRequest|Mode DeleteMode
+internal/governance/tenant/contract|DeleteResult|DeletedCounts map[string]int
+internal/governance/tenant/contract|DeleteResult|Pending []string
+internal/governance/tenant/contract|DeleteResult|TenantID string
+internal/governance/tenant/contract|DistributeRequest|Scope Scope
+internal/governance/tenant/contract|DistributeRequest|TemplateID string
+internal/governance/tenant/contract|DistributionView|CreatedAt time.Time
+internal/governance/tenant/contract|DistributionView|ID string
+internal/governance/tenant/contract|DistributionView|Revoked bool
+internal/governance/tenant/contract|DistributionView|Scope Scope
+internal/governance/tenant/contract|DistributionView|TemplateID string
+internal/governance/tenant/contract|Duty|OnDuty bool
+internal/governance/tenant/contract|Duty|Until time.Time
+internal/governance/tenant/contract|Manager|AddMember(ctx context.Context, tenantID string, m Member, operator string) (#0 MembershipView, #1 error)
+internal/governance/tenant/contract|Manager|CreateTenant(ctx context.Context, t Tenant, operator string) (#0 TenantView, #1 error)
+internal/governance/tenant/contract|Manager|DeleteTenant(ctx context.Context, tenantID string, req DeleteRequest, operator string) (#0 DeleteResult, #1 error)
+internal/governance/tenant/contract|Manager|DistributeTemplate(ctx context.Context, req DistributeRequest, operator string) (#0 DistributionView, #1 error)
+internal/governance/tenant/contract|Manager|GrantRole(ctx context.Context, tenantID string, userID string, role string, operator string) (#0 error)
+internal/governance/tenant/contract|Manager|Health() (#0 health.Report)
+internal/governance/tenant/contract|Manager|ListMembers(ctx context.Context, tenantID string) (#0 []MembershipView, #1 error)
+internal/governance/tenant/contract|Manager|ListTenants(ctx context.Context) (#0 []TenantView, #1 error)
+internal/governance/tenant/contract|Manager|RevokeDistribution(ctx context.Context, distributionID string, operator string) (#0 error)
+internal/governance/tenant/contract|Manager|SetDuty(ctx context.Context, tenantID string, userID string, d Duty, operator string) (#0 error)
+internal/governance/tenant/contract|Manager|SetMemberProfile(ctx context.Context, tenantID string, userID string, p MemberProfile, operator string) (#0 error)
+internal/governance/tenant/contract|MemberProfile|Skills []string
+internal/governance/tenant/contract|MemberProfile|Zones []string
+internal/governance/tenant/contract|MembershipView|CreatedAt time.Time
+internal/governance/tenant/contract|MembershipView|Duty Duty
+internal/governance/tenant/contract|MembershipView|DutySet bool
+internal/governance/tenant/contract|MembershipView|ID string
+internal/governance/tenant/contract|MembershipView|Roles []string
+internal/governance/tenant/contract|MembershipView|Skills []string
+internal/governance/tenant/contract|MembershipView|TenantID string
+internal/governance/tenant/contract|MembershipView|UserID string
+internal/governance/tenant/contract|MembershipView|Zones []string
+internal/governance/tenant/contract|Member|Roles []string
+internal/governance/tenant/contract|Member|Seats int
+internal/governance/tenant/contract|Member|Skills []string
+internal/governance/tenant/contract|Member|TenantID string
+internal/governance/tenant/contract|Member|UserID string
+internal/governance/tenant/contract|Member|Zones []string
+internal/governance/tenant/contract|Quota|MaxAgents int
+internal/governance/tenant/contract|Quota|MaxDocsBytes int64
+internal/governance/tenant/contract|Quota|Seats int
+internal/governance/tenant/contract|Scope|Departments []string
+internal/governance/tenant/contract|Scope|TenantIDs []string
+internal/governance/tenant/contract|StoredTenant|IdempotencyKey string
+internal/governance/tenant/contract|StoredTenant|embed TenantView
+internal/governance/tenant/contract|Store|LoadDistributions(ctx context.Context) (#0 []DistributionView, #1 error)
+internal/governance/tenant/contract|Store|LoadMemberships(ctx context.Context) (#0 []MembershipView, #1 error)
+internal/governance/tenant/contract|Store|LoadTenants(ctx context.Context) (#0 []StoredTenant, #1 error)
+internal/governance/tenant/contract|Store|RemoveTenant(ctx context.Context, tenantID string) (#0 error)
+internal/governance/tenant/contract|Store|UpsertDistribution(ctx context.Context, d DistributionView) (#0 error)
+internal/governance/tenant/contract|Store|UpsertMembership(ctx context.Context, m MembershipView) (#0 error)
+internal/governance/tenant/contract|Store|UpsertTenant(ctx context.Context, t StoredTenant) (#0 error)
+internal/governance/tenant/contract|TenantView|CreatedAt time.Time
+internal/governance/tenant/contract|TenantView|DataBoundary DataBoundary
+internal/governance/tenant/contract|TenantView|DisplayName string
+internal/governance/tenant/contract|TenantView|ID string
+internal/governance/tenant/contract|TenantView|Name string
+internal/governance/tenant/contract|TenantView|Quota Quota
+internal/governance/tenant/contract|Tenant|DataBoundary DataBoundary
+internal/governance/tenant/contract|Tenant|DisplayName string
+internal/governance/tenant/contract|Tenant|ID string
+internal/governance/tenant/contract|Tenant|IdempotencyKey string
+internal/governance/tenant/contract|Tenant|Name string
+internal/governance/tenant/contract|Tenant|Quota Quota
+internal/governance/vault/contract|Authorizer|Authorize(ctx context.Context, req iam.AuthorizeRequest) (#0 iam.Decision, #1 error)
+internal/governance/vault/contract|Handle|LeasedUntil time.Time
+internal/governance/vault/contract|Handle|Version string
+internal/governance/vault/contract|IdempotencyEntry|Ref string
+internal/governance/vault/contract|IdempotencyEntry|Sum string
+internal/governance/vault/contract|IdempotencyEntry|Version string
+internal/governance/vault/contract|ResolveRequest|Caller string
+internal/governance/vault/contract|ResolveRequest|Ref string
+internal/governance/vault/contract|ResolveRequest|Subject string
+internal/governance/vault/contract|ResolveRequest|TenantID string
+internal/governance/vault/contract|RotateRequest|GracePeriod time.Duration
+internal/governance/vault/contract|RotateRequest|IdempotencyKey string
+internal/governance/vault/contract|RotateRequest|Ref string
+internal/governance/vault/contract|RotateRequest|Strategy RotateStrategy
+internal/governance/vault/contract|StoreRequest|IdempotencyKey string
+internal/governance/vault/contract|StoreRequest|Metadata map[string]string
+internal/governance/vault/contract|StoreRequest|Ref string
+internal/governance/vault/contract|StoreRequest|TTL time.Duration
+internal/governance/vault/contract|StoreRequest|Value []byte
+internal/governance/vault/contract|StoredCredential|Ciphertext []byte
+internal/governance/vault/contract|StoredCredential|LeaseTTL time.Duration
+internal/governance/vault/contract|StoredCredential|LeaseUntil time.Time
+internal/governance/vault/contract|StoredCredential|Metadata map[string]string
+internal/governance/vault/contract|StoredCredential|NonceDK []byte
+internal/governance/vault/contract|StoredCredential|NonceVal []byte
+internal/governance/vault/contract|StoredCredential|Prev *StoredCredential
+internal/governance/vault/contract|StoredCredential|Ref string
+internal/governance/vault/contract|StoredCredential|Revoked bool
+internal/governance/vault/contract|StoredCredential|Version string
+internal/governance/vault/contract|StoredCredential|WrappedDK []byte
+internal/governance/vault/contract|Store|LoadCredentials(ctx context.Context) (#0 []StoredCredential, #1 error)
+internal/governance/vault/contract|Store|LoadIdempotency(ctx context.Context) (#0 map[string]IdempotencyEntry, #1 error)
+internal/governance/vault/contract|Store|SaveIdempotency(ctx context.Context, key string, e IdempotencyEntry) (#0 error)
+internal/governance/vault/contract|Store|UpsertCredential(ctx context.Context, c StoredCredential) (#0 error)
+internal/governance/vault/contract|Vault|Health() (#0 health.Report)
+internal/governance/vault/contract|Vault|Resolve(ctx context.Context, req ResolveRequest) (#0 Handle, #1 error)
+internal/governance/vault/contract|Vault|Revoke(ctx context.Context, ref string, idempotencyKey string) (#0 error)
+internal/governance/vault/contract|Vault|Rotate(ctx context.Context, req RotateRequest) (#0 string, #1 error)
+internal/governance/vault/contract|Vault|Store(ctx context.Context, req StoreRequest) (#0 string, #1 error)
+internal/interaction/creator/contract|AbandonRequest|Operator string
+internal/interaction/creator/contract|AbandonRequest|Reason string
+internal/interaction/creator/contract|AbandonRequest|SessionID string
+internal/interaction/creator/contract|AbandonRequest|TraceID string
+internal/interaction/creator/contract|AgentInstance|AgentID string
+internal/interaction/creator/contract|AgentInstance|AssemblyLogRef string
+internal/interaction/creator/contract|AgentInstance|Components []string
+internal/interaction/creator/contract|AgentInstance|CreatedAt time.Time
+internal/interaction/creator/contract|AgentInstance|Filled map[string]string
+internal/interaction/creator/contract|AgentInstance|Fingerprint string
+internal/interaction/creator/contract|AgentInstance|FlowRef string
+internal/interaction/creator/contract|AgentInstance|FlowSpec *rtm.FlowSpec
+internal/interaction/creator/contract|AgentInstance|Modules []Module
+internal/interaction/creator/contract|AgentInstance|ModulesOrder []Module
+internal/interaction/creator/contract|AgentInstance|OwnerID string
+internal/interaction/creator/contract|AgentInstance|Scenario string
+internal/interaction/creator/contract|AgentInstance|SnapshotRef string
+internal/interaction/creator/contract|AgentInstance|SpecRef string
+internal/interaction/creator/contract|AgentInstance|Status AgentState
+internal/interaction/creator/contract|AgentInstance|TenantID string
+internal/interaction/creator/contract|AgentInstance|UpdatedAt time.Time
+internal/interaction/creator/contract|AgentInstance|Version int
+internal/interaction/creator/contract|Alerter|Warn(ctx context.Context, message string) ()
+internal/interaction/creator/contract|AnswerRequest|Attachments []string
+internal/interaction/creator/contract|AnswerRequest|SessionID string
+internal/interaction/creator/contract|AnswerRequest|TraceID string
+internal/interaction/creator/contract|AnswerRequest|Utterance string
+internal/interaction/creator/contract|AnswerResult|Preview *Preview
+internal/interaction/creator/contract|AnswerResult|Question *Question
+internal/interaction/creator/contract|AssemblyStep|At time.Time
+internal/interaction/creator/contract|AssemblyStep|Component string
+internal/interaction/creator/contract|AssemblyStep|Detail string
+internal/interaction/creator/contract|AssemblyStep|Seq int
+internal/interaction/creator/contract|AssemblyStep|Step string
+internal/interaction/creator/contract|Auditor|Emit(ctx context.Context, ev auditcontract.Event) (#0 error)
+internal/interaction/creator/contract|Authorizer|Authorize(ctx context.Context, req iam.AuthorizeRequest) (#0 iam.Decision, #1 error)
+internal/interaction/creator/contract|BusinessSpec|AssembledAt time.Time
+internal/interaction/creator/contract|BusinessSpec|Components []string
+internal/interaction/creator/contract|BusinessSpec|Hints []string
+internal/interaction/creator/contract|BusinessSpec|Modules []Module
+internal/interaction/creator/contract|BusinessSpec|ModulesOrder []Module
+internal/interaction/creator/contract|BusinessSpec|Scenario string
+internal/interaction/creator/contract|BusinessSpec|Slots map[string]string
+internal/interaction/creator/contract|ChainSink|Record(ctx context.Context, ev dc.DecisionEvent) (#0 string, #1 error)
+internal/interaction/creator/contract|CommitRequest|Bindings rtm.Bindings
+internal/interaction/creator/contract|CommitRequest|Confirmed bool
+internal/interaction/creator/contract|CommitRequest|Operator string
+internal/interaction/creator/contract|CommitRequest|SessionID string
+internal/interaction/creator/contract|CommitRequest|TraceID string
+internal/interaction/creator/contract|Interpreter|Understand(ctx context.Context, req UnderstandRequest) (#0 Understanding, #1 error)
+internal/interaction/creator/contract|Isolator|Purge(ctx context.Context, instanceID string) (#0 iso.PurgeResult, #1 error)
+internal/interaction/creator/contract|Isolator|Register(ctx context.Context, instanceID string, tenantID string, boundary string) (#0 error)
+internal/interaction/creator/contract|Isolator|Scope(ctx context.Context, c iso.Context) (#0 iso.TenantScope, #1 error)
+internal/interaction/creator/contract|ListRequest|Limit int
+internal/interaction/creator/contract|ListRequest|UserID string
+internal/interaction/creator/contract|ListTenantRequest|Limit int
+internal/interaction/creator/contract|ListTenantRequest|TenantID string
+internal/interaction/creator/contract|Preview|Components []string
+internal/interaction/creator/contract|Preview|ModulesEnabled []Module
+internal/interaction/creator/contract|Preview|ModulesOrder []Module
+internal/interaction/creator/contract|Question|Filled []Slot
+internal/interaction/creator/contract|Question|Options []string
+internal/interaction/creator/contract|Question|Seq int
+internal/interaction/creator/contract|Question|Slot Slot
+internal/interaction/creator/contract|Question|Text string
+internal/interaction/creator/contract|Runtime|Health() (#0 health.Report)
+internal/interaction/creator/contract|Service|Abandon(ctx context.Context, req AbandonRequest) (#0 Session, #1 error)
+internal/interaction/creator/contract|Service|Answer(ctx context.Context, req AnswerRequest) (#0 AnswerResult, #1 error)
+internal/interaction/creator/contract|Service|Commit(ctx context.Context, req CommitRequest) (#0 AgentInstance, #1 error)
+internal/interaction/creator/contract|Service|GetAgent(ctx context.Context, agentID string) (#0 AgentInstance, #1 error)
+internal/interaction/creator/contract|Service|GetSession(ctx context.Context, sessionID string) (#0 Session, #1 error)
+internal/interaction/creator/contract|Service|GetSpec(ctx context.Context, ref string) (#0 BusinessSpec, #1 error)
+internal/interaction/creator/contract|Service|Health() (#0 health.Report)
+internal/interaction/creator/contract|Service|ListAgents(ctx context.Context, req ListRequest) (#0 []AgentInstance, #1 error)
+internal/interaction/creator/contract|Service|ListAgentsByTenant(ctx context.Context, req ListTenantRequest) (#0 []AgentInstance, #1 error)
+internal/interaction/creator/contract|Service|Restore(ctx context.Context, ref string, operator string) (#0 AgentInstance, #1 error)
+internal/interaction/creator/contract|Service|Snapshot(ctx context.Context, agentID string) (#0 Snapshot, #1 error)
+internal/interaction/creator/contract|Service|Start(ctx context.Context, req StartRequest) (#0 Session, #1 Question, #2 error)
+internal/interaction/creator/contract|Service|Transit(ctx context.Context, req TransitRequest) (#0 AgentInstance, #1 error)
+internal/interaction/creator/contract|Session|AgentID string
+internal/interaction/creator/contract|Session|CreatedAt time.Time
+internal/interaction/creator/contract|Session|ExpiresAt time.Time
+internal/interaction/creator/contract|Session|Filled map[string]string
+internal/interaction/creator/contract|Session|Hints []string
+internal/interaction/creator/contract|Session|Intent string
+internal/interaction/creator/contract|Session|Locale string
+internal/interaction/creator/contract|Session|Log []AssemblyStep
+internal/interaction/creator/contract|Session|Modules []Module
+internal/interaction/creator/contract|Session|ModulesOrder []Module
+internal/interaction/creator/contract|Session|Preview *Preview
+internal/interaction/creator/contract|Session|Questions int
+internal/interaction/creator/contract|Session|Scenario string
+internal/interaction/creator/contract|Session|Seq int
+internal/interaction/creator/contract|Session|SessionID string
+internal/interaction/creator/contract|Session|Status AgentState
+internal/interaction/creator/contract|Session|TenantID string
+internal/interaction/creator/contract|Session|TraceID string
+internal/interaction/creator/contract|Session|Turns int
+internal/interaction/creator/contract|Session|Unproductive int
+internal/interaction/creator/contract|Session|UpdatedAt time.Time
+internal/interaction/creator/contract|Session|UserID string
+internal/interaction/creator/contract|Snapshot|AgentID string
+internal/interaction/creator/contract|Snapshot|Components []string
+internal/interaction/creator/contract|Snapshot|CreatedAt time.Time
+internal/interaction/creator/contract|Snapshot|Fingerprint string
+internal/interaction/creator/contract|Snapshot|FlowRef string
+internal/interaction/creator/contract|Snapshot|FlowSpec *rtm.FlowSpec
+internal/interaction/creator/contract|Snapshot|Modules []Module
+internal/interaction/creator/contract|Snapshot|ModulesOrder []Module
+internal/interaction/creator/contract|Snapshot|Ref string
+internal/interaction/creator/contract|Snapshot|TenantID string
+internal/interaction/creator/contract|Snapshot|Version int
+internal/interaction/creator/contract|StartRequest|Intent string
+internal/interaction/creator/contract|StartRequest|Locale string
+internal/interaction/creator/contract|StartRequest|TenantID string
+internal/interaction/creator/contract|StartRequest|TraceID string
+internal/interaction/creator/contract|StartRequest|UserID string
+internal/interaction/creator/contract|Store|DropSession(ctx context.Context, sessionID string) (#0 error)
+internal/interaction/creator/contract|Store|GetAgent(ctx context.Context, agentID string) (#0 AgentInstance, #1 bool, #2 error)
+internal/interaction/creator/contract|Store|GetSession(ctx context.Context, sessionID string) (#0 Session, #1 bool, #2 error)
+internal/interaction/creator/contract|Store|GetSnapshot(ctx context.Context, ref string) (#0 Snapshot, #1 bool, #2 error)
+internal/interaction/creator/contract|Store|GetSpec(ctx context.Context, ref string) (#0 BusinessSpec, #1 bool, #2 error)
+internal/interaction/creator/contract|Store|ListAgents(ctx context.Context, userID string, limit int) (#0 []AgentInstance, #1 error)
+internal/interaction/creator/contract|Store|ListAgentsByTenant(ctx context.Context, tenantID string, limit int) (#0 []AgentInstance, #1 error)
+internal/interaction/creator/contract|Store|ListSessions(ctx context.Context, userID string, limit int) (#0 []Session, #1 error)
+internal/interaction/creator/contract|Store|PutAgent(ctx context.Context, a AgentInstance) (#0 error)
+internal/interaction/creator/contract|Store|PutSession(ctx context.Context, s Session) (#0 error)
+internal/interaction/creator/contract|Store|PutSnapshot(ctx context.Context, snap Snapshot) (#0 error)
+internal/interaction/creator/contract|Store|PutSpec(ctx context.Context, ref string, spec BusinessSpec, tenantID string) (#0 error)
+internal/interaction/creator/contract|TransitRequest|AgentID string
+internal/interaction/creator/contract|TransitRequest|Operator string
+internal/interaction/creator/contract|TransitRequest|Reason string
+internal/interaction/creator/contract|TransitRequest|To AgentState
+internal/interaction/creator/contract|TransitRequest|TraceID string
+internal/interaction/creator/contract|UnderstandRequest|Asking Slot
+internal/interaction/creator/contract|UnderstandRequest|Filled map[string]string
+internal/interaction/creator/contract|UnderstandRequest|Locale string
+internal/interaction/creator/contract|UnderstandRequest|Missing []Slot
+internal/interaction/creator/contract|UnderstandRequest|TimeoutMS int
+internal/interaction/creator/contract|UnderstandRequest|TraceID string
+internal/interaction/creator/contract|UnderstandRequest|Utterance string
+internal/interaction/creator/contract|Understanding|Detail string
+internal/interaction/creator/contract|Understanding|Filled map[string]string
+internal/interaction/creator/contract|Understanding|Hints []string
+internal/interaction/creator/contract|Understanding|Questions []Question
+internal/interaction/creator/contract|Understanding|Scenario string
+internal/interaction/gateway/contract|AgentRef|AgentID string
+internal/interaction/gateway/contract|AgentRef|OwnerID string
+internal/interaction/gateway/contract|AgentRef|Status string
+internal/interaction/gateway/contract|AgentRef|TenantID string
+internal/interaction/gateway/contract|Agents|Exists(ctx context.Context, agentID string) (#0 AgentRef, #1 bool, #2 error)
+internal/interaction/gateway/contract|Alerter|Alert(ctx context.Context, level string, message string) ()
+internal/interaction/gateway/contract|Auditor|Emit(ctx context.Context, ev auditcontract.Event) (#0 error)
+internal/interaction/gateway/contract|Authorizer|Authenticate(ctx context.Context, c iam.Credential) (#0 iam.Session, #1 error)
+internal/interaction/gateway/contract|Authorizer|Authorize(ctx context.Context, req iam.AuthorizeRequest) (#0 iam.Decision, #1 error)
+internal/interaction/gateway/contract|DeliverRequest|EventID string
+internal/interaction/gateway/contract|DeliverRequest|TraceID string
+internal/interaction/gateway/contract|DeliverResult|Attempts int
+internal/interaction/gateway/contract|DeliverResult|Error string
+internal/interaction/gateway/contract|DeliverResult|EventID string
+internal/interaction/gateway/contract|DeliverResult|State DeliveryState
+internal/interaction/gateway/contract|DispatchOutcome|Error string
+internal/interaction/gateway/contract|DispatchOutcome|OK bool
+internal/interaction/gateway/contract|DispatchOutcome|Retryable bool
+internal/interaction/gateway/contract|DispatchOutcome|Status string
+internal/interaction/gateway/contract|DispatchRequest|Envelope EventEnvelope
+internal/interaction/gateway/contract|DispatchRequest|SecretRef string
+internal/interaction/gateway/contract|DispatchRequest|Timeout time.Duration
+internal/interaction/gateway/contract|DispatchRequest|URL string
+internal/interaction/gateway/contract|Dispatcher|Send(ctx context.Context, req DispatchRequest) (#0 DispatchOutcome, #1 error)
+internal/interaction/gateway/contract|EventEnvelope|Data any
+internal/interaction/gateway/contract|EventEnvelope|EventID string
+internal/interaction/gateway/contract|EventEnvelope|Signature string
+internal/interaction/gateway/contract|EventEnvelope|Ts time.Time
+internal/interaction/gateway/contract|EventEnvelope|Type EventType
+internal/interaction/gateway/contract|EventRecord|AgentID string
+internal/interaction/gateway/contract|EventRecord|Attempts int
+internal/interaction/gateway/contract|EventRecord|CreatedAt time.Time
+internal/interaction/gateway/contract|EventRecord|Data any
+internal/interaction/gateway/contract|EventRecord|EventID string
+internal/interaction/gateway/contract|EventRecord|ExpiresAt time.Time
+internal/interaction/gateway/contract|EventRecord|LastError string
+internal/interaction/gateway/contract|EventRecord|State DeliveryState
+internal/interaction/gateway/contract|EventRecord|TaskID string
+internal/interaction/gateway/contract|EventRecord|TenantID string
+internal/interaction/gateway/contract|EventRecord|TraceID string
+internal/interaction/gateway/contract|EventRecord|Type EventType
+internal/interaction/gateway/contract|EventRecord|UpdatedAt time.Time
+internal/interaction/gateway/contract|ExecutionRequest|AgentID string
+internal/interaction/gateway/contract|ExecutionRequest|Input any
+internal/interaction/gateway/contract|ExecutionRequest|Subject string
+internal/interaction/gateway/contract|ExecutionRequest|TenantID string
+internal/interaction/gateway/contract|ExecutionRequest|TraceID string
+internal/interaction/gateway/contract|ExecutionResult|Error string
+internal/interaction/gateway/contract|ExecutionResult|FlowID string
+internal/interaction/gateway/contract|ExecutionResult|FlowRef string
+internal/interaction/gateway/contract|ExecutionResult|FlowSource string
+internal/interaction/gateway/contract|ExecutionResult|Result any
+internal/interaction/gateway/contract|ExecutionResult|State TaskState
+internal/interaction/gateway/contract|ExecutionResult|TaskID string
+internal/interaction/gateway/contract|ExecutionTrace|ConfigFingerprint string
+internal/interaction/gateway/contract|ExecutionTrace|Error string
+internal/interaction/gateway/contract|ExecutionTrace|State TaskState
+internal/interaction/gateway/contract|ExecutionTrace|TaskID string
+internal/interaction/gateway/contract|Executor|AbortTask(ctx context.Context, taskID string, reason string) (#0 ExecutionResult, #1 error)
+internal/interaction/gateway/contract|Executor|Health() (#0 health.Report)
+internal/interaction/gateway/contract|Executor|InvokeAgent(ctx context.Context, req ExecutionRequest) (#0 ExecutionResult, #1 error)
+internal/interaction/gateway/contract|Executor|TraceTask(ctx context.Context, taskID string) (#0 ExecutionTrace, #1 error)
+internal/interaction/gateway/contract|GetTaskRequest|APIKey string
+internal/interaction/gateway/contract|GetTaskRequest|Locale string
+internal/interaction/gateway/contract|GetTaskRequest|Subject string
+internal/interaction/gateway/contract|GetTaskRequest|TaskID string
+internal/interaction/gateway/contract|GetTaskRequest|TenantID string
+internal/interaction/gateway/contract|GetTaskRequest|TraceID string
+internal/interaction/gateway/contract|InvokeRequest|APIKey string
+internal/interaction/gateway/contract|InvokeRequest|AgentID string
+internal/interaction/gateway/contract|InvokeRequest|CallbackURL string
+internal/interaction/gateway/contract|InvokeRequest|Input any
+internal/interaction/gateway/contract|InvokeRequest|Intent string
+internal/interaction/gateway/contract|InvokeRequest|Locale string
+internal/interaction/gateway/contract|InvokeRequest|Metadata map[string]any
+internal/interaction/gateway/contract|InvokeRequest|Subject string
+internal/interaction/gateway/contract|InvokeRequest|TenantID string
+internal/interaction/gateway/contract|InvokeRequest|TraceID string
+internal/interaction/gateway/contract|InvokeResponse|Error string
+internal/interaction/gateway/contract|InvokeResponse|FlowID string
+internal/interaction/gateway/contract|InvokeResponse|FlowRef string
+internal/interaction/gateway/contract|InvokeResponse|FlowSource string
+internal/interaction/gateway/contract|InvokeResponse|Result any
+internal/interaction/gateway/contract|InvokeResponse|State TaskState
+internal/interaction/gateway/contract|InvokeResponse|TaskID string
+internal/interaction/gateway/contract|Isolator|Scope(ctx context.Context, c iso.Context) (#0 iso.TenantScope, #1 error)
+internal/interaction/gateway/contract|ListEventsRequest|APIKey string
+internal/interaction/gateway/contract|ListEventsRequest|AgentID string
+internal/interaction/gateway/contract|ListEventsRequest|Limit int
+internal/interaction/gateway/contract|ListEventsRequest|Locale string
+internal/interaction/gateway/contract|ListEventsRequest|State DeliveryState
+internal/interaction/gateway/contract|ListEventsRequest|Subject string
+internal/interaction/gateway/contract|ListEventsRequest|TaskID string
+internal/interaction/gateway/contract|ListEventsRequest|TenantID string
+internal/interaction/gateway/contract|ListSubscriptionsRequest|APIKey string
+internal/interaction/gateway/contract|ListSubscriptionsRequest|AgentID string
+internal/interaction/gateway/contract|ListSubscriptionsRequest|Limit int
+internal/interaction/gateway/contract|ListSubscriptionsRequest|Locale string
+internal/interaction/gateway/contract|ListSubscriptionsRequest|Status SubscriptionStatus
+internal/interaction/gateway/contract|ListSubscriptionsRequest|Subject string
+internal/interaction/gateway/contract|ListSubscriptionsRequest|TenantID string
+internal/interaction/gateway/contract|Localizer|T(ctx context.Context, req l10n.TRequest) (#0 l10n.TResult, #1 error)
+internal/interaction/gateway/contract|Quota|Incr(ctx context.Context, req cachecontract.IncrRequest) (#0 cachecontract.IncrResult, #1 error)
+internal/interaction/gateway/contract|ReplayRequest|EventID string
+internal/interaction/gateway/contract|ReplayRequest|Reason string
+internal/interaction/gateway/contract|ReplayRequest|TraceID string
+internal/interaction/gateway/contract|Secrets|Resolve(ctx context.Context, ref string) (#0 []byte, #1 error)
+internal/interaction/gateway/contract|Service|Deliver(ctx context.Context, req DeliverRequest) (#0 DeliverResult, #1 error)
+internal/interaction/gateway/contract|Service|GetTask(ctx context.Context, req GetTaskRequest) (#0 TaskView, #1 error)
+internal/interaction/gateway/contract|Service|Health() (#0 health.Report)
+internal/interaction/gateway/contract|Service|Invoke(ctx context.Context, req InvokeRequest) (#0 InvokeResponse, #1 error)
+internal/interaction/gateway/contract|Service|ListEvents(ctx context.Context, req ListEventsRequest) (#0 []EventRecord, #1 error)
+internal/interaction/gateway/contract|Service|ListSubscriptions(ctx context.Context, req ListSubscriptionsRequest) (#0 []Subscription, #1 error)
+internal/interaction/gateway/contract|Service|OpenStream(ctx context.Context, req StreamRequest) (#0 StreamEndpoint, #1 error)
+internal/interaction/gateway/contract|Service|Replay(ctx context.Context, req ReplayRequest) (#0 DeliverResult, #1 error)
+internal/interaction/gateway/contract|Service|Subscribe(ctx context.Context, req SubscribeRequest) (#0 Subscription, #1 error)
+internal/interaction/gateway/contract|Service|Unsubscribe(ctx context.Context, req UnsubscribeRequest) (#0 Subscription, #1 error)
+internal/interaction/gateway/contract|Store|DropEvent(ctx context.Context, eventID string) (#0 error)
+internal/interaction/gateway/contract|Store|FindSubByCallback(ctx context.Context, agentID string, callbackURL string) (#0 Subscription, #1 bool, #2 error)
+internal/interaction/gateway/contract|Store|GetEvent(ctx context.Context, eventID string) (#0 EventRecord, #1 bool, #2 error)
+internal/interaction/gateway/contract|Store|GetSubscription(ctx context.Context, subID string) (#0 Subscription, #1 bool, #2 error)
+internal/interaction/gateway/contract|Store|GetTask(ctx context.Context, taskID string) (#0 TaskRecord, #1 bool, #2 error)
+internal/interaction/gateway/contract|Store|ListEvents(ctx context.Context, req ListEventsRequest) (#0 []EventRecord, #1 error)
+internal/interaction/gateway/contract|Store|ListSubscriptions(ctx context.Context, req ListSubscriptionsRequest) (#0 []Subscription, #1 error)
+internal/interaction/gateway/contract|Store|ListTasks(ctx context.Context, req ListEventsRequest) (#0 []TaskRecord, #1 error)
+internal/interaction/gateway/contract|Store|PutEvent(ctx context.Context, rec EventRecord) (#0 error)
+internal/interaction/gateway/contract|Store|PutSubscription(ctx context.Context, rec Subscription) (#0 error)
+internal/interaction/gateway/contract|Store|PutTask(ctx context.Context, rec TaskRecord) (#0 error)
+internal/interaction/gateway/contract|StreamEndpoint|ExpiresAt time.Time
+internal/interaction/gateway/contract|StreamEndpoint|HeartbeatMS int
+internal/interaction/gateway/contract|StreamEndpoint|URL string
+internal/interaction/gateway/contract|StreamRequest|APIKey string
+internal/interaction/gateway/contract|StreamRequest|AgentID string
+internal/interaction/gateway/contract|StreamRequest|Locale string
+internal/interaction/gateway/contract|StreamRequest|Subject string
+internal/interaction/gateway/contract|StreamRequest|TaskID string
+internal/interaction/gateway/contract|StreamRequest|TenantID string
+internal/interaction/gateway/contract|StreamRequest|TraceID string
+internal/interaction/gateway/contract|Streamer|Open(ctx context.Context, taskID string) (#0 StreamEndpoint, #1 error)
+internal/interaction/gateway/contract|Streamer|StreamCapable() (#0 bool)
+internal/interaction/gateway/contract|SubscribeRequest|APIKey string
+internal/interaction/gateway/contract|SubscribeRequest|AgentID string
+internal/interaction/gateway/contract|SubscribeRequest|CallbackURL string
+internal/interaction/gateway/contract|SubscribeRequest|Events []EventType
+internal/interaction/gateway/contract|SubscribeRequest|Locale string
+internal/interaction/gateway/contract|SubscribeRequest|SecretRef string
+internal/interaction/gateway/contract|SubscribeRequest|Subject string
+internal/interaction/gateway/contract|SubscribeRequest|TenantID string
+internal/interaction/gateway/contract|SubscribeRequest|TraceID string
+internal/interaction/gateway/contract|Subscription|AgentID string
+internal/interaction/gateway/contract|Subscription|CallbackURL string
+internal/interaction/gateway/contract|Subscription|CreatedAt time.Time
+internal/interaction/gateway/contract|Subscription|Events []EventType
+internal/interaction/gateway/contract|Subscription|SecretRef string
+internal/interaction/gateway/contract|Subscription|Status SubscriptionStatus
+internal/interaction/gateway/contract|Subscription|SubscriptionID string
+internal/interaction/gateway/contract|Subscription|TenantID string
+internal/interaction/gateway/contract|Subscription|UpdatedAt time.Time
+internal/interaction/gateway/contract|TaskRecord|APIKeyFP string
+internal/interaction/gateway/contract|TaskRecord|AgentID string
+internal/interaction/gateway/contract|TaskRecord|ConfigFingerprint string
+internal/interaction/gateway/contract|TaskRecord|CreatedAt time.Time
+internal/interaction/gateway/contract|TaskRecord|Error string
+internal/interaction/gateway/contract|TaskRecord|ExpiresAt time.Time
+internal/interaction/gateway/contract|TaskRecord|Result any
+internal/interaction/gateway/contract|TaskRecord|State TaskState
+internal/interaction/gateway/contract|TaskRecord|Subject string
+internal/interaction/gateway/contract|TaskRecord|TaskID string
+internal/interaction/gateway/contract|TaskRecord|TenantID string
+internal/interaction/gateway/contract|TaskRecord|TraceID string
+internal/interaction/gateway/contract|TaskRecord|UpdatedAt time.Time
+internal/interaction/gateway/contract|TaskView|AgentID string
+internal/interaction/gateway/contract|TaskView|ConfigFingerprint string
+internal/interaction/gateway/contract|TaskView|CreatedAt time.Time
+internal/interaction/gateway/contract|TaskView|Error string
+internal/interaction/gateway/contract|TaskView|ExpiresAt time.Time
+internal/interaction/gateway/contract|TaskView|Result any
+internal/interaction/gateway/contract|TaskView|State TaskState
+internal/interaction/gateway/contract|TaskView|TaskID string
+internal/interaction/gateway/contract|TaskView|TenantID string
+internal/interaction/gateway/contract|TaskView|TraceID string
+internal/interaction/gateway/contract|TaskView|UpdatedAt time.Time
+internal/interaction/gateway/contract|UnsubscribeRequest|APIKey string
+internal/interaction/gateway/contract|UnsubscribeRequest|Locale string
+internal/interaction/gateway/contract|UnsubscribeRequest|Reason string
+internal/interaction/gateway/contract|UnsubscribeRequest|Subject string
+internal/interaction/gateway/contract|UnsubscribeRequest|SubscriptionID string
+internal/interaction/gateway/contract|UnsubscribeRequest|TenantID string
+internal/interaction/gateway/contract|UnsubscribeRequest|TraceID string
+internal/interaction/workbench/contract|AgentRef|AgentID string
+internal/interaction/workbench/contract|AgentRef|OwnerID string
+internal/interaction/workbench/contract|AgentRef|Status string
+internal/interaction/workbench/contract|AgentRef|TenantID string
+internal/interaction/workbench/contract|Agents|Exists(ctx context.Context, agentID string) (#0 AgentRef, #1 bool, #2 error)
+internal/interaction/workbench/contract|Alerter|Alert(ctx context.Context, level string, message string) ()
+internal/interaction/workbench/contract|AskRequest|AgentID string
+internal/interaction/workbench/contract|AskRequest|Locale string
+internal/interaction/workbench/contract|AskRequest|Question string
+internal/interaction/workbench/contract|AskRequest|Subject string
+internal/interaction/workbench/contract|AskRequest|Surface Surface
+internal/interaction/workbench/contract|AskRequest|TenantID string
+internal/interaction/workbench/contract|AskRequest|TraceID string
+internal/interaction/workbench/contract|AskResult|Task TaskHandle
+internal/interaction/workbench/contract|Authorizer|Authorize(ctx context.Context, req iam.AuthorizeRequest) (#0 iam.Decision, #1 error)
+internal/interaction/workbench/contract|BackendRequest|AgentID string
+internal/interaction/workbench/contract|BackendRequest|Input any
+internal/interaction/workbench/contract|BackendRequest|Subject string
+internal/interaction/workbench/contract|BackendRequest|TenantID string
+internal/interaction/workbench/contract|BackendRequest|TraceID string
+internal/interaction/workbench/contract|BackendResult|Answer string
+internal/interaction/workbench/contract|BackendResult|Error string
+internal/interaction/workbench/contract|BackendResult|FlowID string
+internal/interaction/workbench/contract|BackendResult|FlowRef string
+internal/interaction/workbench/contract|BackendResult|FlowSource string
+internal/interaction/workbench/contract|BackendResult|RunID string
+internal/interaction/workbench/contract|BackendResult|State TaskState
+internal/interaction/workbench/contract|BackendTrace|Answer string
+internal/interaction/workbench/contract|BackendTrace|ConfigFingerprint string
+internal/interaction/workbench/contract|BackendTrace|Error string
+internal/interaction/workbench/contract|BackendTrace|Node string
+internal/interaction/workbench/contract|BackendTrace|RunID string
+internal/interaction/workbench/contract|BackendTrace|Since time.Time
+internal/interaction/workbench/contract|BackendTrace|State TaskState
+internal/interaction/workbench/contract|Backend|Health() (#0 health.Report)
+internal/interaction/workbench/contract|Backend|Invoke(ctx context.Context, req BackendRequest) (#0 BackendResult, #1 error)
+internal/interaction/workbench/contract|Backend|Trace(ctx context.Context, runID string) (#0 BackendTrace, #1 error)
+internal/interaction/workbench/contract|GetTaskRequest|Locale string
+internal/interaction/workbench/contract|GetTaskRequest|Subject string
+internal/interaction/workbench/contract|GetTaskRequest|Surface Surface
+internal/interaction/workbench/contract|GetTaskRequest|TaskID string
+internal/interaction/workbench/contract|GetTaskRequest|TenantID string
+internal/interaction/workbench/contract|Isolator|Scope(ctx context.Context, c iso.Context) (#0 iso.TenantScope, #1 error)
+internal/interaction/workbench/contract|Localizer|T(ctx context.Context, req l10n.TRequest) (#0 l10n.TResult, #1 error)
+internal/interaction/workbench/contract|PauseView|Node string
+internal/interaction/workbench/contract|PauseView|Since time.Time
+internal/interaction/workbench/contract|Service|Ask(ctx context.Context, req AskRequest) (#0 AskResult, #1 error)
+internal/interaction/workbench/contract|Service|GetTask(ctx context.Context, req GetTaskRequest) (#0 TaskHandle, #1 error)
+internal/interaction/workbench/contract|Service|Health() (#0 health.Report)
+internal/interaction/workbench/contract|Store|GetTask(ctx context.Context, taskID string) (#0 TaskRecord, #1 bool, #2 error)
+internal/interaction/workbench/contract|Store|PutTask(ctx context.Context, rec TaskRecord) (#0 error)
+internal/interaction/workbench/contract|TaskHandle|AgentID string
+internal/interaction/workbench/contract|TaskHandle|Answer string
+internal/interaction/workbench/contract|TaskHandle|Error string
+internal/interaction/workbench/contract|TaskHandle|FlowID string
+internal/interaction/workbench/contract|TaskHandle|FlowRef string
+internal/interaction/workbench/contract|TaskHandle|FlowSource string
+internal/interaction/workbench/contract|TaskHandle|Paused *PauseView
+internal/interaction/workbench/contract|TaskHandle|State TaskState
+internal/interaction/workbench/contract|TaskHandle|TaskID string
+internal/interaction/workbench/contract|TaskHandle|UpdatedAt time.Time
+internal/interaction/workbench/contract|TaskRecord|CreatedAt time.Time
+internal/interaction/workbench/contract|TaskRecord|Question string
+internal/interaction/workbench/contract|TaskRecord|RunID string
+internal/interaction/workbench/contract|TaskRecord|Subject string
+internal/interaction/workbench/contract|TaskRecord|Task TaskHandle
+internal/interaction/workbench/contract|TaskRecord|TenantID string
+internal/interaction/workbench/contract|TaskRecord|TraceID string
+internal/llm/contextmgr/contract|BuildRequest|AgentID string
+internal/llm/contextmgr/contract|BuildRequest|Messages []Message
+internal/llm/contextmgr/contract|BuildRequest|SessionID string
+internal/llm/contextmgr/contract|BuildRequest|Sources []Source
+internal/llm/contextmgr/contract|BuildRequest|TokenBudget int
+internal/llm/contextmgr/contract|BuildRequest|UserID string
+internal/llm/contextmgr/contract|Context|Degraded []string
+internal/llm/contextmgr/contract|Context|Injected []Injected
+internal/llm/contextmgr/contract|Context|Messages []Message
+internal/llm/contextmgr/contract|Context|Partial bool
+internal/llm/contextmgr/contract|Context|SessionID string
+internal/llm/contextmgr/contract|Context|TokenBudget int
+internal/llm/contextmgr/contract|Context|TokenUsed int
+internal/llm/contextmgr/contract|Context|Truncated bool
+internal/llm/contextmgr/contract|Injected|Content string
+internal/llm/contextmgr/contract|Injected|Locator locator.Locator
+internal/llm/contextmgr/contract|Injected|Score float64
+internal/llm/contextmgr/contract|Injected|SourceRef string
+internal/llm/contextmgr/contract|Injected|Tokens int
+internal/llm/contextmgr/contract|Injected|Type SourceType
+internal/llm/contextmgr/contract|Manager|Build(ctx context.Context, req BuildRequest) (#0 Context, #1 error)
+internal/llm/contextmgr/contract|Manager|Health() (#0 health.Report)
+internal/llm/contextmgr/contract|Manager|Trim(ctx context.Context, c Context, budget int) (#0 Context, #1 error)
+internal/llm/contextmgr/contract|MemoryHit|Content string
+internal/llm/contextmgr/contract|MemoryHit|EntryID string
+internal/llm/contextmgr/contract|MemoryHit|Loc locator.Locator
+internal/llm/contextmgr/contract|MemoryHit|Score float64
+internal/llm/contextmgr/contract|MemorySource|Retrieve(ctx context.Context, agentID string, userID string, query string, topK int) (#0 []MemoryHit, #1 error)
+internal/llm/contextmgr/contract|Message|Content string
+internal/llm/contextmgr/contract|Message|Important bool
+internal/llm/contextmgr/contract|Message|Role Role
+internal/llm/contextmgr/contract|Message|Tokens int
+internal/llm/contextmgr/contract|Source|Query string
+internal/llm/contextmgr/contract|Source|Ref string
+internal/llm/contextmgr/contract|Source|Required bool
+internal/llm/contextmgr/contract|Source|TopK int
+internal/llm/contextmgr/contract|Source|Type SourceType
+internal/llm/contextmgr/contract|Tokenizer|Count(text string) (#0 int)
+internal/llm/gateway/contract|AuditEvent|Action string
+internal/llm/gateway/contract|AuditEvent|AgentID string
+internal/llm/gateway/contract|AuditEvent|At time.Time
+internal/llm/gateway/contract|AuditEvent|Detail string
+internal/llm/gateway/contract|AuditEvent|Model string
+internal/llm/gateway/contract|AuditEvent|Provider string
+internal/llm/gateway/contract|AuditEvent|Result string
+internal/llm/gateway/contract|AuditEvent|TraceID string
+internal/llm/gateway/contract|ChatRequest|IdempotencyKey string
+internal/llm/gateway/contract|ChatRequest|MaxTokens int
+internal/llm/gateway/contract|ChatRequest|Messages []Message
+internal/llm/gateway/contract|ChatRequest|Metadata Metadata
+internal/llm/gateway/contract|ChatRequest|Model string
+internal/llm/gateway/contract|ChatRequest|ResponseFormat *ResponseFormat
+internal/llm/gateway/contract|ChatRequest|Seed *int64
+internal/llm/gateway/contract|ChatRequest|Stream bool
+internal/llm/gateway/contract|ChatRequest|Temperature *float64
+internal/llm/gateway/contract|ChatRequest|Tools []Tool
+internal/llm/gateway/contract|ChatRequest|TopP *float64
+internal/llm/gateway/contract|Choice|FinishReason string
+internal/llm/gateway/contract|Choice|Index int
+internal/llm/gateway/contract|Choice|Message Message
+internal/llm/gateway/contract|Completion|Choices []Choice
+internal/llm/gateway/contract|Completion|Failovers int
+internal/llm/gateway/contract|Completion|ID string
+internal/llm/gateway/contract|Completion|Model string
+internal/llm/gateway/contract|Completion|Provider string
+internal/llm/gateway/contract|Completion|Usage Usage
+internal/llm/gateway/contract|EmbedRequest|Dimensions *int
+internal/llm/gateway/contract|EmbedRequest|Input []string
+internal/llm/gateway/contract|EmbedRequest|Metadata Metadata
+internal/llm/gateway/contract|EmbedRequest|Model string
+internal/llm/gateway/contract|EmbedResult|Model string
+internal/llm/gateway/contract|EmbedResult|Provider string
+internal/llm/gateway/contract|EmbedResult|Usage Usage
+internal/llm/gateway/contract|EmbedResult|Vectors [][]float32
+internal/llm/gateway/contract|Gateway|Chat(ctx context.Context, req ChatRequest) (#0 Completion, #1 error)
+internal/llm/gateway/contract|Gateway|ChatStream(ctx context.Context, req ChatRequest, out func(StreamChunk) error) (#0 error)
+internal/llm/gateway/contract|Gateway|Embed(ctx context.Context, req EmbedRequest) (#0 EmbedResult, #1 error)
+internal/llm/gateway/contract|Gateway|Health(provider string) (#0 health.Report)
+internal/llm/gateway/contract|Message|Content string
+internal/llm/gateway/contract|Message|Name string
+internal/llm/gateway/contract|Message|Role Role
+internal/llm/gateway/contract|Message|ToolCallID string
+internal/llm/gateway/contract|Metadata|AgentID string
+internal/llm/gateway/contract|Metadata|Extra map[string]any
+internal/llm/gateway/contract|Metadata|TraceID string
+internal/llm/gateway/contract|Provider|Chat(ctx context.Context, req ChatRequest) (#0 Completion, #1 error)
+internal/llm/gateway/contract|Provider|ChatStream(ctx context.Context, req ChatRequest, out func(StreamChunk) error) (#0 error)
+internal/llm/gateway/contract|Provider|Embed(ctx context.Context, req EmbedRequest) (#0 EmbedResult, #1 error)
+internal/llm/gateway/contract|Provider|Health() (#0 health.Report)
+internal/llm/gateway/contract|Provider|ID() (#0 string)
+internal/llm/gateway/contract|ResponseFormat|JSONSchema map[string]any
+internal/llm/gateway/contract|ResponseFormat|Type string
+internal/llm/gateway/contract|Router|Fallback(ctx context.Context, current string, reason string) (next string, ok bool)
+internal/llm/gateway/contract|StreamChunk|Delta string
+internal/llm/gateway/contract|StreamChunk|Finish string
+internal/llm/gateway/contract|StreamChunk|ID string
+internal/llm/gateway/contract|StreamChunk|Model string
+internal/llm/gateway/contract|StreamChunk|Provider string
+internal/llm/gateway/contract|StreamChunk|Usage *Usage
+internal/llm/gateway/contract|ToolFunction|Description string
+internal/llm/gateway/contract|ToolFunction|Name string
+internal/llm/gateway/contract|ToolFunction|Parameters map[string]any
+internal/llm/gateway/contract|Tool|Extra map[string]any
+internal/llm/gateway/contract|Tool|Function ToolFunction
+internal/llm/gateway/contract|Tool|Type string
+internal/llm/gateway/contract|Usage|CompletionTokens int
+internal/llm/gateway/contract|Usage|PromptTokens int
+internal/llm/gateway/contract|Vault|Resolve(ctx context.Context, ref CredentialRef) (#0 string, #1 error)
+internal/llm/parser/contract|FunctionDef|Name string
+internal/llm/parser/contract|FunctionDef|Parameters map[string]any
+internal/llm/parser/contract|Parsed|Ambiguous bool
+internal/llm/parser/contract|Parsed|Data map[string]any
+internal/llm/parser/contract|Parsed|Error string
+internal/llm/parser/contract|Parsed|OK bool
+internal/llm/parser/contract|Parsed|RepairsUsed int
+internal/llm/parser/contract|Parser|Health() (#0 health.Report)
+internal/llm/parser/contract|Parser|Parse(ctx context.Context, raw string, schema Schema, maxRepair int) (#0 Parsed, #1 error)
+internal/llm/parser/contract|Parser|Repair(ctx context.Context, raw string, schema Schema, parseErr error) (#0 Parsed, #1 error)
+internal/llm/parser/contract|RepairRequest|AgentID string
+internal/llm/parser/contract|RepairRequest|Error string
+internal/llm/parser/contract|RepairRequest|Raw string
+internal/llm/parser/contract|RepairRequest|Schema Schema
+internal/llm/parser/contract|RepairRequest|TraceID string
+internal/llm/parser/contract|Repairer|Repair(ctx context.Context, req RepairRequest) (#0 string, #1 error)
+internal/llm/parser/contract|Schema|Function FunctionDef
+internal/llm/parser/contract|Schema|JSONSchema map[string]any
+internal/llm/parser/contract|Schema|Required []string
+internal/llm/parser/contract|Schema|Type SchemaType
+internal/llm/prompter/contract|AssembleRequest|AgentID string
+internal/llm/prompter/contract|AssembleRequest|Constraints []Constraint
+internal/llm/prompter/contract|AssembleRequest|Context ctxm.Context
+internal/llm/prompter/contract|AssembleRequest|TemplateRef string
+internal/llm/prompter/contract|AssembleRequest|TraceID string
+internal/llm/prompter/contract|AssembleRequest|UserID string
+internal/llm/prompter/contract|AssembleRequest|Variables map[string]string
+internal/llm/prompter/contract|Assembler|Assemble(ctx context.Context, req AssembleRequest) (#0 Prompt, #1 error)
+internal/llm/prompter/contract|Assembler|DryRun(ctx context.Context, req AssembleRequest) (#0 Prompt, #1 error)
+internal/llm/prompter/contract|Assembler|Health() (#0 health.Report)
+internal/llm/prompter/contract|Constraint|Kind ConstraintKind
+internal/llm/prompter/contract|Constraint|Value string
+internal/llm/prompter/contract|Message|Content string
+internal/llm/prompter/contract|Message|Role Role
+internal/llm/prompter/contract|Message|Tokens int
+internal/llm/prompter/contract|Prompt|DryRun bool
+internal/llm/prompter/contract|Prompt|Messages []Message
+internal/llm/prompter/contract|Prompt|MissingVariables []string
+internal/llm/prompter/contract|Prompt|Ref TemplateRef
+internal/llm/prompter/contract|Prompt|TemplateVersion string
+internal/llm/prompter/contract|Prompt|TokenEstimate int
+internal/llm/prompter/contract|Prompt|Warnings []string
+internal/llm/prompter/contract|TemplateRef|Name string
+internal/llm/prompter/contract|TemplateRef|Version string
+internal/llm/prompter/contract|TemplateRepo|Load(ctx context.Context, ref TemplateRef) (#0 Template, #1 error)
+internal/llm/prompter/contract|Template|Messages []Message
+internal/llm/prompter/contract|Template|Ref TemplateRef
+internal/llm/prompter/contract|Template|Variables []VariableSpec
+internal/llm/prompter/contract|Template|Version string
+internal/llm/prompter/contract|VariableSpec|Default string
+internal/llm/prompter/contract|VariableSpec|Desc string
+internal/llm/prompter/contract|VariableSpec|Name string
+internal/llm/prompter/contract|VariableSpec|Required bool
+internal/llm/router/contract|AuditEvent|Action string
+internal/llm/router/contract|AuditEvent|AgentID string
+internal/llm/router/contract|AuditEvent|At time.Time
+internal/llm/router/contract|AuditEvent|Detail string
+internal/llm/router/contract|AuditEvent|Result string
+internal/llm/router/contract|AuditEvent|TraceID string
+internal/llm/router/contract|CapabilityTable|List(ctx context.Context) (#0 []Capability, #1 error)
+internal/llm/router/contract|Capability|Capabilities []string
+internal/llm/router/contract|Capability|CostPerKToken float64
+internal/llm/router/contract|Capability|Enabled bool
+internal/llm/router/contract|Capability|GrayPercent int
+internal/llm/router/contract|Capability|LatencyMS int
+internal/llm/router/contract|Capability|LocalOnly bool
+internal/llm/router/contract|Capability|MaxComplexity Complexity
+internal/llm/router/contract|Capability|MaxSensitivity Sensitivity
+internal/llm/router/contract|Capability|ModelID string
+internal/llm/router/contract|Capability|Provider string
+internal/llm/router/contract|Current|ModelID string
+internal/llm/router/contract|Current|Reason string
+internal/llm/router/contract|Current|Task Task
+internal/llm/router/contract|DecisionChain|Record(ctx context.Context, rec DecisionRecord) (#0 error)
+internal/llm/router/contract|DecisionRecord|Action string
+internal/llm/router/contract|DecisionRecord|AgentID string
+internal/llm/router/contract|DecisionRecord|CreatedAt time.Time
+internal/llm/router/contract|DecisionRecord|Decision RouteDecision
+internal/llm/router/contract|DecisionRecord|Task Task
+internal/llm/router/contract|DecisionRecord|TraceID string
+internal/llm/router/contract|RouteDecision|CapabilityMatched Complexity
+internal/llm/router/contract|RouteDecision|DecidedAt time.Time
+internal/llm/router/contract|RouteDecision|Degraded bool
+internal/llm/router/contract|RouteDecision|EstimatedCost float64
+internal/llm/router/contract|RouteDecision|FallbackChain []string
+internal/llm/router/contract|RouteDecision|ModelID string
+internal/llm/router/contract|RouteDecision|Provider string
+internal/llm/router/contract|RouteDecision|Reason string
+internal/llm/router/contract|RouteDecision|Source string
+internal/llm/router/contract|Router|Fallback(ctx context.Context, cur Current) (#0 RouteDecision, #1 error)
+internal/llm/router/contract|Router|Health() (#0 health.Report)
+internal/llm/router/contract|Router|Route(ctx context.Context, task Task) (#0 RouteDecision, #1 error)
+internal/llm/router/contract|Task|AgentID string
+internal/llm/router/contract|Task|Complexity Complexity
+internal/llm/router/contract|Task|CostBudget float64
+internal/llm/router/contract|Task|LatencyBudgetMS int
+internal/llm/router/contract|Task|RequiredCapabilities []string
+internal/llm/router/contract|Task|Sensitivity Sensitivity
+internal/llm/router/contract|Task|TraceID string
+internal/llm/safety/contract|Alert|At time.Time
+internal/llm/safety/contract|Alert|Level string
+internal/llm/safety/contract|Alert|Reason string
+internal/llm/safety/contract|AuditEvent|Action string
+internal/llm/safety/contract|AuditEvent|AgentID string
+internal/llm/safety/contract|AuditEvent|At time.Time
+internal/llm/safety/contract|AuditEvent|Detail string
+internal/llm/safety/contract|AuditEvent|Result string
+internal/llm/safety/contract|AuditEvent|RuleID string
+internal/llm/safety/contract|AuditEvent|TraceID string
+internal/llm/safety/contract|FilterRequest|ActionOnHit Action
+internal/llm/safety/contract|FilterRequest|AgentID string
+internal/llm/safety/contract|FilterRequest|Content string
+internal/llm/safety/contract|FilterRequest|Policy Policy
+internal/llm/safety/contract|FilterRequest|SourceRef string
+internal/llm/safety/contract|FilterRequest|TraceID string
+internal/llm/safety/contract|FilterResult|Degraded bool
+internal/llm/safety/contract|FilterResult|DegradedReason string
+internal/llm/safety/contract|FilterResult|Hits []Hit
+internal/llm/safety/contract|FilterResult|MaskedContent string
+internal/llm/safety/contract|FilterResult|Passed bool
+internal/llm/safety/contract|FilterResult|RulesApplied int
+internal/llm/safety/contract|Filter|Filter(ctx context.Context, req FilterRequest) (#0 FilterResult, #1 error)
+internal/llm/safety/contract|Filter|Health() (#0 health.Report)
+internal/llm/safety/contract|Hit|Action Action
+internal/llm/safety/contract|Hit|Locator locator.Locator
+internal/llm/safety/contract|Hit|RuleID string
+internal/llm/safety/contract|Hit|Severity string
+internal/llm/safety/contract|Lexicon|Load(ctx context.Context, ref string) (#0 []Rule, #1 error)
+internal/llm/safety/contract|Policy|LexiconRef string
+internal/llm/safety/contract|Policy|Rules []Rule
+internal/llm/safety/contract|Rule|Action Action
+internal/llm/safety/contract|Rule|Kind RuleKind
+internal/llm/safety/contract|Rule|MaskWith string
+internal/llm/safety/contract|Rule|Pattern string
+internal/llm/safety/contract|Rule|RuleID string
+internal/llm/safety/contract|Rule|Severity string
+internal/runtime/agentruntime/contract|AbortRequest|Reason string
+internal/runtime/agentruntime/contract|AbortRequest|RunID string
+internal/runtime/agentruntime/contract|Alerter|Alert(ctx context.Context, level string, message string) ()
+internal/runtime/agentruntime/contract|Bindings|Model string
+internal/runtime/agentruntime/contract|Bindings|Packages map[string]string
+internal/runtime/agentruntime/contract|CaptureRequest|AfterNode string
+internal/runtime/agentruntime/contract|CaptureRequest|Reason string
+internal/runtime/agentruntime/contract|CaptureRequest|RunID string
+internal/runtime/agentruntime/contract|Carrier|Component string
+internal/runtime/agentruntime/contract|Carrier|Kind CarrierKind
+internal/runtime/agentruntime/contract|Carrier|Module string
+internal/runtime/agentruntime/contract|Carrier|Reason string
+internal/runtime/agentruntime/contract|Carrier|Stage Stage
+internal/runtime/agentruntime/contract|Carrier|Type NodeType
+internal/runtime/agentruntime/contract|Carrier|Why string
+internal/runtime/agentruntime/contract|ChainReader|Query(ctx context.Context, q dc.Query) (#0 dc.QueryResult, #1 error)
+internal/runtime/agentruntime/contract|ChainSink|Record(ctx context.Context, ev dc.DecisionEvent) (#0 string, #1 error)
+internal/runtime/agentruntime/contract|Checkpoints|Delete(ctx context.Context, runID string) (#0 error)
+internal/runtime/agentruntime/contract|Checkpoints|Load(ctx context.Context, runID string) (#0 Checkpoint, #1 bool, #2 error)
+internal/runtime/agentruntime/contract|Checkpoints|Save(ctx context.Context, runID string, cp Checkpoint) (#0 error)
+internal/runtime/agentruntime/contract|Checkpoint|At time.Time
+internal/runtime/agentruntime/contract|Checkpoint|NodeID string
+internal/runtime/agentruntime/contract|Checkpoint|Ref string
+internal/runtime/agentruntime/contract|Checkpoint|Seq int
+internal/runtime/agentruntime/contract|Checkpoint|Status StepStatus
+internal/runtime/agentruntime/contract|Edge|From string
+internal/runtime/agentruntime/contract|Edge|To string
+internal/runtime/agentruntime/contract|Edge|When When
+internal/runtime/agentruntime/contract|Eviction|At time.Time
+internal/runtime/agentruntime/contract|Eviction|Reason string
+internal/runtime/agentruntime/contract|Eviction|RunID string
+internal/runtime/agentruntime/contract|Eviction|Snapshots int
+internal/runtime/agentruntime/contract|ExecutionSnapshot|AgentID string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|At time.Time
+internal/runtime/agentruntime/contract|ExecutionSnapshot|Completed []SnapshotNode
+internal/runtime/agentruntime/contract|ExecutionSnapshot|Current string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|Digest string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|Error string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|FlowFingerprint string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|FlowID string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|FlowVersion string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|IdempotencyKey string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|NodeKeys map[string]string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|Pending []PendingNode
+internal/runtime/agentruntime/contract|ExecutionSnapshot|ReplayOnly bool
+internal/runtime/agentruntime/contract|ExecutionSnapshot|RunID string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|Seq int
+internal/runtime/agentruntime/contract|ExecutionSnapshot|SnapshotID string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|State RunState
+internal/runtime/agentruntime/contract|ExecutionSnapshot|TaskID string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|TenantID string
+internal/runtime/agentruntime/contract|ExecutionSnapshot|TraceID string
+internal/runtime/agentruntime/contract|Expertise|Match(ctx context.Context, req mgrc.MatchRequest) (#0 []mgrc.Entry, #1 error)
+internal/runtime/agentruntime/contract|FlowSource|Resolve(ctx context.Context, req ResolveRequest) (#0 Resolved, #1 error)
+internal/runtime/agentruntime/contract|FlowSpec|Bindings Bindings
+internal/runtime/agentruntime/contract|FlowSpec|Components []string
+internal/runtime/agentruntime/contract|FlowSpec|GeneratorVersion string
+internal/runtime/agentruntime/contract|FlowSpec|Modules []string
+internal/runtime/agentruntime/contract|Flow|Edges []Edge
+internal/runtime/agentruntime/contract|Flow|ID string
+internal/runtime/agentruntime/contract|Flow|Nodes []Node
+internal/runtime/agentruntime/contract|Flow|Timeout Timeout
+internal/runtime/agentruntime/contract|Flow|Version string
+internal/runtime/agentruntime/contract|Gateway|Chat(ctx context.Context, req gw.ChatRequest) (#0 gw.Completion, #1 error)
+internal/runtime/agentruntime/contract|Input|AgentID string
+internal/runtime/agentruntime/contract|Input|Payload any
+internal/runtime/agentruntime/contract|Input|TaskID string
+internal/runtime/agentruntime/contract|Input|TenantID string
+internal/runtime/agentruntime/contract|Input|TraceID string
+internal/runtime/agentruntime/contract|Node|Config map[string]any
+internal/runtime/agentruntime/contract|Node|ID string
+internal/runtime/agentruntime/contract|Node|Retry *int
+internal/runtime/agentruntime/contract|Node|TimeoutMS int64
+internal/runtime/agentruntime/contract|Node|Type NodeType
+internal/runtime/agentruntime/contract|NotCarried|Component string
+internal/runtime/agentruntime/contract|NotCarried|Reason string
+internal/runtime/agentruntime/contract|PendingNode|NodeID string
+internal/runtime/agentruntime/contract|PendingNode|Type NodeType
+internal/runtime/agentruntime/contract|PendingNode|WouldExecute bool
+internal/runtime/agentruntime/contract|Plan|Bypassed []string
+internal/runtime/agentruntime/contract|Plan|Fingerprint string
+internal/runtime/agentruntime/contract|Plan|Flow Flow
+internal/runtime/agentruntime/contract|Plan|Nodes []string
+internal/runtime/agentruntime/contract|Plan|NotCarried []NotCarried
+internal/runtime/agentruntime/contract|ReplayRequest|Snapshot *ExecutionSnapshot
+internal/runtime/agentruntime/contract|ReplayRequest|SnapshotID string
+internal/runtime/agentruntime/contract|ReplayRequest|TraceID string
+internal/runtime/agentruntime/contract|ReplayRequest|UptoSeq int
+internal/runtime/agentruntime/contract|ReplayResult|ChainChecked bool
+internal/runtime/agentruntime/contract|ReplayResult|ChainEvents int
+internal/runtime/agentruntime/contract|ReplayResult|Mismatches []string
+internal/runtime/agentruntime/contract|ReplayResult|Planned []ReplayStep
+internal/runtime/agentruntime/contract|ReplayResult|ReplayOnly bool
+internal/runtime/agentruntime/contract|ReplayResult|RunID string
+internal/runtime/agentruntime/contract|ReplayResult|SnapshotID string
+internal/runtime/agentruntime/contract|ReplayResult|Steps []ReplayStep
+internal/runtime/agentruntime/contract|ReplayResult|UptoSeq int
+internal/runtime/agentruntime/contract|ReplayResult|WouldExecute []string
+internal/runtime/agentruntime/contract|ReplayStep|Digest string
+internal/runtime/agentruntime/contract|ReplayStep|IORefs []string
+internal/runtime/agentruntime/contract|ReplayStep|Key string
+internal/runtime/agentruntime/contract|ReplayStep|NodeID string
+internal/runtime/agentruntime/contract|ReplayStep|Note string
+internal/runtime/agentruntime/contract|ReplayStep|Seq int
+internal/runtime/agentruntime/contract|ReplayStep|Status StepStatus
+internal/runtime/agentruntime/contract|ReplayStep|Type NodeType
+internal/runtime/agentruntime/contract|ResolveRequest|ExpectedFingerprint string
+internal/runtime/agentruntime/contract|ResolveRequest|Spec FlowSpec
+internal/runtime/agentruntime/contract|Resolved|Bypassed []string
+internal/runtime/agentruntime/contract|Resolved|Fingerprint string
+internal/runtime/agentruntime/contract|Resolved|Flow Flow
+internal/runtime/agentruntime/contract|Resolved|Nodes []string
+internal/runtime/agentruntime/contract|Resolved|NotCarried []NotCarried
+internal/runtime/agentruntime/contract|Resolved|Ref string
+internal/runtime/agentruntime/contract|ResumeRequest|FromCheckpoint bool
+internal/runtime/agentruntime/contract|ResumeRequest|RunID string
+internal/runtime/agentruntime/contract|RunHandle|Answer string
+internal/runtime/agentruntime/contract|RunHandle|CurrentNode string
+internal/runtime/agentruntime/contract|RunHandle|Error string
+internal/runtime/agentruntime/contract|RunHandle|RunID string
+internal/runtime/agentruntime/contract|RunHandle|State RunState
+internal/runtime/agentruntime/contract|RunRequest|Flow Flow
+internal/runtime/agentruntime/contract|RunRequest|Input Input
+internal/runtime/agentruntime/contract|RunRequest|RunID string
+internal/runtime/agentruntime/contract|RunRequest|SnapshotAfter []string
+internal/runtime/agentruntime/contract|RunTrace|Answer string
+internal/runtime/agentruntime/contract|RunTrace|Checkpoints []Checkpoint
+internal/runtime/agentruntime/contract|RunTrace|RunID string
+internal/runtime/agentruntime/contract|RunTrace|State RunState
+internal/runtime/agentruntime/contract|RunTrace|Steps []Step
+internal/runtime/agentruntime/contract|Runtime|Abort(ctx context.Context, req AbortRequest) (#0 RunHandle, #1 error)
+internal/runtime/agentruntime/contract|Runtime|Capture(ctx context.Context, req CaptureRequest) (#0 ExecutionSnapshot, #1 error)
+internal/runtime/agentruntime/contract|Runtime|GetExecutionSnapshot(ctx context.Context, snapshotID string) (#0 ExecutionSnapshot, #1 error)
+internal/runtime/agentruntime/contract|Runtime|Health() (#0 health.Report)
+internal/runtime/agentruntime/contract|Runtime|Replay(ctx context.Context, req ReplayRequest) (#0 ReplayResult, #1 error)
+internal/runtime/agentruntime/contract|Runtime|Resume(ctx context.Context, req ResumeRequest) (#0 RunHandle, #1 error)
+internal/runtime/agentruntime/contract|Runtime|Run(ctx context.Context, req RunRequest) (#0 RunHandle, #1 error)
+internal/runtime/agentruntime/contract|Runtime|Trace(ctx context.Context, runID string) (#0 RunTrace, #1 error)
+internal/runtime/agentruntime/contract|SafetyFilter|Filter(ctx context.Context, req saf.FilterRequest) (#0 saf.FilterResult, #1 error)
+internal/runtime/agentruntime/contract|SnapshotNode|Attempts int
+internal/runtime/agentruntime/contract|SnapshotNode|Digest string
+internal/runtime/agentruntime/contract|SnapshotNode|EndedAt time.Time
+internal/runtime/agentruntime/contract|SnapshotNode|IORefs []string
+internal/runtime/agentruntime/contract|SnapshotNode|NodeID string
+internal/runtime/agentruntime/contract|SnapshotNode|Seq int
+internal/runtime/agentruntime/contract|SnapshotNode|Status StepStatus
+internal/runtime/agentruntime/contract|SnapshotNode|Type NodeType
+internal/runtime/agentruntime/contract|SnapshotStore|Evictions(ctx context.Context) (#0 []Eviction, #1 error)
+internal/runtime/agentruntime/contract|SnapshotStore|Get(ctx context.Context, snapshotID string) (#0 ExecutionSnapshot, #1 bool, #2 error)
+internal/runtime/agentruntime/contract|SnapshotStore|List(ctx context.Context, runID string) (#0 []ExecutionSnapshot, #1 error)
+internal/runtime/agentruntime/contract|SnapshotStore|Save(ctx context.Context, snap ExecutionSnapshot) (#0 error)
+internal/runtime/agentruntime/contract|SnapshotStore|Trim(ctx context.Context, keep int) (#0 []Eviction, #1 error)
+internal/runtime/agentruntime/contract|Step|Attempts int
+internal/runtime/agentruntime/contract|Step|EndedAt time.Time
+internal/runtime/agentruntime/contract|Step|Error string
+internal/runtime/agentruntime/contract|Step|IORefs []string
+internal/runtime/agentruntime/contract|Step|NodeID string
+internal/runtime/agentruntime/contract|Step|Seq int
+internal/runtime/agentruntime/contract|Step|StartedAt time.Time
+internal/runtime/agentruntime/contract|Step|Status StepStatus
+internal/runtime/agentruntime/contract|Timeout|NodeDefaultMS int64
+internal/runtime/agentruntime/contract|Timeout|TotalMS int64
+internal/runtime/memory/contract|Alert|At time.Time
+internal/runtime/memory/contract|Alert|Level string
+internal/runtime/memory/contract|Alert|Reason string
+internal/runtime/memory/contract|AuditEvent|Action string
+internal/runtime/memory/contract|AuditEvent|AgentID string
+internal/runtime/memory/contract|AuditEvent|At time.Time
+internal/runtime/memory/contract|AuditEvent|Detail string
+internal/runtime/memory/contract|AuditEvent|Result string
+internal/runtime/memory/contract|AuditEvent|UserID string
+internal/runtime/memory/contract|Entry|Content string
+internal/runtime/memory/contract|Entry|CreatedAt time.Time
+internal/runtime/memory/contract|Entry|EntryID string
+internal/runtime/memory/contract|Entry|Metadata map[string]string
+internal/runtime/memory/contract|Entry|Scope Scope
+internal/runtime/memory/contract|Entry|Score float64
+internal/runtime/memory/contract|Entry|SourceRef string
+internal/runtime/memory/contract|Filters|Kinds []Kind
+internal/runtime/memory/contract|Filters|Metadata map[string]string
+internal/runtime/memory/contract|Filters|Since time.Time
+internal/runtime/memory/contract|Filters|Until time.Time
+internal/runtime/memory/contract|ForgetResult|IndexPurged bool
+internal/runtime/memory/contract|ForgetResult|Purged int
+internal/runtime/memory/contract|ForgetResult|Residual int
+internal/runtime/memory/contract|IndexStore|Delete(ctx context.Context, scope Scope) (#0 int, #1 error)
+internal/runtime/memory/contract|IndexStore|Search(ctx context.Context, scope Scope, opts RetrieveOptions) (#0 []Entry, #1 error)
+internal/runtime/memory/contract|IndexStore|Upsert(ctx context.Context, e Entry) (#0 error)
+internal/runtime/memory/contract|Masker|Mask(ctx context.Context, text string) (#0 string, #1 error)
+internal/runtime/memory/contract|Memory|ClearSession(ctx context.Context, scope Scope, sessionID string) (#0 int, #1 error)
+internal/runtime/memory/contract|Memory|Forget(ctx context.Context, scope Scope) (#0 ForgetResult, #1 error)
+internal/runtime/memory/contract|Memory|Health() (#0 health.Report)
+internal/runtime/memory/contract|Memory|Retrieve(ctx context.Context, scope Scope, opts RetrieveOptions) (#0 []Entry, #1 error)
+internal/runtime/memory/contract|Memory|Write(ctx context.Context, scope Scope, entry Entry) (#0 Entry, #1 error)
+internal/runtime/memory/contract|RetrieveOptions|Filters Filters
+internal/runtime/memory/contract|RetrieveOptions|Mode RetrieveMode
+internal/runtime/memory/contract|RetrieveOptions|Query string
+internal/runtime/memory/contract|RetrieveOptions|TopK int
+internal/runtime/memory/contract|Scope|AgentID string
+internal/runtime/memory/contract|Scope|Kind Kind
+internal/runtime/memory/contract|Scope|SessionID string
+internal/runtime/memory/contract|Scope|TenantID string
+internal/runtime/memory/contract|Scope|UserID string
+internal/runtime/memory/contract|Store|DeleteEntries(ctx context.Context, entryIDs []string) (#0 int, #1 error)
+internal/runtime/memory/contract|Store|LoadEntries(ctx context.Context) (#0 []Entry, #1 error)
+internal/runtime/memory/contract|Store|UpsertEntry(ctx context.Context, e Entry) (#0 error)
+internal/storage/cache/contract|AcquireRequest|Key string
+internal/storage/cache/contract|AcquireRequest|Owner string
+internal/storage/cache/contract|AcquireRequest|TTL time.Duration
+internal/storage/cache/contract|Cache|Acquire(ctx context.Context, req AcquireRequest) (#0 Lease, #1 error)
+internal/storage/cache/contract|Cache|Delete(ctx context.Context, key string) (#0 error)
+internal/storage/cache/contract|Cache|Get(ctx context.Context, req GetRequest) (#0 GetResult, #1 error)
+internal/storage/cache/contract|Cache|Health() (#0 health.Report)
+internal/storage/cache/contract|Cache|Incr(ctx context.Context, req IncrRequest) (#0 IncrResult, #1 error)
+internal/storage/cache/contract|Cache|Release(ctx context.Context, req ReleaseRequest) (#0 error)
+internal/storage/cache/contract|Cache|Set(ctx context.Context, req SetRequest) (#0 error)
+internal/storage/cache/contract|GetRequest|Key string
+internal/storage/cache/contract|GetResult|Hit bool
+internal/storage/cache/contract|GetResult|Value []byte
+internal/storage/cache/contract|IncrRequest|IdempotencyKey string
+internal/storage/cache/contract|IncrRequest|Key string
+internal/storage/cache/contract|IncrRequest|Limit int64
+internal/storage/cache/contract|IncrRequest|Window time.Duration
+internal/storage/cache/contract|IncrResult|Count int64
+internal/storage/cache/contract|IncrResult|Limited bool
+internal/storage/cache/contract|Lease|ExpiresAt time.Time
+internal/storage/cache/contract|Lease|Token string
+internal/storage/cache/contract|ReleaseRequest|Key string
+internal/storage/cache/contract|ReleaseRequest|Token string
+internal/storage/cache/contract|SetRequest|Key string
+internal/storage/cache/contract|SetRequest|NX bool
+internal/storage/cache/contract|SetRequest|TTL time.Duration
+internal/storage/cache/contract|SetRequest|Value []byte
+internal/storage/object/contract|DeleteRequest|Cascade bool
+internal/storage/object/contract|DeleteRequest|Ref ObjectRef
+internal/storage/object/contract|ObjectRef|Bucket string
+internal/storage/object/contract|ObjectRef|Checksum string
+internal/storage/object/contract|ObjectRef|ETag string
+internal/storage/object/contract|ObjectRef|Key string
+internal/storage/object/contract|ObjectRef|LocalOnly bool
+internal/storage/object/contract|ObjectRef|Size int64
+internal/storage/object/contract|ObjectRef|StoredAt time.Time
+internal/storage/object/contract|ObjectStore|Delete(ctx context.Context, req DeleteRequest) (#0 error)
+internal/storage/object/contract|ObjectStore|Get(ctx context.Context, ref ObjectRef) (#0 io.ReadCloser, #1 error)
+internal/storage/object/contract|ObjectStore|Health() (#0 health.Report)
+internal/storage/object/contract|ObjectStore|Presign(ctx context.Context, req PresignRequest) (#0 PresignResult, #1 error)
+internal/storage/object/contract|ObjectStore|Put(ctx context.Context, req PutRequest) (#0 ObjectRef, #1 error)
+internal/storage/object/contract|PresignRequest|Mode string
+internal/storage/object/contract|PresignRequest|Ref ObjectRef
+internal/storage/object/contract|PresignRequest|TTL time.Duration
+internal/storage/object/contract|PresignResult|ExpiresAt time.Time
+internal/storage/object/contract|PresignResult|URL string
+internal/storage/object/contract|PutRequest|Body io.Reader
+internal/storage/object/contract|PutRequest|Bucket string
+internal/storage/object/contract|PutRequest|Checksum string
+internal/storage/object/contract|PutRequest|ContentType string
+internal/storage/object/contract|PutRequest|Key string
+internal/storage/object/contract|PutRequest|LocalOnly bool
+internal/storage/object/contract|PutRequest|Metadata map[string]string
+internal/storage/rdbms/contract|MigrateRequest|DryRun bool
+internal/storage/rdbms/contract|MigrateRequest|TargetVersion string
+internal/storage/rdbms/contract|Migration|AppliedAt time.Time
+internal/storage/rdbms/contract|Migration|AppliedSteps []string
+internal/storage/rdbms/contract|Migration|From string
+internal/storage/rdbms/contract|Migration|RollbackScriptRef string
+internal/storage/rdbms/contract|Migration|To string
+internal/storage/rdbms/contract|Op|ConflictKeys []string
+internal/storage/rdbms/contract|Op|IdempotencyKey string
+internal/storage/rdbms/contract|Op|Kind OpKind
+internal/storage/rdbms/contract|Op|Table string
+internal/storage/rdbms/contract|Op|Truncate bool
+internal/storage/rdbms/contract|Op|Values map[string]any
+internal/storage/rdbms/contract|Op|Where map[string]any
+internal/storage/rdbms/contract|QueryRequest|Isolation Isolation
+internal/storage/rdbms/contract|QueryRequest|Limit int
+internal/storage/rdbms/contract|QueryRequest|Params []any
+internal/storage/rdbms/contract|QueryRequest|Statement string
+internal/storage/rdbms/contract|Rows|Columns []string
+internal/storage/rdbms/contract|Rows|Cursor string
+internal/storage/rdbms/contract|Rows|Rows []map[string]any
+internal/storage/rdbms/contract|Snapshot|Data []byte
+internal/storage/rdbms/contract|Snapshot|ID string
+internal/storage/rdbms/contract|Snapshot|Kind string
+internal/storage/rdbms/contract|Snapshot|TakenAt time.Time
+internal/storage/rdbms/contract|Store|Backup(ctx context.Context) (#0 Snapshot, #1 error)
+internal/storage/rdbms/contract|Store|Close() (#0 error)
+internal/storage/rdbms/contract|Store|Health() (#0 health.Report)
+internal/storage/rdbms/contract|Store|Migrate(ctx context.Context, req MigrateRequest) (#0 Migration, #1 error)
+internal/storage/rdbms/contract|Store|Query(ctx context.Context, req QueryRequest) (#0 Rows, #1 error)
+internal/storage/rdbms/contract|Store|Restore(ctx context.Context, snap Snapshot) (#0 error)
+internal/storage/rdbms/contract|Store|Tx(ctx context.Context, req TxRequest) (#0 TxResult, #1 error)
+internal/storage/rdbms/contract|TxRequest|Maintenance bool
+internal/storage/rdbms/contract|TxRequest|Ops []Op
+internal/storage/rdbms/contract|TxRequest|SkipTenantCheck bool
+internal/storage/rdbms/contract|TxResult|Affected int64
+internal/storage/rdbms/contract|TxResult|Committed bool
+internal/storage/rdbms/contract|TxResult|Versions map[string]any

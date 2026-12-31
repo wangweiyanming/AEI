@@ -1,0 +1,114 @@
+{
+  "tools": [
+    {
+      "component": "C42",
+      "name": "tool-c42",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-lookup",
+      "description": "向量检索（单机形态：内置实现按 case_id 回一条材料）",
+      "side_effect": false
+    },
+    {
+      "component": "C29",
+      "name": "tool-c29",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-render",
+      "description": "模板渲染（单机形态：真渲染进对象存储并产出校验报告，产出 doc_id / bytes_ref / validation_report_ref）",
+      "side_effect": false
+    },
+    {
+      "component": "C10",
+      "name": "tool-c10",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-preprocess",
+      "description": "预处理（单机形态替身：量纲归一/降噪的确定性 mock，产出 prepared_ref）",
+      "side_effect": false
+    },
+    {
+      "component": "C9",
+      "name": "tool-c9",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-infer",
+      "description": "专用模型推理（单机形态替身：不真实推理，把 C8 路由表里 detect 类模型的取用投影进输出，并把入口载荷里的模拟帧解析成结构化检出 findings）",
+      "side_effect": false
+    },
+    {
+      "component": "C11",
+      "name": "tool-c11",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-postprocess",
+      "description": "后处理（单机形态替身：把原始输出统一成结构化结果的确定性 mock）",
+      "side_effect": false
+    },
+    {
+      "component": "C19",
+      "name": "tool-c19",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-fetch",
+      "description": "外部取数（单机形态替身：不真连外部系统，产出 data_ref 的确定性 mock）",
+      "side_effect": false
+    },
+    {
+      "component": "C21",
+      "name": "tool-c21",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-docparse",
+      "description": "文档解析（单机形态替身：一页确定性解析文本）",
+      "side_effect": false
+    },
+    {
+      "component": "C22",
+      "name": "tool-c22",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-multimodal",
+      "description": "多模态抽取（单机形态替身：确定性字段抽取）",
+      "side_effect": false
+    },
+    {
+      "component": "C23",
+      "name": "tool-c23",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "dev-field-mapping",
+      "description": "字段映射与清洗（单机形态替身：确定性映射行）",
+      "side_effect": false
+    },
+    {
+      "component": "C73",
+      "name": "tool-c73",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "sensor-ledger",
+      "description": "传感器台账与在线状态（真实现：读 C73 台账；状态取自最近一次探测，不逐台探活）",
+      "side_effect": false
+    },
+    {
+      "component": "C74",
+      "name": "tool-c74",
+      "version": "1.0",
+      "kind": "tool",
+      "runtime": "builtin",
+      "entry": "sensor-window",
+      "description": "读上一完整窗口的采样点（真实现：读 C74 已写入的点与缺口；没有点如实回 0 条并给原因）",
+      "side_effect": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "domain": "wizard",
+  "entries": {
+    "wizard.welcome": "Welcome to AEI Framework",
+    "wizard.step": "Step {current} of {total}",
+
+    "wizard.mode.title": "Choose a deployment mode",
+    "wizard.mode.single": "Single — one process, no external services",
+    "wizard.mode.standard": "Standard — PostgreSQL and Redis as external services",
+    "wizard.mode.scale": "Scale — clustered deployment",
+
+    "wizard.data_dir.label": "Data directory",
+    "wizard.port.label": "Listen port",
+    "wizard.locale.label": "Interface language",
+
+    "wizard.finish": "Finish setup",
+    "wizard.precheck.blocked": "The environment precheck failed. Fix the items below and try again"
+  }
+}
